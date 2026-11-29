@@ -59,7 +59,8 @@ VALUE_CONSTRAINTS = frozenset(
 )
 
 PATTERN_VALIDATOR_RE = re.compile(
-    r"\n    @field_validator\('\w+'\)"
+    # OpenAPI Generator 7.28 runs them before type validation (mode="before"); 7.22 did not.
+    r"\n    @field_validator\('\w+'(?:, mode=\"before\")?\)"
     r"\n    def \w+_validate_regular_expression\(cls, value\):"
     r'\n        """Validates the regular expression"""\n'
     # The body, up to the method's own `return value`: lines of a deeper block are indented further.
@@ -71,6 +72,9 @@ PATTERN_VALIDATOR_RE = re.compile(
 def patch_value_constraints(text: str) -> str:
     """Remove the spec's value constraints from a generated model: Field() bounds and lengths, and patterns."""
     text = PATTERN_VALIDATOR_RE.sub("", text)
+    if "_validate_regular_expression(cls, value):" in text:
+        # A generator release wrote the pattern validators in another form: fail rather than keep them.
+        raise SystemExit("unexpected generated pattern validator: update PATTERN_VALIDATOR_RE")
     if "Field(" not in text:
         return text
     lines = text.splitlines(keepends=True)
@@ -97,13 +101,31 @@ def patch_value_constraints(text: str) -> str:
     return text
 
 
-def patch_client_headers(text: str) -> str:
-    return text.replace(
+# Default headers, which hold the facade's x-api-version, must not replace a header the request sets itself. Each
+# entry is a generated merge of the default headers and its patched form.
+CLIENT_HEADER_MERGES = (
+    # OpenAPI Generator 7.22: the default headers overwrote the request's.
+    (
         "        header_params.update(self.default_headers)",
         "        for name, value in self.default_headers.items():\n"
         "            if not any(key.lower() == name.lower() for key in header_params):\n"
         "                header_params[name] = value",
-    )
+    ),
+    # 7.28: the merge ignores case, but the default headers, merged last, still win.
+    (
+        "header_params = self._merge_headers(header_params, self.default_headers)",
+        "header_params = self._merge_headers(self.default_headers, header_params)",
+    ),
+)
+
+
+def patch_client_headers(text: str) -> str:
+    for generated, patched in CLIENT_HEADER_MERGES:
+        if patched in text:
+            return text
+        if generated in text:
+            return text.replace(generated, patched)
+    raise SystemExit("api_client.py: unexpected merge of the default headers: update CLIENT_HEADER_MERGES")
 
 
 def patch_schema_constants(text: str, schemas: dict) -> str:

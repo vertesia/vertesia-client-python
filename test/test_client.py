@@ -12,6 +12,7 @@ from scripts.patch_forward_compat_enums import patch_client_headers
 from vertesia_client import Client, ClientOptions, VertesiaClientError
 from vertesia_client._user_agent import USER_AGENT
 from vertesia_client.client import DEFAULT_API_VERSION, _bind_api_version
+from vertesia_client.openapi import ApiClient, Configuration
 from vertesia_client.openapi.models.complex_search_payload import ComplexSearchPayload
 
 
@@ -334,6 +335,27 @@ class HeaderDefaultsPatchTest(unittest.TestCase):
 
         exec(textwrap.dedent(patched), namespace)
         self.assertEqual(headers, {"X-Api-Version": "20260101", "User-Agent": "client"})
+
+    def test_patches_the_case_insensitive_merge(self):
+        # OpenAPI Generator 7.28 merges headers case-insensitively, with later sources winning.
+        source = "        header_params = self._merge_headers(header_params, self.default_headers)\n"
+        patched = patch_client_headers(source)
+        self.assertEqual(patched, "        header_params = self._merge_headers(self.default_headers, header_params)\n")
+        self.assertEqual(patch_client_headers(patched), patched)
+
+    def test_unknown_merge_fails(self):
+        with self.assertRaises(SystemExit):
+            patch_client_headers("        header_params = dict(self.default_headers)\n")
+
+    def test_generated_client_keeps_the_request_headers(self):
+        # Runs against the generated, patched api_client.py.
+        client = ApiClient(Configuration(host="https://api.example.test"))
+        client.set_default_header("x-api-version", "20260918")
+        client.set_default_header("X-Trace", "default")
+        _, _, headers, _, _ = client.param_serialize("GET", "/runs", header_params={"X-Api-Version": "20260101"})
+        versions = [value for name, value in headers.items() if name.lower() == "x-api-version"]
+        self.assertEqual(versions, ["20260101"])
+        self.assertEqual(headers["X-Trace"], "default")
 
 
 if __name__ == "__main__":

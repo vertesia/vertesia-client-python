@@ -11,8 +11,9 @@ small hand-written facade with a committed OpenAPI-generated client.
 - `vertesia_client/openapi/` is generated OpenAPI client code.
 - `spec/vertesia-openapi.json` and `spec/vertesia-openapi.yaml` are the tracked
   OpenAPI contract used by generation.
-- `scripts/regenerate.sh` runs OpenAPI Generator, patches forward-compatible
-  enum, union and value-constraint behavior, and runs the unit tests.
+- `generator/Dockerfile` pins the OpenAPI Generator release.
+- `scripts/regenerate.sh` runs that release, patches forward-compatible enum,
+  union and value-constraint behavior, and runs the unit tests.
 - `test/` contains `unittest` tests. `test/test_live.py` contains opt-in live
   integration tests.
 - `.github/workflows/` contains CI, release, generated-code guard, and zizmor
@@ -66,12 +67,20 @@ needed, use:
 scripts/regenerate.sh
 ```
 
-This requires `openapi-generator` on `PATH`. The script also runs
+This requires Docker: the script runs the OpenAPI Generator image pinned in
+`generator/Dockerfile`, which Dependabot keeps current, then runs
 `scripts/patch_forward_compat_enums.py` and:
 
 ```sh
 python3 -m unittest discover -s test
 ```
+
+The upstream sync job and the `Regenerate` job in `test.yaml` run the same
+image. Dependabot generator bumps are reviewed by hand: a new release can change
+the generated code, and the `Regenerate` job shows whether the patched client
+still passes the tests. The patch script stops with an error when a release no
+longer generates code it knows how to patch, so a change in the generated form
+fails the job instead of silently dropping a patch.
 
 Generated changes should be staged only by the dedicated generation automation,
 using the expected generated paths and package metadata:

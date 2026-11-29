@@ -138,9 +138,11 @@ included for tools and readers that prefer YAML.
 To regenerate locally, refresh the tracked spec files, then run:
 
 ```sh
-openapi-generator generate -c openapi-generator-config.yaml
-python -m unittest discover -s test
+scripts/regenerate.sh
 ```
+
+It runs the OpenAPI Generator release pinned in `generator/Dockerfile` with
+Docker, applies `scripts/patch_forward_compat_enums.py`, and runs the tests.
 
 Generated files under `vertesia_client/openapi/` and `spec/` are owned by
 internal generation automation. Do not edit or commit them manually. Pull

@@ -32,3 +32,16 @@ updates:
           - "*"
     cooldown:
       default-days: 7
+
+  # The OpenAPI Generator release (generator/Dockerfile). Bumps are reviewed by hand: the Regenerate job in
+  # test.yaml shows whether the patched client still passes the tests.
+  - package-ecosystem: docker
+    directory: "/generator"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "10:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
