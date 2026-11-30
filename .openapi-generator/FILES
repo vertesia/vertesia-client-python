@@ -76,6 +76,7 @@ vertesia_client/openapi/models/ace_update_payload.py
 vertesia_client/openapi/models/activity_fetch_spec.py
 vertesia_client/openapi/models/activity_task.py
 vertesia_client/openapi/models/advance_process_payload.py
+vertesia_client/openapi/models/agent_a2_a_options.py
 vertesia_client/openapi/models/agent_artifact_content_response.py
 vertesia_client/openapi/models/agent_artifact_url_response.py
 vertesia_client/openapi/models/agent_budget_configuration.py

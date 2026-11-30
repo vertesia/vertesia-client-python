@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.agent_a2_a_options import AgentA2AOptions
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +32,8 @@ class UpdateInteractionConfigurationPayload(BaseModel):
     """ # noqa: E501
     inference_profile: Optional[Annotated[str, Field(strict=True)]] = Field(description="MongoDB ObjectId of the inference profile.")
     budget: Optional[AgentBudgetConfiguration] = Field(default=None, description="Project-scoped agent budget override. Null restores the code-defined or project default; omission preserves the saved budget.")
-    __properties: ClassVar[List[str]] = ["inference_profile", "budget"]
+    a2a: Optional[AgentA2AOptions] = Field(default=None, description="Project-scoped A2A exposure of the agent, which overrides the code-defined one field by field. Null restores the code-defined exposure; omission preserves the saved one.")
+    __properties: ClassVar[List[str]] = ["inference_profile", "budget", "a2a"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,9 @@ class UpdateInteractionConfigurationPayload(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of budget
         if self.budget:
             _dict['budget'] = self.budget.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of a2a
+        if self.a2a:
+            _dict['a2a'] = self.a2a.to_dict()
         # set to None if inference_profile (nullable) is None
         # and model_fields_set contains the field
         if self.inference_profile is None and "inference_profile" in self.model_fields_set:
@@ -84,6 +89,11 @@ class UpdateInteractionConfigurationPayload(BaseModel):
         # and model_fields_set contains the field
         if self.budget is None and "budget" in self.model_fields_set:
             _dict['budget'] = None
+
+        # set to None if a2a (nullable) is None
+        # and model_fields_set contains the field
+        if self.a2a is None and "a2a" in self.model_fields_set:
+            _dict['a2a'] = None
 
         return _dict
 
@@ -98,7 +108,8 @@ class UpdateInteractionConfigurationPayload(BaseModel):
 
         _obj = cls.model_validate({
             "inference_profile": obj.get("inference_profile"),
-            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None
+            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None,
+            "a2a": AgentA2AOptions.from_dict(obj["a2a"]) if obj.get("a2a") is not None else None
         })
         return _obj
 

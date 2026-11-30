@@ -100,6 +100,7 @@ __all__ = [
     "ActivityFetchSpec",
     "ActivityTask",
     "AdvanceProcessPayload",
+    "AgentA2AOptions",
     "AgentArtifactContentResponse",
     "AgentArtifactUrlResponse",
     "AgentBudgetConfiguration",
@@ -1512,6 +1513,7 @@ from vertesia_client.openapi.models.ace_conditions import AceConditions as AceCo
 from vertesia_client.openapi.models.activity_fetch_spec import ActivityFetchSpec as ActivityFetchSpec
 from vertesia_client.openapi.models.activity_task import ActivityTask as ActivityTask
 from vertesia_client.openapi.models.advance_process_payload import AdvanceProcessPayload as AdvanceProcessPayload
+from vertesia_client.openapi.models.agent_a2_a_options import AgentA2AOptions as AgentA2AOptions
 from vertesia_client.openapi.models.agent_artifact_content_response import AgentArtifactContentResponse as AgentArtifactContentResponse
 from vertesia_client.openapi.models.agent_artifact_url_response import AgentArtifactUrlResponse as AgentArtifactUrlResponse
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration as AgentBudgetConfiguration

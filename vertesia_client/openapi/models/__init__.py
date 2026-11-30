@@ -35,6 +35,7 @@ from vertesia_client.openapi.models.ace_conditions import AceConditions
 from vertesia_client.openapi.models.activity_fetch_spec import ActivityFetchSpec
 from vertesia_client.openapi.models.activity_task import ActivityTask
 from vertesia_client.openapi.models.advance_process_payload import AdvanceProcessPayload
+from vertesia_client.openapi.models.agent_a2_a_options import AgentA2AOptions
 from vertesia_client.openapi.models.agent_artifact_content_response import AgentArtifactContentResponse
 from vertesia_client.openapi.models.agent_artifact_url_response import AgentArtifactUrlResponse
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration

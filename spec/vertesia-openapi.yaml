@@ -675,6 +675,21 @@ components:
         reason:
           type: string
       additionalProperties: false
+    AgentA2AOptions:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+          description: Whether external A2A clients can delegate tasks to this agent
+            through the A2A gateway. Absent means false.
+        interactive:
+          type: boolean
+          description: "Whether an A2A task stays open for follow-up messages after the
+            agent answers. When false, the agent runs once: the task takes one
+            message and ends completed with the answer as its result. Absent
+            means false."
+      additionalProperties: false
+      description: Exposure of an agent over the A2A protocol.
     AgentArtifactContentResponse:
       type: object
       properties:
@@ -1887,6 +1902,10 @@ components:
           $ref: "#/components/schemas/AgentBudgetConfiguration"
           description: Per-agent token budget. Field-wise it overrides the project's
             `configuration.agent.budget`; the per-run `budget` wins over both.
+        a2a:
+          $ref: "#/components/schemas/AgentA2AOptions"
+          description: A2A exposure of this agent. Only used when is_agent is true. An
+            agent is not exposed unless `a2a.enabled` is true.
       additionalProperties: false
       description: Configuration options for Agent Runner functionality. These options
         control how interactions are exposed and executed in the Agent Runner.
@@ -21316,6 +21335,13 @@ components:
           description: Project-scoped agent budget override. Null restores the
             code-defined or project default; omission preserves the saved
             budget.
+        a2a:
+          anyOf:
+            - $ref: "#/components/schemas/AgentA2AOptions"
+            - type: "null"
+          description: Project-scoped A2A exposure of the agent, which overrides the
+            code-defined one field by field. Null restores the code-defined
+            exposure; omission preserves the saved one.
         id:
           type: string
           pattern: ^[a-fA-F0-9]{24}$
@@ -33232,6 +33258,13 @@ components:
           description: Project-scoped agent budget override. Null restores the
             code-defined or project default; omission preserves the saved
             budget.
+        a2a:
+          anyOf:
+            - $ref: "#/components/schemas/AgentA2AOptions"
+            - type: "null"
+          description: Project-scoped A2A exposure of the agent, which overrides the
+            code-defined one field by field. Null restores the code-defined
+            exposure; omission preserves the saved one.
       required:
         - inference_profile
       additionalProperties: false
@@ -40794,7 +40827,9 @@ paths:
         Searches the system agents, which are defined in code by the platform.
         Agents are the interactions configured with
         `agent_runner_options.is_agent`. Returns the matching agents with their
-        tag counts and total. `model` and `prompt` only match stored agents.
+        tag counts and total. `model` and `prompt` only match stored agents. The
+        `a2a` option of an agent is the one its definition sets, overridden by
+        the interaction configuration of the project.
 
 
         **Required permissions:** `interaction:read`
@@ -57717,6 +57752,43 @@ paths:
             description: Only runs whose feedback or LLM evaluation contradicts the
               detectors
           description: Only runs whose feedback or LLM evaluation contradicts the detectors
+        - name: tags
+          in: query
+          required: false
+          schema:
+            maxItems: 10
+            type: array
+            items:
+              type: string
+              minLength: 1
+              maxLength: 256
+            description: Only return runs that carry every one of these tags. A tag that
+              contains a comma cannot be named
+          description: Only return runs that carry every one of these tags. A tag that
+            contains a comma cannot be named
+          style: form
+          explode: true
+        - name: updated_since
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+            description: Only return runs updated at or after this date
+          description: Only return runs updated at or after this date
+        - name: activity_state
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - working
+              - idle
+            description: "Filter by activity state: `idle` selects runs that wait for user
+              input, `working` every other run"
+          description: "Filter by activity state: `idle` selects runs that wait for user
+            input, `working` every other run"
+          style: form
       responses:
         "200":
           description: Paged agent runs and total count.

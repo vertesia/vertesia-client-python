@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from vertesia_client.openapi.models.agent_a2_a_options import AgentA2AOptions
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration
 from vertesia_client.openapi.models.agent_checkpoint_configuration import AgentCheckpointConfiguration
 from vertesia_client.openapi.models.agent_search_scope import AgentSearchScope
@@ -42,7 +43,8 @@ class AgentRunnerOptions(BaseModel):
     request_template: Optional[StrictStr] = Field(default=None, description="Optional user-facing template for rendering run input as the first conversation entry. Supports {{field_name}}, {{nested.field}}, {{items.0.name}}, and {{json}} placeholders resolved from the run data.")
     checkpoint: Optional[AgentCheckpointConfiguration] = Field(default=None, description="Per-agent context checkpoint configuration. Field-wise it overrides the project's `configuration.agent.checkpoint`; a per-run `checkpoint_tokens` override still wins over both.")
     budget: Optional[AgentBudgetConfiguration] = Field(default=None, description="Per-agent token budget. Field-wise it overrides the project's `configuration.agent.budget`; the per-run `budget` wins over both.")
-    __properties: ClassVar[List[str]] = ["is_agent", "is_tool", "is_skill", "context_triggers", "skill_priority", "tool_names", "search_scope", "collection_id", "request_template", "checkpoint", "budget"]
+    a2a: Optional[AgentA2AOptions] = Field(default=None, description="A2A exposure of this agent. Only used when is_agent is true. An agent is not exposed unless `a2a.enabled` is true.")
+    __properties: ClassVar[List[str]] = ["is_agent", "is_tool", "is_skill", "context_triggers", "skill_priority", "tool_names", "search_scope", "collection_id", "request_template", "checkpoint", "budget", "a2a"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +94,9 @@ class AgentRunnerOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of budget
         if self.budget:
             _dict['budget'] = self.budget.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of a2a
+        if self.a2a:
+            _dict['a2a'] = self.a2a.to_dict()
         return _dict
 
     @classmethod
@@ -114,7 +119,8 @@ class AgentRunnerOptions(BaseModel):
             "collection_id": obj.get("collection_id"),
             "request_template": obj.get("request_template"),
             "checkpoint": AgentCheckpointConfiguration.from_dict(obj["checkpoint"]) if obj.get("checkpoint") is not None else None,
-            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None
+            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None,
+            "a2a": AgentA2AOptions.from_dict(obj["a2a"]) if obj.get("a2a") is not None else None
         })
         return _obj
 

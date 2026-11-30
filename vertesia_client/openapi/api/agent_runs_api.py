@@ -4986,6 +4986,9 @@ class AgentRunsApi:
         evaluation_flag: Annotated[Optional[List[StrictStr]], Field(description="Filter by evaluation flag (any of)")] = None,
         feedback_rating: Annotated[Optional[StrictStr], Field(description="Filter by last feedback rating")] = None,
         contradicted: Annotated[Optional[StrictBool], Field(description="Only runs whose feedback or LLM evaluation contradicts the detectors")] = None,
+        tags: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=256)]], Field(max_length=10)]], Field(description="Only return runs that carry every one of these tags. A tag that contains a comma cannot be named")] = None,
+        updated_since: Annotated[Optional[datetime], Field(description="Only return runs updated at or after this date")] = None,
+        activity_state: Annotated[Optional[StrictStr], Field(description="Filter by activity state: `idle` selects runs that wait for user input, `working` every other run")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5043,6 +5046,12 @@ class AgentRunsApi:
         :type feedback_rating: str
         :param contradicted: Only runs whose feedback or LLM evaluation contradicts the detectors
         :type contradicted: bool
+        :param tags: Only return runs that carry every one of these tags. A tag that contains a comma cannot be named
+        :type tags: List[str]
+        :param updated_since: Only return runs updated at or after this date
+        :type updated_since: datetime
+        :param activity_state: Filter by activity state: `idle` selects runs that wait for user input, `working` every other run
+        :type activity_state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5086,6 +5095,9 @@ class AgentRunsApi:
             evaluation_flag=evaluation_flag,
             feedback_rating=feedback_rating,
             contradicted=contradicted,
+            tags=tags,
+            updated_since=updated_since,
+            activity_state=activity_state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5131,6 +5143,9 @@ class AgentRunsApi:
         evaluation_flag: Annotated[Optional[List[StrictStr]], Field(description="Filter by evaluation flag (any of)")] = None,
         feedback_rating: Annotated[Optional[StrictStr], Field(description="Filter by last feedback rating")] = None,
         contradicted: Annotated[Optional[StrictBool], Field(description="Only runs whose feedback or LLM evaluation contradicts the detectors")] = None,
+        tags: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=256)]], Field(max_length=10)]], Field(description="Only return runs that carry every one of these tags. A tag that contains a comma cannot be named")] = None,
+        updated_since: Annotated[Optional[datetime], Field(description="Only return runs updated at or after this date")] = None,
+        activity_state: Annotated[Optional[StrictStr], Field(description="Filter by activity state: `idle` selects runs that wait for user input, `working` every other run")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5188,6 +5203,12 @@ class AgentRunsApi:
         :type feedback_rating: str
         :param contradicted: Only runs whose feedback or LLM evaluation contradicts the detectors
         :type contradicted: bool
+        :param tags: Only return runs that carry every one of these tags. A tag that contains a comma cannot be named
+        :type tags: List[str]
+        :param updated_since: Only return runs updated at or after this date
+        :type updated_since: datetime
+        :param activity_state: Filter by activity state: `idle` selects runs that wait for user input, `working` every other run
+        :type activity_state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5231,6 +5252,9 @@ class AgentRunsApi:
             evaluation_flag=evaluation_flag,
             feedback_rating=feedback_rating,
             contradicted=contradicted,
+            tags=tags,
+            updated_since=updated_since,
+            activity_state=activity_state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5276,6 +5300,9 @@ class AgentRunsApi:
         evaluation_flag: Annotated[Optional[List[StrictStr]], Field(description="Filter by evaluation flag (any of)")] = None,
         feedback_rating: Annotated[Optional[StrictStr], Field(description="Filter by last feedback rating")] = None,
         contradicted: Annotated[Optional[StrictBool], Field(description="Only runs whose feedback or LLM evaluation contradicts the detectors")] = None,
+        tags: Annotated[Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True, max_length=256)]], Field(max_length=10)]], Field(description="Only return runs that carry every one of these tags. A tag that contains a comma cannot be named")] = None,
+        updated_since: Annotated[Optional[datetime], Field(description="Only return runs updated at or after this date")] = None,
+        activity_state: Annotated[Optional[StrictStr], Field(description="Filter by activity state: `idle` selects runs that wait for user input, `working` every other run")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5333,6 +5360,12 @@ class AgentRunsApi:
         :type feedback_rating: str
         :param contradicted: Only runs whose feedback or LLM evaluation contradicts the detectors
         :type contradicted: bool
+        :param tags: Only return runs that carry every one of these tags. A tag that contains a comma cannot be named
+        :type tags: List[str]
+        :param updated_since: Only return runs updated at or after this date
+        :type updated_since: datetime
+        :param activity_state: Filter by activity state: `idle` selects runs that wait for user input, `working` every other run
+        :type activity_state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5376,6 +5409,9 @@ class AgentRunsApi:
             evaluation_flag=evaluation_flag,
             feedback_rating=feedback_rating,
             contradicted=contradicted,
+            tags=tags,
+            updated_since=updated_since,
+            activity_state=activity_state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5416,6 +5452,9 @@ class AgentRunsApi:
         evaluation_flag,
         feedback_rating,
         contradicted,
+        tags,
+        updated_since,
+        activity_state,
         _request_auth,
         _content_type,
         _headers,
@@ -5429,6 +5468,7 @@ class AgentRunsApi:
             'run_type': 'multi',
             'evaluation_severity': 'multi',
             'evaluation_flag': 'multi',
+            'tags': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -5535,6 +5575,27 @@ class AgentRunsApi:
         if contradicted is not None:
             
             _query_params.append(('contradicted', contradicted))
+            
+        if tags is not None:
+            
+            _query_params.append(('tags', tags))
+            
+        if updated_since is not None:
+            if isinstance(updated_since, datetime):
+                _query_params.append(
+                    (
+                        'updated_since',
+                        updated_since.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('updated_since', updated_since))
+            
+        if activity_state is not None:
+            
+            _query_params.append(('activity_state', activity_state))
             
         # process the header parameters
         if x_api_version is not None:
