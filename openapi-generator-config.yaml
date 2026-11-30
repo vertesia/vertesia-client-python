@@ -8,6 +8,12 @@ globalProperties:
   modelDocs: "false"
   apiDocs: "false"
 
+# JSONSchema has a property named additionalProperties. Without this mapping its field is additional_properties,
+# the name of the map each generated model keeps unknown properties in: the map replaced the field, so the keyword
+# was dropped and a schema with any undeclared keyword could not be written.
+nameMappings:
+  additionalProperties: schema_additional_properties
+
 additionalProperties:
   packageName: vertesia_client.openapi
   projectName: vertesia-client
