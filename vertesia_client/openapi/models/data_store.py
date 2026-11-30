@@ -21,6 +21,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.data_schema import DataSchema
 from vertesia_client.openapi.models.data_store_status import DataStoreStatus
+from vertesia_client.openapi.models.data_store_storage_format import DataStoreStorageFormat
+from vertesia_client.openapi.models.data_store_versioning import DataStoreVersioning
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -42,13 +44,15 @@ class DataStore(BaseModel):
     table_count: Union[StrictFloat, StrictInt] = Field(description="Number of tables")
     total_rows: Union[StrictFloat, StrictInt] = Field(description="Total rows across all tables")
     storage_bytes: Union[StrictFloat, StrictInt] = Field(description="Storage size in bytes")
+    storage_format: Optional[DataStoreStorageFormat] = Field(default=None, description="How the store keeps its data. A server that does not report it keeps stores in `duckdb` format.")
     last_import_at: Optional[StrictStr] = Field(default=None, description="Last import timestamp")
     version_count: Union[StrictFloat, StrictInt] = Field(description="Number of versions stored")
     current_version: Optional[StrictStr] = Field(default=None, description="ID of the version this store serves. Automatic version records expire, so this version can be missing from the version list while its data stays readable. Absent on a store not written to since immutable versions were introduced.")
+    versioning: Optional[DataStoreVersioning] = Field(default=None, description="How the store versions its writes. A server that does not report it keeps every write.")
     var_schema: DataSchema = Field(description="Complete schema definition", alias="schema")
     gcs_bucket: StrictStr = Field(description="GCS bucket name")
     gcs_path: StrictStr = Field(description="Path prefix within the bucket")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "status", "schema_version", "table_count", "total_rows", "storage_bytes", "last_import_at", "version_count", "current_version", "schema", "gcs_bucket", "gcs_path"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "status", "schema_version", "table_count", "total_rows", "storage_bytes", "storage_format", "last_import_at", "version_count", "current_version", "versioning", "schema", "gcs_bucket", "gcs_path"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +93,9 @@ class DataStore(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of versioning
+        if self.versioning:
+            _dict['versioning'] = self.versioning.to_dict()
         # override the default output from pydantic by calling `to_dict()` of var_schema
         if self.var_schema:
             _dict['schema'] = self.var_schema.to_dict()
@@ -117,9 +124,11 @@ class DataStore(BaseModel):
             "table_count": obj.get("table_count"),
             "total_rows": obj.get("total_rows"),
             "storage_bytes": obj.get("storage_bytes"),
+            "storage_format": obj.get("storage_format"),
             "last_import_at": obj.get("last_import_at"),
             "version_count": obj.get("version_count"),
             "current_version": obj.get("current_version"),
+            "versioning": DataStoreVersioning.from_dict(obj["versioning"]) if obj.get("versioning") is not None else None,
             "schema": DataSchema.from_dict(obj["schema"]) if obj.get("schema") is not None else None,
             "gcs_bucket": obj.get("gcs_bucket"),
             "gcs_path": obj.get("gcs_path")

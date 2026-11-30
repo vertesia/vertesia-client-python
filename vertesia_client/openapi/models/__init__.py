@@ -495,6 +495,7 @@ from vertesia_client.openapi.models.data_schema import DataSchema
 from vertesia_client.openapi.models.data_schema_for_ai import DataSchemaForAI
 from vertesia_client.openapi.models.data_store import DataStore
 from vertesia_client.openapi.models.data_store_archive_result import DataStoreArchiveResult
+from vertesia_client.openapi.models.data_store_data_write_versioning import DataStoreDataWriteVersioning
 from vertesia_client.openapi.models.data_store_download_info import DataStoreDownloadInfo
 from vertesia_client.openapi.models.data_store_full_schema_response import DataStoreFullSchemaResponse
 from vertesia_client.openapi.models.data_store_item import DataStoreItem
@@ -502,10 +503,12 @@ from vertesia_client.openapi.models.data_store_mutate_rows_payload import DataSt
 from vertesia_client.openapi.models.data_store_mutate_rows_result import DataStoreMutateRowsResult
 from vertesia_client.openapi.models.data_store_schema_response import DataStoreSchemaResponse
 from vertesia_client.openapi.models.data_store_status import DataStoreStatus
+from vertesia_client.openapi.models.data_store_storage_format import DataStoreStorageFormat
 from vertesia_client.openapi.models.data_store_table_detail import DataStoreTableDetail
 from vertesia_client.openapi.models.data_store_table_drop_result import DataStoreTableDropResult
 from vertesia_client.openapi.models.data_store_version import DataStoreVersion
 from vertesia_client.openapi.models.data_store_version_table_state import DataStoreVersionTableState
+from vertesia_client.openapi.models.data_store_versioning import DataStoreVersioning
 from vertesia_client.openapi.models.data_table import DataTable
 from vertesia_client.openapi.models.data_table_for_ai import DataTableForAI
 from vertesia_client.openapi.models.data_table_semantic_type import DataTableSemanticType
@@ -1202,6 +1205,7 @@ from vertesia_client.openapi.models.update_content_object_type_payload import Up
 from vertesia_client.openapi.models.update_content_source_payload import UpdateContentSourcePayload
 from vertesia_client.openapi.models.update_custom_role_payload import UpdateCustomRolePayload
 from vertesia_client.openapi.models.update_dashboard_payload import UpdateDashboardPayload
+from vertesia_client.openapi.models.update_data_store_payload import UpdateDataStorePayload
 from vertesia_client.openapi.models.update_email_route_request import UpdateEmailRouteRequest
 from vertesia_client.openapi.models.update_email_route_response import UpdateEmailRouteResponse
 from vertesia_client.openapi.models.update_event_ingest_channel_payload import UpdateEventIngestChannelPayload

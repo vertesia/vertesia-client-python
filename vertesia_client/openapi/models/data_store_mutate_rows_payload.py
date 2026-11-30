@@ -31,7 +31,8 @@ class DataStoreMutateRowsPayload(BaseModel):
     sql: Annotated[str, Field(strict=True)] = Field(description="SQL statement. Only UPDATE and DELETE statements are accepted.")
     message: Annotated[str, Field(strict=True)] = Field(description="Commit message recorded on the resulting data store version.")
     allow_full_table: Optional[StrictBool] = Field(default=None, description="Allow UPDATE/DELETE statements without a WHERE clause. Defaults to false.")
-    __properties: ClassVar[List[str]] = ["sql", "message", "allow_full_table"]
+    version: Optional[StrictBool] = Field(default=None, description="Keep this write as a version (`true`) or not (`false`). Defaults to the store's `versioning.data_writes`. A write that is not kept becomes current, but once replaced it is neither listed nor restorable. `true` is refused on a store in `ducklake` format, which keeps no versions. A server older than the field keeps every write.")
+    __properties: ClassVar[List[str]] = ["sql", "message", "allow_full_table", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,7 +87,8 @@ class DataStoreMutateRowsPayload(BaseModel):
         _obj = cls.model_validate({
             "sql": obj.get("sql"),
             "message": obj.get("message"),
-            "allow_full_table": obj.get("allow_full_table")
+            "allow_full_table": obj.get("allow_full_table"),
+            "version": obj.get("version")
         })
         return _obj
 

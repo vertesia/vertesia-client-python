@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.data_store_status import DataStoreStatus
+from vertesia_client.openapi.models.data_store_storage_format import DataStoreStorageFormat
+from vertesia_client.openapi.models.data_store_versioning import DataStoreVersioning
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -41,9 +43,11 @@ class DataStoreItem(BaseModel):
     table_count: Union[StrictFloat, StrictInt] = Field(description="Number of tables")
     total_rows: Union[StrictFloat, StrictInt] = Field(description="Total rows across all tables")
     storage_bytes: Union[StrictFloat, StrictInt] = Field(description="Storage size in bytes")
+    storage_format: Optional[DataStoreStorageFormat] = Field(default=None, description="How the store keeps its data. A server that does not report it keeps stores in `duckdb` format.")
     last_import_at: Optional[StrictStr] = Field(default=None, description="Last import timestamp")
     version_count: Union[StrictFloat, StrictInt] = Field(description="Number of versions stored")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "status", "schema_version", "table_count", "total_rows", "storage_bytes", "last_import_at", "version_count"]
+    versioning: Optional[DataStoreVersioning] = Field(default=None, description="How the store versions its writes. A server that does not report it keeps every write.")
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "status", "schema_version", "table_count", "total_rows", "storage_bytes", "storage_format", "last_import_at", "version_count", "versioning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +88,9 @@ class DataStoreItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of versioning
+        if self.versioning:
+            _dict['versioning'] = self.versioning.to_dict()
         return _dict
 
     @classmethod
@@ -109,8 +116,10 @@ class DataStoreItem(BaseModel):
             "table_count": obj.get("table_count"),
             "total_rows": obj.get("total_rows"),
             "storage_bytes": obj.get("storage_bytes"),
+            "storage_format": obj.get("storage_format"),
             "last_import_at": obj.get("last_import_at"),
-            "version_count": obj.get("version_count")
+            "version_count": obj.get("version_count"),
+            "versioning": DataStoreVersioning.from_dict(obj["versioning"]) if obj.get("versioning") is not None else None
         })
         return _obj
 

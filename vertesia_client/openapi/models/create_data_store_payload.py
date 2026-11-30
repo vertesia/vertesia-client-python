@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.data_store_storage_format import DataStoreStorageFormat
+from vertesia_client.openapi.models.data_store_versioning import DataStoreVersioning
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +33,9 @@ class CreateDataStorePayload(BaseModel):
     name: Annotated[str, Field(strict=True)] = Field(description="Store name (unique within project). 1 to 128 characters; must not contain `/`, `\\` or control characters, start with a dot, or start or end with a space.")
     description: Optional[StrictStr] = Field(default=None, description="Store description")
     tags: Optional[List[StrictStr]] = Field(default=None, description="Tags for organization")
-    __properties: ClassVar[List[str]] = ["name", "description", "tags"]
+    storage_format: Optional[DataStoreStorageFormat] = Field(default=None, description="Storage format of the new store. Defaults to `duckdb`. It cannot be changed afterwards, and `ducklake` is refused where the environment does not offer it.")
+    versioning: Optional[DataStoreVersioning] = Field(default=None, description="How the store versions its writes. Every data write is kept by default.")
+    __properties: ClassVar[List[str]] = ["name", "description", "tags", "storage_format", "versioning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +76,9 @@ class CreateDataStorePayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of versioning
+        if self.versioning:
+            _dict['versioning'] = self.versioning.to_dict()
         return _dict
 
     @classmethod
@@ -86,7 +93,9 @@ class CreateDataStorePayload(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description"),
-            "tags": obj.get("tags")
+            "tags": obj.get("tags"),
+            "storage_format": obj.get("storage_format"),
+            "versioning": DataStoreVersioning.from_dict(obj["versioning"]) if obj.get("versioning") is not None else None
         })
         return _obj
 

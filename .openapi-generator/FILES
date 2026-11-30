@@ -527,6 +527,7 @@ vertesia_client/openapi/models/data_schema.py
 vertesia_client/openapi/models/data_schema_for_ai.py
 vertesia_client/openapi/models/data_store.py
 vertesia_client/openapi/models/data_store_archive_result.py
+vertesia_client/openapi/models/data_store_data_write_versioning.py
 vertesia_client/openapi/models/data_store_download_info.py
 vertesia_client/openapi/models/data_store_full_schema_response.py
 vertesia_client/openapi/models/data_store_item.py
@@ -534,10 +535,12 @@ vertesia_client/openapi/models/data_store_mutate_rows_payload.py
 vertesia_client/openapi/models/data_store_mutate_rows_result.py
 vertesia_client/openapi/models/data_store_schema_response.py
 vertesia_client/openapi/models/data_store_status.py
+vertesia_client/openapi/models/data_store_storage_format.py
 vertesia_client/openapi/models/data_store_table_detail.py
 vertesia_client/openapi/models/data_store_table_drop_result.py
 vertesia_client/openapi/models/data_store_version.py
 vertesia_client/openapi/models/data_store_version_table_state.py
+vertesia_client/openapi/models/data_store_versioning.py
 vertesia_client/openapi/models/data_table.py
 vertesia_client/openapi/models/data_table_for_ai.py
 vertesia_client/openapi/models/data_table_semantic_type.py
@@ -1245,6 +1248,7 @@ vertesia_client/openapi/models/update_content_object_type_payload.py
 vertesia_client/openapi/models/update_content_source_payload.py
 vertesia_client/openapi/models/update_custom_role_payload.py
 vertesia_client/openapi/models/update_dashboard_payload.py
+vertesia_client/openapi/models/update_data_store_payload.py
 vertesia_client/openapi/models/update_email_route_request.py
 vertesia_client/openapi/models/update_email_route_response.py
 vertesia_client/openapi/models/update_event_ingest_channel_payload.py

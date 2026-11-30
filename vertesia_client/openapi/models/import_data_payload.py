@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.import_table_data import ImportTableData
@@ -33,7 +33,8 @@ class ImportDataPayload(BaseModel):
     tables: Dict[str, ImportTableData] = Field(description="Map of table name to data specification")
     mode: StrictStr = Field(description="Import mode")
     message: Annotated[str, Field(strict=True)] = Field(description="Commit message")
-    __properties: ClassVar[List[str]] = ["import_id", "tables", "mode", "message"]
+    version: Optional[StrictBool] = Field(default=None, description="Keep this write as a version (`true`) or not (`false`). Defaults to the store's `versioning.data_writes`. A write that is not kept becomes current, but once replaced it is neither listed nor restorable. `true` is refused on a store in `ducklake` format, which keeps no versions. A server older than the field keeps every write.")
+    __properties: ClassVar[List[str]] = ["import_id", "tables", "mode", "message", "version"]
 
     @field_validator('mode')
     def mode_validate_enum(cls, value):
@@ -105,7 +106,8 @@ class ImportDataPayload(BaseModel):
             if obj.get("tables") is not None
             else None,
             "mode": obj.get("mode"),
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "version": obj.get("version")
         })
         return _obj
 

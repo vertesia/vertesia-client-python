@@ -12991,6 +12991,15 @@ components:
           items:
             type: string
           description: Tags for organization
+        storage_format:
+          $ref: "#/components/schemas/DataStoreStorageFormat"
+          description: Storage format of the new store. Defaults to `duckdb`. It cannot be
+            changed afterwards, and `ducklake` is refused where the environment
+            does not offer it.
+        versioning:
+          $ref: "#/components/schemas/DataStoreVersioning"
+          description: How the store versions its writes. Every data write is kept by
+            default.
       required:
         - name
       additionalProperties: false
@@ -15502,6 +15511,10 @@ components:
         storage_bytes:
           type: number
           description: Storage size in bytes
+        storage_format:
+          $ref: "#/components/schemas/DataStoreStorageFormat"
+          description: How the store keeps its data. A server that does not report it
+            keeps stores in `duckdb` format.
         last_import_at:
           type: string
           description: Last import timestamp
@@ -15514,6 +15527,10 @@ components:
             expire, so this version can be missing from the version list while
             its data stays readable. Absent on a store not written to since
             immutable versions were introduced.
+        versioning:
+          $ref: "#/components/schemas/DataStoreVersioning"
+          description: How the store versions its writes. A server that does not report it
+            keeps every write.
         schema:
           $ref: "#/components/schemas/DataSchema"
           description: Complete schema definition
@@ -15553,6 +15570,18 @@ components:
         - id
         - status
       additionalProperties: false
+    DataStoreDataWriteVersioning:
+      type: string
+      enum:
+        - keep
+        - skip
+      description: "Whether a data write (an import or a row mutation) is kept as a
+        version. `keep`: each data write is a version, kept within the version
+        retention. `skip`: the write becomes current without being kept; once
+        another write replaces it, it is neither listed nor restorable. Writes
+        that change the schema, rollbacks and snapshots are always kept. A store
+        in `ducklake` format keeps no versions at all: it always reports `skip`,
+        and `keep` is refused."
     DataStoreDownloadInfo:
       type: object
       properties:
@@ -15660,12 +15689,20 @@ components:
         storage_bytes:
           type: number
           description: Storage size in bytes
+        storage_format:
+          $ref: "#/components/schemas/DataStoreStorageFormat"
+          description: How the store keeps its data. A server that does not report it
+            keeps stores in `duckdb` format.
         last_import_at:
           type: string
           description: Last import timestamp
         version_count:
           type: number
           description: Number of versions stored
+        versioning:
+          $ref: "#/components/schemas/DataStoreVersioning"
+          description: How the store versions its writes. A server that does not report it
+            keeps every write.
       required:
         - id
         - name
@@ -15701,6 +15738,13 @@ components:
           type: boolean
           description: Allow UPDATE/DELETE statements without a WHERE clause. Defaults to
             false.
+        version:
+          type: boolean
+          description: Keep this write as a version (`true`) or not (`false`). Defaults to
+            the store's `versioning.data_writes`. A write that is not kept
+            becomes current, but once replaced it is neither listed nor
+            restorable. `true` is refused on a store in `ducklake` format, which
+            keeps no versions. A server older than the field keeps every write.
       required:
         - sql
         - message
@@ -15750,6 +15794,21 @@ components:
         - error
         - archived
       description: Data store lifecycle status.
+    DataStoreStorageFormat:
+      type: string
+      enum:
+        - duckdb
+        - ducklake
+      description: "How a data store keeps its data. `duckdb`: one DuckDB database
+        file per version. `ducklake`: a DuckLake catalog over Parquet files, for
+        stores too large to rewrite on every change. A `ducklake` store keeps no
+        versions: each write replaces the current one, and snapshots and
+        rollback are refused."
+    DataStoreStorageFormatArray:
+      type: array
+      items:
+        $ref: "#/components/schemas/DataStoreStorageFormat"
+      description: Storage formats available when creating a data store in this environment.
     DataStoreTableDetail:
       type: object
       properties:
@@ -15845,6 +15904,11 @@ components:
         snapshot_name:
           type: string
           description: Snapshot name (if is_snapshot)
+        retained:
+          type: boolean
+          description: "False for a data write that was not kept as a version: it is
+            listed only while it is the current version, and cannot be restored
+            once replaced. Absent on a kept version."
       required:
         - id
         - store_id
@@ -15877,6 +15941,15 @@ components:
       type: object
       additionalProperties:
         $ref: "#/components/schemas/DataStoreVersionTableState"
+    DataStoreVersioning:
+      type: object
+      properties:
+        data_writes:
+          $ref: "#/components/schemas/DataStoreDataWriteVersioning"
+          description: Whether data writes are kept as versions when the write does not
+            say. Defaults to `keep`.
+      additionalProperties: false
+      description: How a data store versions its writes. A field left out keeps its default.
     DataTable:
       type: object
       properties:
@@ -19952,6 +20025,13 @@ components:
           type: string
           minLength: 1
           description: Commit message
+        version:
+          type: boolean
+          description: Keep this write as a version (`true`) or not (`false`). Defaults to
+            the store's `versioning.data_writes`. A write that is not kept
+            becomes current, but once replaced it is neither listed nor
+            restorable. `true` is refused on a store in `ducklake` format, which
+            keeps no versions. A server older than the field keeps every write.
       required:
         - tables
         - mode
@@ -33091,6 +33171,16 @@ components:
           description: Skip auto-version creation
       additionalProperties: false
       description: Payload for updating a dashboard.
+    UpdateDataStorePayload:
+      type: object
+      properties:
+        versioning:
+          $ref: "#/components/schemas/DataStoreVersioning"
+          description: Versioning settings to change. A field left out keeps its current
+            value.
+      additionalProperties: false
+      description: Payload for changing the settings of a data store. A field left out
+        keeps its current value.
     UpdateEmailRouteRequest:
       type: object
       properties:
@@ -73683,6 +73773,63 @@ paths:
         description: Required Vertesia API version header. Use `20260803` for the
           current stable API shape.
         x-vertesia-global-header: true
+  /data/capabilities/storage-formats:
+    get:
+      operationId: ListDataStoreStorageFormats
+      tags:
+        - Data
+      summary: List available data store storage formats
+      description: "**Required permissions:** `content:read`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+      parameters: []
+      responses:
+        "200":
+          description: Available storage formats.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DataStoreStorageFormatArray"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/data/index.ts
+        className: DataStoresResource
+        methodName: listStorageFormats
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
   /data:
     get:
       operationId: ListDataStores
@@ -73849,6 +73996,66 @@ paths:
         file: ../../apps/zeno-server/src/api/data/index.ts
         className: DataStoreResource
         methodName: getStore
+    put:
+      operationId: UpdateDataStore
+      tags:
+        - Data
+      summary: Update a data store
+      description: >-
+        Changes the settings of a data store. A field left out keeps its current
+        value. A change applies to the writes that start after it.
+
+
+        **Required permissions:** `content:write`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:write
+      parameters:
+        - name: storeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The updated data store.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DataStore"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:write
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/data/index.ts
+        className: DataStoreResource
+        methodName: updateStore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDataStorePayload"
     delete:
       operationId: DeleteDataStore
       tags:
@@ -74670,8 +74877,10 @@ paths:
       tags:
         - Data
       summary: Create a data store snapshot
-      description: |-
-        Creates a named snapshot for the current data store state.
+      description: >-
+        Creates a named snapshot for the current data store state. Refused with
+        a 400 on a store in `ducklake` format, which keeps no versions.
+
 
         **Required permissions:** `content:write`
       security:
@@ -74741,8 +74950,10 @@ paths:
       tags:
         - Data
       summary: Rollback a data store version
-      description: |-
-        Rolls a data store back to a previous version.
+      description: >-
+        Rolls a data store back to a previous version. Refused with a 400 on a
+        store in `ducklake` format, which keeps no versions.
+
 
         **Required permissions:** `content:write`
       security:

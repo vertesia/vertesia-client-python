@@ -560,6 +560,7 @@ __all__ = [
     "DataSchemaForAI",
     "DataStore",
     "DataStoreArchiveResult",
+    "DataStoreDataWriteVersioning",
     "DataStoreDownloadInfo",
     "DataStoreFullSchemaResponse",
     "DataStoreItem",
@@ -567,10 +568,12 @@ __all__ = [
     "DataStoreMutateRowsResult",
     "DataStoreSchemaResponse",
     "DataStoreStatus",
+    "DataStoreStorageFormat",
     "DataStoreTableDetail",
     "DataStoreTableDropResult",
     "DataStoreVersion",
     "DataStoreVersionTableState",
+    "DataStoreVersioning",
     "DataTable",
     "DataTableForAI",
     "DataTableSemanticType",
@@ -1267,6 +1270,7 @@ __all__ = [
     "UpdateContentSourcePayload",
     "UpdateCustomRolePayload",
     "UpdateDashboardPayload",
+    "UpdateDataStorePayload",
     "UpdateEmailRouteRequest",
     "UpdateEmailRouteResponse",
     "UpdateEventIngestChannelPayload",
@@ -1975,6 +1979,7 @@ from vertesia_client.openapi.models.data_schema import DataSchema as DataSchema
 from vertesia_client.openapi.models.data_schema_for_ai import DataSchemaForAI as DataSchemaForAI
 from vertesia_client.openapi.models.data_store import DataStore as DataStore
 from vertesia_client.openapi.models.data_store_archive_result import DataStoreArchiveResult as DataStoreArchiveResult
+from vertesia_client.openapi.models.data_store_data_write_versioning import DataStoreDataWriteVersioning as DataStoreDataWriteVersioning
 from vertesia_client.openapi.models.data_store_download_info import DataStoreDownloadInfo as DataStoreDownloadInfo
 from vertesia_client.openapi.models.data_store_full_schema_response import DataStoreFullSchemaResponse as DataStoreFullSchemaResponse
 from vertesia_client.openapi.models.data_store_item import DataStoreItem as DataStoreItem
@@ -1982,10 +1987,12 @@ from vertesia_client.openapi.models.data_store_mutate_rows_payload import DataSt
 from vertesia_client.openapi.models.data_store_mutate_rows_result import DataStoreMutateRowsResult as DataStoreMutateRowsResult
 from vertesia_client.openapi.models.data_store_schema_response import DataStoreSchemaResponse as DataStoreSchemaResponse
 from vertesia_client.openapi.models.data_store_status import DataStoreStatus as DataStoreStatus
+from vertesia_client.openapi.models.data_store_storage_format import DataStoreStorageFormat as DataStoreStorageFormat
 from vertesia_client.openapi.models.data_store_table_detail import DataStoreTableDetail as DataStoreTableDetail
 from vertesia_client.openapi.models.data_store_table_drop_result import DataStoreTableDropResult as DataStoreTableDropResult
 from vertesia_client.openapi.models.data_store_version import DataStoreVersion as DataStoreVersion
 from vertesia_client.openapi.models.data_store_version_table_state import DataStoreVersionTableState as DataStoreVersionTableState
+from vertesia_client.openapi.models.data_store_versioning import DataStoreVersioning as DataStoreVersioning
 from vertesia_client.openapi.models.data_table import DataTable as DataTable
 from vertesia_client.openapi.models.data_table_for_ai import DataTableForAI as DataTableForAI
 from vertesia_client.openapi.models.data_table_semantic_type import DataTableSemanticType as DataTableSemanticType
@@ -2682,6 +2689,7 @@ from vertesia_client.openapi.models.update_content_object_type_payload import Up
 from vertesia_client.openapi.models.update_content_source_payload import UpdateContentSourcePayload as UpdateContentSourcePayload
 from vertesia_client.openapi.models.update_custom_role_payload import UpdateCustomRolePayload as UpdateCustomRolePayload
 from vertesia_client.openapi.models.update_dashboard_payload import UpdateDashboardPayload as UpdateDashboardPayload
+from vertesia_client.openapi.models.update_data_store_payload import UpdateDataStorePayload as UpdateDataStorePayload
 from vertesia_client.openapi.models.update_email_route_request import UpdateEmailRouteRequest as UpdateEmailRouteRequest
 from vertesia_client.openapi.models.update_email_route_response import UpdateEmailRouteResponse as UpdateEmailRouteResponse
 from vertesia_client.openapi.models.update_event_ingest_channel_payload import UpdateEventIngestChannelPayload as UpdateEventIngestChannelPayload

@@ -39,7 +39,8 @@ class DataStoreVersion(BaseModel):
     gcs_path_id: Optional[StrictStr] = Field(default=None, description="Timestamp-based ID used for GCS path (internal)")
     is_snapshot: Optional[StrictBool] = Field(default=None, description="Whether this is a named snapshot")
     snapshot_name: Optional[StrictStr] = Field(default=None, description="Snapshot name (if is_snapshot)")
-    __properties: ClassVar[List[str]] = ["id", "store_id", "message", "schema_version", "tables", "created_at", "created_by", "gcs_generation", "gcs_path_id", "is_snapshot", "snapshot_name"]
+    retained: Optional[StrictBool] = Field(default=None, description="False for a data write that was not kept as a version: it is listed only while it is the current version, and cannot be restored once replaced. Absent on a kept version.")
+    __properties: ClassVar[List[str]] = ["id", "store_id", "message", "schema_version", "tables", "created_at", "created_by", "gcs_generation", "gcs_path_id", "is_snapshot", "snapshot_name", "retained"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,7 +114,8 @@ class DataStoreVersion(BaseModel):
             "gcs_generation": obj.get("gcs_generation"),
             "gcs_path_id": obj.get("gcs_path_id"),
             "is_snapshot": obj.get("is_snapshot"),
-            "snapshot_name": obj.get("snapshot_name")
+            "snapshot_name": obj.get("snapshot_name"),
+            "retained": obj.get("retained")
         })
         return _obj
 
