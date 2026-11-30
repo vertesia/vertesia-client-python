@@ -312,9 +312,93 @@ def patch_union_fallback(text: str, discriminators: dict, lossless: set[str] = f
     return text[:start] + body.replace(anchor, keep + anchor) + text[end:]
 
 
+# The positional parameters of Configuration.__init__, in the order OpenAPI Generator 7.22 wrote them. A caller can
+# pass them by position, so their order is part of the client's API.
+CONFIGURATION_POSITIONAL = (
+    "host",
+    "api_key",
+    "api_key_prefix",
+    "username",
+    "password",
+    "access_token",
+    "server_index",
+    "server_variables",
+    "server_operation_index",
+    "server_operation_variables",
+    "ignore_operation_servers",
+    "ssl_ca_cert",
+    "retries",
+    "ca_cert_data",
+    "cert_file",
+    "key_file",
+    "verify_ssl",
+    "assert_hostname",
+    "tls_server_name",
+    "connection_pool_maxsize",
+    "proxy",
+    "proxy_headers",
+    "safe_chars_for_path_param",
+    "client_side_validation",
+    "socket_options",
+    "datetime_format",
+    "date_format",
+)
+
+
+def patch_configuration_signature(text: str) -> str:
+    """Make the parameters a generator release adds to Configuration.__init__ keyword-only.
+
+    7.28 inserted no_proxy and proxy_ssl_context among the existing parameters, so a call that passed proxy_headers
+    by position set no_proxy instead. The known parameters keep their positions, and the added ones move after
+    the `*`.
+    """
+    init = next(
+        (
+            item
+            for node in ast.parse(text).body
+            if isinstance(node, ast.ClassDef) and node.name == "Configuration"
+            for item in node.body
+            if isinstance(item, ast.FunctionDef) and item.name == "__init__"
+        ),
+        None,
+    )
+    if init is None or init.args.posonlyargs or init.args.vararg:
+        raise SystemExit("configuration.py: unexpected Configuration.__init__: update patch_configuration_signature")
+    positional = [arg.arg for arg in init.args.args[1:]]
+    added = [name for name in positional if name not in CONFIGURATION_POSITIONAL]
+    if [name for name in positional if name not in added] != list(CONFIGURATION_POSITIONAL):
+        raise SystemExit(
+            "configuration.py: Configuration.__init__ lost or reordered a positional parameter: "
+            "update CONFIGURATION_POSITIONAL"
+        )
+    if not added:
+        return text
+    lines = text.splitlines(keepends=True)
+    last = max(arg.end_lineno for arg in [*init.args.args, *init.args.kwonlyargs])
+    moved = []
+    for arg in init.args.args[1:]:
+        if arg.arg not in added:
+            continue
+        line = lines[arg.lineno - 1]
+        # One parameter per line, as the generator writes them.
+        if not re.fullmatch(rf"\s+{arg.arg}\b[^\n]*,\n", line):
+            raise SystemExit(f"configuration.py: cannot move the parameter {arg.arg}: update the signature patch")
+        moved.append((arg.lineno - 1, line))
+    indent = re.match(r"\s*", moved[0][1]).group()
+    tail = [line for _, line in moved]
+    if not init.args.kwonlyargs:
+        tail.insert(0, f"{indent}*,\n")
+    lines[last:last] = tail
+    for index, _ in reversed(moved):
+        del lines[index]
+    return "".join(lines)
+
+
 def main() -> None:
     client = ROOT / "vertesia_client" / "openapi" / "api_client.py"
     client.write_text(patch_client_headers(client.read_text()))
+    configuration = ROOT / "vertesia_client" / "openapi" / "configuration.py"
+    configuration.write_text(patch_configuration_signature(configuration.read_text()))
     spec_schemas = json.loads((ROOT / "spec/vertesia-openapi.json").read_text())["components"]["schemas"]
     schemas = union_literal_schemas(spec_schemas)
     discriminators = union_discriminators(spec_schemas)
