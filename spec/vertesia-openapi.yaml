@@ -12408,26 +12408,18 @@ components:
         - role
       if:
         required:
-          - scim_provisioning
-        properties:
-          scim_provisioning:
-            const: true
+          - properties
       then:
-        properties:
-          role:
-            const: admin
-          properties:
-            propertyNames:
-              pattern: ^[^\u0000]*$
-      else:
         properties:
           properties:
             propertyNames:
               pattern: ^[^\u0000]*$
       additionalProperties: false
-      description: "A SCIM provisioning key (`scim_provisioning: true`) takes the
-        `admin` role. A custom `c:<name>` role must be defined in the account.
-        No key of `properties`, at any depth, may contain a NUL character."
+      description: "A SCIM provisioning key (`scim_provisioning: true`) requires a
+        role with `account:admin`. Only callers with account-granted
+        `account:admin` may designate or manage it. A custom `c:<name>` role
+        must be defined in the account. No key of `properties`, at any depth,
+        may contain a NUL character."
     CreateAppRepoBranchRequest:
       type: object
       properties:
@@ -31506,6 +31498,10 @@ components:
         - member
         - app_member
         - content_superadmin
+        - project_admin
+        - project_app_admin
+        - project_auditor
+        - project_support
     Task:
       type: object
       properties:
@@ -31818,6 +31814,68 @@ components:
         - completed
         - error
         - result
+      additionalProperties: false
+    TokenUpgradeErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        errorCode:
+          type: string
+          enum:
+            - TOKEN_REQUIRED
+            - TOKEN_INVALID
+            - TOKEN_EXPIRED
+            - TOKEN_UPGRADE_FORBIDDEN
+            - TOKEN_UPGRADE_UNSUPPORTED
+            - TOKEN_UPGRADE_NOT_POSSIBLE
+            - TOKEN_VERSION_TOO_NEW_FOR_SERVER
+            - TOKEN_UPGRADE_UNAVAILABLE
+        jwt_version:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      required:
+        - error
+        - message
+        - errorCode
+        - jwt_version
+      additionalProperties: false
+    TokenUpgradeRequest:
+      type: object
+      additionalProperties: false
+      description: For migrations and JWT feature upgrades only. Optional empty body.
+        The bearer JWT is the token to upgrade; the target is always this STS's
+        current JWT version. This is not lifetime renewal.
+    TokenUpgradeResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+          description: The original JWT when already current, or a replacement from a
+            supported converter. Never extends the original expiration.
+        token_type:
+          type: string
+          const: Bearer
+        expires_in:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+          description: Remaining lifetime in seconds, not a renewed lifetime.
+        jwt_version:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          description: Current JWT contract. An unchanged legacy token may omit its
+            version claim; omission means 0.
+      required:
+        - token
+        - token_type
+        - expires_in
+        - jwt_version
       additionalProperties: false
     ToolApprovalGrant:
       type: object
@@ -32330,8 +32388,10 @@ components:
           type: boolean
         scim_provisioning:
           type: boolean
-          description: "Enables SCIM provisioning on an existing admin key. Only `true` is
-            accepted: disable or delete the key to revoke it."
+          description: "Enables SCIM provisioning on an existing key whose role grants
+            `account:admin`. Requires account-granted `account:admin`; change
+            the role in a separate request. Only `true` is accepted: disable or
+            delete the key to revoke it."
         properties:
           type: object
           additionalProperties: true
@@ -76770,6 +76830,139 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/OAuthLoginPayload"
+  /token/upgrade:
+    post:
+      operationId: UpgradeToken
+      tags:
+        - Token Service
+      summary: Upgrade a Vertesia JWT to the current JWT version
+      description: >-
+        This endpoint is only intended for migrations and JWT feature upgrades
+        that change the token contract. It is not a general authentication,
+        token issuance or lifetime-refresh endpoint, and callers should not
+        invoke it periodically to keep credentials alive.
+
+
+        Authenticates the bearer JWT against this deployment's trusted STS
+        issuers and audiences. The target is always the server's current
+        JWT_VERSION; target_version is not accepted. It does not replace normal
+        issuance or an OAuth refresh-token grant.
+
+
+        Preparation behavior (JWT version 0):
+
+        - 200: the verified token is already current and is returned
+        byte-for-byte unchanged. Missing version means 0; jwt_version in the
+        response reports 0 without adding a claim to the signed token.
+        expires_in is the remaining lifetime.
+
+        - 400: malformed request, using the standard API validation error. The
+        optional JSON body must be empty.
+
+        - 401 TOKEN_REQUIRED: bearer credential missing.
+
+        - 401 TOKEN_INVALID: malformed JWT/version claim, invalid signature,
+        wrong issuer/audience, or missing required claims. Do not retry that
+        credential.
+
+        - 401 TOKEN_EXPIRED: the verified credential has expired. Obtain fresh
+        credentials through normal issuance; upgrade cannot extend its lifetime.
+
+        - 409 TOKEN_UPGRADE_UNSUPPORTED: the token version differs from the
+        current version, including newer versions. No converters are implemented
+        in preparation; no token is returned.
+
+        - 503 TOKEN_UPGRADE_UNAVAILABLE: verification dependencies are
+        temporarily unavailable. Retry with bounded backoff and Retry-After.
+
+        - 500: unexpected internal failure, using the standard server error
+        response.
+
+
+        Reserved for the later conversion implementation:
+
+        - 200: a replacement JWT containing version: JWT_VERSION, with
+        reconstructed authority, preserved scope/restrictions, and expiration no
+        later than the original token's.
+
+        - 403 TOKEN_UPGRADE_FORBIDDEN: identity/access revoked or credential
+        ineligible for conversion.
+
+        - 409 TOKEN_UPGRADE_NOT_POSSIBLE: insufficient verified context to
+        reconstruct authority safely.
+
+        - 503 TOKEN_VERSION_TOO_NEW_FOR_SERVER: a newer token encountered during
+        a mixed-version rollout; retain it and retry with bounded backoff.
+        Preparation uses TOKEN_UPGRADE_UNSUPPORTED for every differing version
+        instead.
+
+
+        Same-version success does not reload permissions or revalidate database
+        assignments; it only returns the credential already supplied. Expired
+        credentials are never upgraded solely on possession of the expired JWT.
+        Existing /token/refresh and /token/revoke routes remain removed.
+      security:
+        - bearerAuth: []
+      parameters: []
+      responses:
+        "200":
+          description: Current token, unchanged in preparation; replacement when
+            conversion is implemented.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenUpgradeResponse"
+        "400":
+          description: Malformed request. Standard API validation error.
+        "401":
+          description: TOKEN_REQUIRED, TOKEN_INVALID or TOKEN_EXPIRED.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenUpgradeErrorResponse"
+        "403":
+          description: "Reserved for conversion: TOKEN_UPGRADE_FORBIDDEN."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenUpgradeErrorResponse"
+        "409":
+          description: TOKEN_UPGRADE_UNSUPPORTED; TOKEN_UPGRADE_NOT_POSSIBLE is reserved
+            for conversion.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenUpgradeErrorResponse"
+        "500":
+          description: Unexpected internal failure.
+        "503":
+          description: TOKEN_UPGRADE_UNAVAILABLE; TOKEN_VERSION_TOO_NEW_FOR_SERVER is
+            reserved for the later rollout. Retry-After is in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenUpgradeErrorResponse"
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions: []
+      x-vertesia-source:
+        file: ../../apps/token-server/src/api/token-upgrade.ts
+        className: TokenUpgradeResource
+        methodName: upgrade
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenUpgradeRequest"
   /token/app-session:
     post:
       operationId: MintAppSessionToken

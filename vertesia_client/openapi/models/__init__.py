@@ -1162,6 +1162,8 @@ from vertesia_client.openapi.models.thinking_level import ThinkingLevel
 from vertesia_client.openapi.models.thoughts_result import ThoughtsResult
 from vertesia_client.openapi.models.time_resolution import TimeResolution
 from vertesia_client.openapi.models.timer_task import TimerTask
+from vertesia_client.openapi.models.token_upgrade_error_response import TokenUpgradeErrorResponse
+from vertesia_client.openapi.models.token_upgrade_response import TokenUpgradeResponse
 from vertesia_client.openapi.models.tool_approval_grant import ToolApprovalGrant
 from vertesia_client.openapi.models.tool_collection_auth_type import ToolCollectionAuthType
 from vertesia_client.openapi.models.tool_collection_object import ToolCollectionObject

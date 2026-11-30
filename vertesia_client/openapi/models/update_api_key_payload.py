@@ -31,7 +31,7 @@ class UpdateApiKeyPayload(BaseModel):
     name: Optional[StrictStr] = None
     role: Optional[AssignableRoleName] = None
     enabled: Optional[StrictBool] = None
-    scim_provisioning: Optional[StrictBool] = Field(default=None, description="Enables SCIM provisioning on an existing admin key. Only `true` is accepted: disable or delete the key to revoke it.")
+    scim_provisioning: Optional[StrictBool] = Field(default=None, description="Enables SCIM provisioning on an existing key whose role grants `account:admin`. Requires account-granted `account:admin`; change the role in a separate request. Only `true` is accepted: disable or delete the key to revoke it.")
     properties: Optional[Dict[str, Any]] = Field(default=None, description="Custom properties for dynamic permission matching (PrincipalSet / $principal. conditions)")
     clearance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="BLP clearance level — the maximum document sensitivity the key can access")
     compartments: Optional[List[StrictStr]] = Field(default=None, description="Compartments the key belongs to — restricts access to matching documents")

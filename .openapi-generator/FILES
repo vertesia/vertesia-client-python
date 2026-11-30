@@ -1205,6 +1205,8 @@ vertesia_client/openapi/models/thinking_level.py
 vertesia_client/openapi/models/thoughts_result.py
 vertesia_client/openapi/models/time_resolution.py
 vertesia_client/openapi/models/timer_task.py
+vertesia_client/openapi/models/token_upgrade_error_response.py
+vertesia_client/openapi/models/token_upgrade_response.py
 vertesia_client/openapi/models/tool_approval_grant.py
 vertesia_client/openapi/models/tool_collection_auth_type.py
 vertesia_client/openapi/models/tool_collection_object.py

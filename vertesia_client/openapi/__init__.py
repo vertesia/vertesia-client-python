@@ -1227,6 +1227,8 @@ __all__ = [
     "ThoughtsResult",
     "TimeResolution",
     "TimerTask",
+    "TokenUpgradeErrorResponse",
+    "TokenUpgradeResponse",
     "ToolApprovalGrant",
     "ToolCollectionAuthType",
     "ToolCollectionObject",
@@ -2640,6 +2642,8 @@ from vertesia_client.openapi.models.thinking_level import ThinkingLevel as Think
 from vertesia_client.openapi.models.thoughts_result import ThoughtsResult as ThoughtsResult
 from vertesia_client.openapi.models.time_resolution import TimeResolution as TimeResolution
 from vertesia_client.openapi.models.timer_task import TimerTask as TimerTask
+from vertesia_client.openapi.models.token_upgrade_error_response import TokenUpgradeErrorResponse as TokenUpgradeErrorResponse
+from vertesia_client.openapi.models.token_upgrade_response import TokenUpgradeResponse as TokenUpgradeResponse
 from vertesia_client.openapi.models.tool_approval_grant import ToolApprovalGrant as ToolApprovalGrant
 from vertesia_client.openapi.models.tool_collection_auth_type import ToolCollectionAuthType as ToolCollectionAuthType
 from vertesia_client.openapi.models.tool_collection_object import ToolCollectionObject as ToolCollectionObject

@@ -15,11 +15,12 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Optional
+from typing import Any, Dict, Optional
 from vertesia_client.openapi.models.app_session_token_request import AppSessionTokenRequest
 from vertesia_client.openapi.models.app_session_token_response import AppSessionTokenResponse
 from vertesia_client.openapi.models.issue_token_request import IssueTokenRequest
 from vertesia_client.openapi.models.issue_token_response import IssueTokenResponse
+from vertesia_client.openapi.models.token_upgrade_response import TokenUpgradeResponse
 
 from vertesia_client.openapi.api_client import ApiClient, RequestSerialized
 from vertesia_client.openapi.api_response import ApiResponse
@@ -594,6 +595,301 @@ class TokenServiceApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/token/app-session',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def upgrade_token(
+        self,
+        body: Optional[Dict[str, Any]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TokenUpgradeResponse:
+        """Upgrade a Vertesia JWT to the current JWT version
+
+        This endpoint is only intended for migrations and JWT feature upgrades that change the token contract. It is not a general authentication, token issuance or lifetime-refresh endpoint, and callers should not invoke it periodically to keep credentials alive.  Authenticates the bearer JWT against this deployment's trusted STS issuers and audiences. The target is always the server's current JWT_VERSION; target_version is not accepted. It does not replace normal issuance or an OAuth refresh-token grant.  Preparation behavior (JWT version 0): - 200: the verified token is already current and is returned byte-for-byte unchanged. Missing version means 0; jwt_version in the response reports 0 without adding a claim to the signed token. expires_in is the remaining lifetime. - 400: malformed request, using the standard API validation error. The optional JSON body must be empty. - 401 TOKEN_REQUIRED: bearer credential missing. - 401 TOKEN_INVALID: malformed JWT/version claim, invalid signature, wrong issuer/audience, or missing required claims. Do not retry that credential. - 401 TOKEN_EXPIRED: the verified credential has expired. Obtain fresh credentials through normal issuance; upgrade cannot extend its lifetime. - 409 TOKEN_UPGRADE_UNSUPPORTED: the token version differs from the current version, including newer versions. No converters are implemented in preparation; no token is returned. - 503 TOKEN_UPGRADE_UNAVAILABLE: verification dependencies are temporarily unavailable. Retry with bounded backoff and Retry-After. - 500: unexpected internal failure, using the standard server error response.  Reserved for the later conversion implementation: - 200: a replacement JWT containing version: JWT_VERSION, with reconstructed authority, preserved scope/restrictions, and expiration no later than the original token's. - 403 TOKEN_UPGRADE_FORBIDDEN: identity/access revoked or credential ineligible for conversion. - 409 TOKEN_UPGRADE_NOT_POSSIBLE: insufficient verified context to reconstruct authority safely. - 503 TOKEN_VERSION_TOO_NEW_FOR_SERVER: a newer token encountered during a mixed-version rollout; retain it and retry with bounded backoff. Preparation uses TOKEN_UPGRADE_UNSUPPORTED for every differing version instead.  Same-version success does not reload permissions or revalidate database assignments; it only returns the credential already supplied. Expired credentials are never upgraded solely on possession of the expired JWT. Existing /token/refresh and /token/revoke routes remain removed.
+
+        :param body:
+        :type body: object
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._upgrade_token_serialize(
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TokenUpgradeResponse",
+            '400': None,
+            '401': "TokenUpgradeErrorResponse",
+            '403': "TokenUpgradeErrorResponse",
+            '409': "TokenUpgradeErrorResponse",
+            '500': None,
+            '503': "TokenUpgradeErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def upgrade_token_with_http_info(
+        self,
+        body: Optional[Dict[str, Any]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TokenUpgradeResponse]:
+        """Upgrade a Vertesia JWT to the current JWT version
+
+        This endpoint is only intended for migrations and JWT feature upgrades that change the token contract. It is not a general authentication, token issuance or lifetime-refresh endpoint, and callers should not invoke it periodically to keep credentials alive.  Authenticates the bearer JWT against this deployment's trusted STS issuers and audiences. The target is always the server's current JWT_VERSION; target_version is not accepted. It does not replace normal issuance or an OAuth refresh-token grant.  Preparation behavior (JWT version 0): - 200: the verified token is already current and is returned byte-for-byte unchanged. Missing version means 0; jwt_version in the response reports 0 without adding a claim to the signed token. expires_in is the remaining lifetime. - 400: malformed request, using the standard API validation error. The optional JSON body must be empty. - 401 TOKEN_REQUIRED: bearer credential missing. - 401 TOKEN_INVALID: malformed JWT/version claim, invalid signature, wrong issuer/audience, or missing required claims. Do not retry that credential. - 401 TOKEN_EXPIRED: the verified credential has expired. Obtain fresh credentials through normal issuance; upgrade cannot extend its lifetime. - 409 TOKEN_UPGRADE_UNSUPPORTED: the token version differs from the current version, including newer versions. No converters are implemented in preparation; no token is returned. - 503 TOKEN_UPGRADE_UNAVAILABLE: verification dependencies are temporarily unavailable. Retry with bounded backoff and Retry-After. - 500: unexpected internal failure, using the standard server error response.  Reserved for the later conversion implementation: - 200: a replacement JWT containing version: JWT_VERSION, with reconstructed authority, preserved scope/restrictions, and expiration no later than the original token's. - 403 TOKEN_UPGRADE_FORBIDDEN: identity/access revoked or credential ineligible for conversion. - 409 TOKEN_UPGRADE_NOT_POSSIBLE: insufficient verified context to reconstruct authority safely. - 503 TOKEN_VERSION_TOO_NEW_FOR_SERVER: a newer token encountered during a mixed-version rollout; retain it and retry with bounded backoff. Preparation uses TOKEN_UPGRADE_UNSUPPORTED for every differing version instead.  Same-version success does not reload permissions or revalidate database assignments; it only returns the credential already supplied. Expired credentials are never upgraded solely on possession of the expired JWT. Existing /token/refresh and /token/revoke routes remain removed.
+
+        :param body:
+        :type body: object
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._upgrade_token_serialize(
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TokenUpgradeResponse",
+            '400': None,
+            '401': "TokenUpgradeErrorResponse",
+            '403': "TokenUpgradeErrorResponse",
+            '409': "TokenUpgradeErrorResponse",
+            '500': None,
+            '503': "TokenUpgradeErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def upgrade_token_without_preload_content(
+        self,
+        body: Optional[Dict[str, Any]] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Upgrade a Vertesia JWT to the current JWT version
+
+        This endpoint is only intended for migrations and JWT feature upgrades that change the token contract. It is not a general authentication, token issuance or lifetime-refresh endpoint, and callers should not invoke it periodically to keep credentials alive.  Authenticates the bearer JWT against this deployment's trusted STS issuers and audiences. The target is always the server's current JWT_VERSION; target_version is not accepted. It does not replace normal issuance or an OAuth refresh-token grant.  Preparation behavior (JWT version 0): - 200: the verified token is already current and is returned byte-for-byte unchanged. Missing version means 0; jwt_version in the response reports 0 without adding a claim to the signed token. expires_in is the remaining lifetime. - 400: malformed request, using the standard API validation error. The optional JSON body must be empty. - 401 TOKEN_REQUIRED: bearer credential missing. - 401 TOKEN_INVALID: malformed JWT/version claim, invalid signature, wrong issuer/audience, or missing required claims. Do not retry that credential. - 401 TOKEN_EXPIRED: the verified credential has expired. Obtain fresh credentials through normal issuance; upgrade cannot extend its lifetime. - 409 TOKEN_UPGRADE_UNSUPPORTED: the token version differs from the current version, including newer versions. No converters are implemented in preparation; no token is returned. - 503 TOKEN_UPGRADE_UNAVAILABLE: verification dependencies are temporarily unavailable. Retry with bounded backoff and Retry-After. - 500: unexpected internal failure, using the standard server error response.  Reserved for the later conversion implementation: - 200: a replacement JWT containing version: JWT_VERSION, with reconstructed authority, preserved scope/restrictions, and expiration no later than the original token's. - 403 TOKEN_UPGRADE_FORBIDDEN: identity/access revoked or credential ineligible for conversion. - 409 TOKEN_UPGRADE_NOT_POSSIBLE: insufficient verified context to reconstruct authority safely. - 503 TOKEN_VERSION_TOO_NEW_FOR_SERVER: a newer token encountered during a mixed-version rollout; retain it and retry with bounded backoff. Preparation uses TOKEN_UPGRADE_UNSUPPORTED for every differing version instead.  Same-version success does not reload permissions or revalidate database assignments; it only returns the credential already supplied. Expired credentials are never upgraded solely on possession of the expired JWT. Existing /token/refresh and /token/revoke routes remain removed.
+
+        :param body:
+        :type body: object
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._upgrade_token_serialize(
+            body=body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "TokenUpgradeResponse",
+            '400': None,
+            '401': "TokenUpgradeErrorResponse",
+            '403': "TokenUpgradeErrorResponse",
+            '409': "TokenUpgradeErrorResponse",
+            '500': None,
+            '503': "TokenUpgradeErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _upgrade_token_serialize(
+        self,
+        body,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if body is not None:
+            _body_params = body
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/token/upgrade',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
