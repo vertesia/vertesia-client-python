@@ -1,4 +1,5 @@
 import base64
+import inspect
 import json
 import threading
 import time
@@ -8,10 +9,15 @@ from types import SimpleNamespace
 
 from pydantic import StrictStr, ValidationError, validate_call
 
-from scripts.patch_forward_compat_enums import patch_client_headers
+from scripts.patch_forward_compat_enums import (
+    CONFIGURATION_POSITIONAL,
+    patch_client_headers,
+    patch_configuration_signature,
+)
 from vertesia_client import Client, ClientOptions, VertesiaClientError
 from vertesia_client._user_agent import USER_AGENT
 from vertesia_client.client import DEFAULT_API_VERSION, _bind_api_version
+from vertesia_client.openapi import ApiClient, Configuration
 from vertesia_client.openapi.models.complex_search_payload import ComplexSearchPayload
 
 
@@ -334,6 +340,79 @@ class HeaderDefaultsPatchTest(unittest.TestCase):
 
         exec(textwrap.dedent(patched), namespace)
         self.assertEqual(headers, {"X-Api-Version": "20260101", "User-Agent": "client"})
+
+    def test_patches_the_case_insensitive_merge(self):
+        # OpenAPI Generator 7.28 merges headers case-insensitively, with later sources winning.
+        source = "        header_params = self._merge_headers(header_params, self.default_headers)\n"
+        patched = patch_client_headers(source)
+        self.assertEqual(patched, "        header_params = self._merge_headers(self.default_headers, header_params)\n")
+        self.assertEqual(patch_client_headers(patched), patched)
+
+    def test_unknown_merge_fails(self):
+        with self.assertRaises(SystemExit):
+            patch_client_headers("        header_params = dict(self.default_headers)\n")
+
+    def test_generated_client_keeps_the_request_headers(self):
+        # Runs against the generated, patched api_client.py.
+        client = ApiClient(Configuration(host="https://api.example.test"))
+        client.set_default_header("x-api-version", "20260918")
+        client.set_default_header("X-Trace", "default")
+        _, _, headers, _, _ = client.param_serialize("GET", "/runs", header_params={"X-Api-Version": "20260101"})
+        versions = [value for name, value in headers.items() if name.lower() == "x-api-version"]
+        self.assertEqual(versions, ["20260101"])
+        self.assertEqual(headers["X-Trace"], "default")
+
+
+def configuration_source(parameters: list[str], keyword_only: list[str]) -> str:
+    lines = [f"        {name}: Optional[str]=None,\n" for name in parameters]
+    lines += ["        *,\n"] * bool(keyword_only) + [
+        f"        {name}: Optional[bool] = None,\n" for name in keyword_only
+    ]
+    return (
+        "class Configuration:\n    def __init__(\n        self,\n" + "".join(lines) + "    ) -> None:\n        pass\n"
+    )
+
+
+class ConfigurationSignaturePatchTest(unittest.TestCase):
+    def test_added_parameters_become_keyword_only(self):
+        # OpenAPI Generator 7.28 inserted no_proxy after proxy, and proxy_ssl_context after proxy_headers.
+        generated = list(CONFIGURATION_POSITIONAL)
+        generated.insert(generated.index("proxy") + 1, "no_proxy")
+        generated.insert(generated.index("proxy_headers") + 1, "proxy_ssl_context")
+        for keyword_only in (["debug"], []):
+            with self.subTest(keyword_only=keyword_only):
+                patched = patch_configuration_signature(configuration_source(generated, keyword_only))
+                namespace = {"Optional": __import__("typing").Optional}
+                exec(patched, namespace)
+                parameters = inspect.signature(namespace["Configuration"].__init__).parameters.values()
+                positional = [p.name for p in parameters if p.kind is p.POSITIONAL_OR_KEYWORD][1:]
+                self.assertEqual(positional, list(CONFIGURATION_POSITIONAL))
+                self.assertEqual(
+                    [p.name for p in parameters if p.kind is p.KEYWORD_ONLY],
+                    [*keyword_only, "no_proxy", "proxy_ssl_context"],
+                )
+                self.assertEqual(patch_configuration_signature(patched), patched)
+
+    def test_known_signature_is_left_unchanged(self):
+        source = configuration_source(list(CONFIGURATION_POSITIONAL), ["debug"])
+        self.assertEqual(patch_configuration_signature(source), source)
+
+    def test_lost_or_reordered_parameter_fails(self):
+        for parameters in (list(CONFIGURATION_POSITIONAL[1:]), list(reversed(CONFIGURATION_POSITIONAL))):
+            with self.subTest(first=parameters[0]), self.assertRaises(SystemExit):
+                patch_configuration_signature(configuration_source(parameters, ["debug"]))
+
+    def test_generated_configuration_keeps_its_positional_parameters(self):
+        # Runs against the generated, patched configuration.py.
+        parameters = inspect.signature(Configuration.__init__).parameters.values()
+        positional = [p.name for p in parameters if p.kind is p.POSITIONAL_OR_KEYWORD][1:]
+        self.assertEqual(positional, list(CONFIGURATION_POSITIONAL))
+        # proxy and proxy_headers by position, as a caller of the earlier releases could write them.
+        arguments = [None] * CONFIGURATION_POSITIONAL.index("proxy")
+        headers = {"Proxy-Authorization": "Basic dTpw"}
+        configuration = Configuration(*arguments, "http://proxy.example.test:3128", headers)
+        self.assertEqual(configuration.proxy_headers, headers)
+        self.assertTrue(ApiClient(configuration))
 
 
 if __name__ == "__main__":

@@ -136,6 +136,44 @@ class PatchValueConstraintsTest(unittest.TestCase):
         # The Test workflow re-runs the script on already patched sources.
         self.assertEqual(patch_value_constraints(patched), patched)
 
+    def test_removes_pattern_validators_that_run_before_type_validation(self):
+        # OpenAPI Generator 7.28 writes the pattern validators in this form.
+        source = (
+            "class Example(BaseModel):\n"
+            "    id: Optional[StrictStr] = None\n"
+            "\n"
+            "    @field_validator('id', mode=\"before\")\n"
+            "    def id_validate_regular_expression(cls, value):\n"
+            '        """Validates the regular expression"""\n'
+            "        if value is None:\n"
+            "            return value\n"
+            "\n"
+            '        if isinstance(value, str) and not re.match(r"^[0-9a-f]{24}$", value):\n'
+            '            raise ValueError(r"must validate the regular expression /^[0-9a-f]{24}$/")\n'
+            "        return value\n"
+            "\n"
+            "    model_config = ConfigDict(\n"
+            "        validate_assignment=True,\n"
+            "    )\n"
+        )
+        patched = patch_value_constraints(source)
+        self.assertEqual(
+            patched,
+            "class Example(BaseModel):\n    id: Optional[StrictStr] = None\n\n"
+            "    model_config = ConfigDict(\n        validate_assignment=True,\n    )\n",
+        )
+        self.assertEqual(patch_value_constraints(patched), patched)
+
+    def test_unknown_pattern_validator_form_fails(self):
+        # A release that writes the validators another way must fail the generation, not keep the patterns.
+        source = (
+            "    @field_validator('id', mode=\"wrap\")\n"
+            "    def id_validate_regular_expression(cls, value):\n"
+            "        return value\n"
+        )
+        with self.assertRaises(SystemExit):
+            patch_value_constraints(source)
+
     def test_source_without_constraints_is_left_unchanged(self):
         source = 'class Example(BaseModel):\n    id: StrictStr = Field(description="x")\n'
         self.assertEqual(patch_value_constraints(source), source)
