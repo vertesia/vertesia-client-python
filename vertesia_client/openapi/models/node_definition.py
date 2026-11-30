@@ -137,8 +137,7 @@ class NodeDefinition(BaseModel):
         _items = []
         if self.transitions:
             for _item_transitions in self.transitions:
-                if _item_transitions:
-                    _items.append(_item_transitions.to_dict())
+                _items.append(_item_transitions.to_dict() if _item_transitions is not None else None)
             _dict['transitions'] = _items
         # override the default output from pydantic by calling `to_dict()` of agent_policy
         if self.agent_policy:
@@ -159,8 +158,7 @@ class NodeDefinition(BaseModel):
         _items = []
         if self.branches:
             for _item_branches in self.branches:
-                if _item_branches:
-                    _items.append(_item_branches.to_dict())
+                _items.append(_item_branches.to_dict() if _item_branches is not None else None)
             _dict['branches'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

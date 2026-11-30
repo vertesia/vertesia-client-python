@@ -85,8 +85,7 @@ class EventIngestTransform(BaseModel):
         _items = []
         if self.resource_rules:
             for _item_resource_rules in self.resource_rules:
-                if _item_resource_rules:
-                    _items.append(_item_resource_rules.to_dict())
+                _items.append(_item_resource_rules.to_dict() if _item_resource_rules is not None else None)
             _dict['resource_rules'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

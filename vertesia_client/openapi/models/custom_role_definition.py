@@ -80,8 +80,7 @@ class CustomRoleDefinition(BaseModel):
         _items = []
         if self.base_roles:
             for _item_base_roles in self.base_roles:
-                if _item_base_roles:
-                    _items.append(_item_base_roles.to_dict())
+                _items.append(_item_base_roles.to_dict() if _item_base_roles is not None else None)
             _dict['base_roles'] = _items
         return _dict
 

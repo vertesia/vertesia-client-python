@@ -298,7 +298,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -311,7 +311,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if approve_share_point_library_payload is not None:
@@ -319,7 +319,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -328,7 +328,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -338,7 +338,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -595,7 +595,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -606,7 +606,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if begin_share_point_organization_link_payload is not None:
@@ -614,7 +614,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -623,7 +623,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -633,7 +633,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -887,7 +887,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -898,7 +898,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if complete_share_point_organization_link_payload is not None:
@@ -906,7 +906,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -915,7 +915,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -925,7 +925,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1195,7 +1195,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1208,7 +1208,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if configure_share_point_library_reader_payload is not None:
@@ -1216,7 +1216,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1225,7 +1225,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1235,7 +1235,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1505,7 +1505,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1518,7 +1518,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if configure_share_point_organization_reader_payload is not None:
@@ -1526,7 +1526,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1535,7 +1535,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1545,7 +1545,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -1799,7 +1799,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1812,13 +1812,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2069,7 +2069,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2080,13 +2080,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2385,7 +2385,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2412,13 +2412,13 @@ class SharePointOnboardingApi:
             
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2665,7 +2665,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2676,13 +2676,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2943,7 +2943,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2956,13 +2956,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3223,7 +3223,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3236,13 +3236,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3505,7 +3505,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3518,13 +3518,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -3787,7 +3787,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -3800,13 +3800,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4053,7 +4053,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4064,13 +4064,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4334,7 +4334,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4349,13 +4349,13 @@ class SharePointOnboardingApi:
             
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4605,7 +4605,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4616,13 +4616,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -4885,7 +4885,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -4898,13 +4898,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5167,7 +5167,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5180,13 +5180,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5446,7 +5446,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5459,13 +5459,13 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5725,7 +5725,7 @@ class SharePointOnboardingApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -5736,7 +5736,7 @@ class SharePointOnboardingApi:
         # process the query parameters
         # process the header parameters
         if x_api_version is not None:
-            _header_params['x-api-version'] = x_api_version
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
         if share_point_library_context is not None:
@@ -5744,7 +5744,7 @@ class SharePointOnboardingApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -5753,7 +5753,7 @@ class SharePointOnboardingApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -5763,7 +5763,7 @@ class SharePointOnboardingApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

@@ -85,8 +85,7 @@ class ProcessAgentToolPhase(BaseModel):
         _items = []
         if self.tool_input_contains:
             for _item_tool_input_contains in self.tool_input_contains:
-                if _item_tool_input_contains:
-                    _items.append(_item_tool_input_contains.to_dict())
+                _items.append(_item_tool_input_contains.to_dict() if _item_tool_input_contains is not None else None)
             _dict['tool_input_contains'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

@@ -74,8 +74,7 @@ class ProcessResourcesDefinition(BaseModel):
         _field_dict = {}
         if self.scripts:
             for _key_scripts in self.scripts:
-                if self.scripts[_key_scripts]:
-                    _field_dict[_key_scripts] = self.scripts[_key_scripts].to_dict()
+                _field_dict[_key_scripts] = self.scripts[_key_scripts].to_dict() if self.scripts[_key_scripts] is not None else None
             _dict['scripts'] = _field_dict
         return _dict
 

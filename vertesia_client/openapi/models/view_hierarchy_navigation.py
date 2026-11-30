@@ -97,8 +97,7 @@ class ViewHierarchyNavigation(BaseModel):
         _items = []
         if self.levels:
             for _item_levels in self.levels:
-                if _item_levels:
-                    _items.append(_item_levels.to_dict())
+                _items.append(_item_levels.to_dict() if _item_levels is not None else None)
             _dict['levels'] = _items
         return _dict
 

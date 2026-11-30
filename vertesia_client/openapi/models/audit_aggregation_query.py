@@ -86,15 +86,13 @@ class AuditAggregationQuery(BaseModel):
         _items = []
         if self.group_by:
             for _item_group_by in self.group_by:
-                if _item_group_by:
-                    _items.append(_item_group_by.to_dict())
+                _items.append(_item_group_by.to_dict() if _item_group_by is not None else None)
             _dict['groupBy'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in metrics (list)
         _items = []
         if self.metrics:
             for _item_metrics in self.metrics:
-                if _item_metrics:
-                    _items.append(_item_metrics.to_dict())
+                _items.append(_item_metrics.to_dict() if _item_metrics is not None else None)
             _dict['metrics'] = _items
         return _dict
 

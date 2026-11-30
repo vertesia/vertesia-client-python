@@ -74,8 +74,7 @@ class SubscriptionWorkflowCatalog(BaseModel):
         _items = []
         if self.workflows:
             for _item_workflows in self.workflows:
-                if _item_workflows:
-                    _items.append(_item_workflows.to_dict())
+                _items.append(_item_workflows.to_dict() if _item_workflows is not None else None)
             _dict['workflows'] = _items
         return _dict
 

@@ -79,15 +79,13 @@ class DataTableForAI(BaseModel):
         _field_dict = {}
         if self.columns:
             for _key_columns in self.columns:
-                if self.columns[_key_columns]:
-                    _field_dict[_key_columns] = self.columns[_key_columns].to_dict()
+                _field_dict[_key_columns] = self.columns[_key_columns].to_dict() if self.columns[_key_columns] is not None else None
             _dict['columns'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each item in foreign_keys (list)
         _items = []
         if self.foreign_keys:
             for _item_foreign_keys in self.foreign_keys:
-                if _item_foreign_keys:
-                    _items.append(_item_foreign_keys.to_dict())
+                _items.append(_item_foreign_keys.to_dict() if _item_foreign_keys is not None else None)
             _dict['foreign_keys'] = _items
         return _dict
 

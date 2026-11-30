@@ -91,22 +91,19 @@ class CostAnalyticsResponse(BaseModel):
         _items = []
         if self.by_dimension:
             for _item_by_dimension in self.by_dimension:
-                if _item_by_dimension:
-                    _items.append(_item_by_dimension.to_dict())
+                _items.append(_item_by_dimension.to_dict() if _item_by_dimension is not None else None)
             _dict['by_dimension'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in time_series (list)
         _items = []
         if self.time_series:
             for _item_time_series in self.time_series:
-                if _item_time_series:
-                    _items.append(_item_time_series.to_dict())
+                _items.append(_item_time_series.to_dict() if _item_time_series is not None else None)
             _dict['time_series'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pricing (list)
         _items = []
         if self.pricing:
             for _item_pricing in self.pricing:
-                if _item_pricing:
-                    _items.append(_item_pricing.to_dict())
+                _items.append(_item_pricing.to_dict() if _item_pricing is not None else None)
             _dict['pricing'] = _items
         # override the default output from pydantic by calling `to_dict()` of pricing_coverage
         if self.pricing_coverage:

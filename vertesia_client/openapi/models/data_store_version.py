@@ -84,8 +84,7 @@ class DataStoreVersion(BaseModel):
         _field_dict = {}
         if self.tables:
             for _key_tables in self.tables:
-                if self.tables[_key_tables]:
-                    _field_dict[_key_tables] = self.tables[_key_tables].to_dict()
+                _field_dict[_key_tables] = self.tables[_key_tables].to_dict() if self.tables[_key_tables] is not None else None
             _dict['tables'] = _field_dict
         return _dict
 

@@ -95,8 +95,7 @@ class ViewListDisplay(BaseModel):
         _items = []
         if self.subtitle:
             for _item_subtitle in self.subtitle:
-                if _item_subtitle:
-                    _items.append(_item_subtitle.to_dict())
+                _items.append(_item_subtitle.to_dict() if _item_subtitle is not None else None)
             _dict['subtitle'] = _items
         # override the default output from pydantic by calling `to_dict()` of description
         if self.description:
@@ -108,8 +107,7 @@ class ViewListDisplay(BaseModel):
         _items = []
         if self.badges:
             for _item_badges in self.badges:
-                if _item_badges:
-                    _items.append(_item_badges.to_dict())
+                _items.append(_item_badges.to_dict() if _item_badges is not None else None)
             _dict['badges'] = _items
         return _dict
 

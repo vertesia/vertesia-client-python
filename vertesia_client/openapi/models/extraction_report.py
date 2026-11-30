@@ -78,15 +78,13 @@ class ExtractionReport(BaseModel):
         _items = []
         if self.normalized:
             for _item_normalized in self.normalized:
-                if _item_normalized:
-                    _items.append(_item_normalized.to_dict())
+                _items.append(_item_normalized.to_dict() if _item_normalized is not None else None)
             _dict['normalized'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in cleared (list)
         _items = []
         if self.cleared:
             for _item_cleared in self.cleared:
-                if _item_cleared:
-                    _items.append(_item_cleared.to_dict())
+                _items.append(_item_cleared.to_dict() if _item_cleared is not None else None)
             _dict['cleared'] = _items
         # override the default output from pydantic by calling `to_dict()` of repair
         if self.repair:

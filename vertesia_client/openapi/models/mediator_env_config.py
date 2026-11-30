@@ -78,15 +78,13 @@ class MediatorEnvConfig(BaseModel):
         _items = []
         if self.entries:
             for _item_entries in self.entries:
-                if _item_entries:
-                    _items.append(_item_entries.to_dict())
+                _items.append(_item_entries.to_dict() if _item_entries is not None else None)
             _dict['entries'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in mediators (list)
         _items = []
         if self.mediators:
             for _item_mediators in self.mediators:
-                if _item_mediators:
-                    _items.append(_item_mediators.to_dict())
+                _items.append(_item_mediators.to_dict() if _item_mediators is not None else None)
             _dict['mediators'] = _items
         # override the default output from pydantic by calling `to_dict()` of model_options
         if self.model_options:

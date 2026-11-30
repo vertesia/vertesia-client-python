@@ -97,8 +97,7 @@ class DSLActivityStep(BaseModel):
         _field_dict = {}
         if self.fetch:
             for _key_fetch in self.fetch:
-                if self.fetch[_key_fetch]:
-                    _field_dict[_key_fetch] = self.fetch[_key_fetch].to_dict()
+                _field_dict[_key_fetch] = self.fetch[_key_fetch].to_dict() if self.fetch[_key_fetch] is not None else None
             _dict['fetch'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:

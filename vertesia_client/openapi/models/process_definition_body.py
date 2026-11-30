@@ -98,8 +98,7 @@ class ProcessDefinitionBody(BaseModel):
         _field_dict = {}
         if self.nodes:
             for _key_nodes in self.nodes:
-                if self.nodes[_key_nodes]:
-                    _field_dict[_key_nodes] = self.nodes[_key_nodes].to_dict()
+                _field_dict[_key_nodes] = self.nodes[_key_nodes].to_dict() if self.nodes[_key_nodes] is not None else None
             _dict['nodes'] = _field_dict
         return _dict
 

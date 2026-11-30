@@ -198,7 +198,6 @@ __all__ = [
     "AppInstallationOAuthBinding",
     "AppInstallationOauthApproval",
     "AppInstallationPayload",
-    "AppInstallationPayloadMcpSharedParametersValue",
     "AppInstallationProviderBinding",
     "AppInstallationWithManifest",
     "AppInstanceAvailability",
@@ -1611,7 +1610,6 @@ from vertesia_client.openapi.models.app_installation_mcp_configuration import Ap
 from vertesia_client.openapi.models.app_installation_o_auth_binding import AppInstallationOAuthBinding as AppInstallationOAuthBinding
 from vertesia_client.openapi.models.app_installation_oauth_approval import AppInstallationOauthApproval as AppInstallationOauthApproval
 from vertesia_client.openapi.models.app_installation_payload import AppInstallationPayload as AppInstallationPayload
-from vertesia_client.openapi.models.app_installation_payload_mcp_shared_parameters_value import AppInstallationPayloadMcpSharedParametersValue as AppInstallationPayloadMcpSharedParametersValue
 from vertesia_client.openapi.models.app_installation_provider_binding import AppInstallationProviderBinding as AppInstallationProviderBinding
 from vertesia_client.openapi.models.app_installation_with_manifest import AppInstallationWithManifest as AppInstallationWithManifest
 from vertesia_client.openapi.models.app_instance_availability import AppInstanceAvailability as AppInstanceAvailability

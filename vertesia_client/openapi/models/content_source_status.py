@@ -102,8 +102,7 @@ class ContentSourceStatus(BaseModel):
         _items = []
         if self.recent_rounds:
             for _item_recent_rounds in self.recent_rounds:
-                if _item_recent_rounds:
-                    _items.append(_item_recent_rounds.to_dict())
+                _items.append(_item_recent_rounds.to_dict() if _item_recent_rounds is not None else None)
             _dict['recent_rounds'] = _items
         return _dict
 

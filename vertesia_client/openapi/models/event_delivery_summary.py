@@ -92,8 +92,7 @@ class EventDeliverySummary(BaseModel):
         _items = []
         if self.intents:
             for _item_intents in self.intents:
-                if _item_intents:
-                    _items.append(_item_intents.to_dict())
+                _items.append(_item_intents.to_dict() if _item_intents is not None else None)
             _dict['intents'] = _items
         # set to None if routing_error (nullable) is None
         # and model_fields_set contains the field

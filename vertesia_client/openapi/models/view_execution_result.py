@@ -92,15 +92,13 @@ class ViewExecutionResult(BaseModel):
         _items = []
         if self.hits:
             for _item_hits in self.hits:
-                if _item_hits:
-                    _items.append(_item_hits.to_dict())
+                _items.append(_item_hits.to_dict() if _item_hits is not None else None)
             _dict['hits'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in navigation (dict)
         _field_dict = {}
         if self.navigation:
             for _key_navigation in self.navigation:
-                if self.navigation[_key_navigation]:
-                    _field_dict[_key_navigation] = self.navigation[_key_navigation].to_dict()
+                _field_dict[_key_navigation] = self.navigation[_key_navigation].to_dict() if self.navigation[_key_navigation] is not None else None
             _dict['navigation'] = _field_dict
         return _dict
 

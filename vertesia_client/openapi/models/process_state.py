@@ -86,8 +86,7 @@ class ProcessState(BaseModel):
         _items = []
         if self.node_history:
             for _item_node_history in self.node_history:
-                if _item_node_history:
-                    _items.append(_item_node_history.to_dict())
+                _items.append(_item_node_history.to_dict() if _item_node_history is not None else None)
             _dict['node_history'] = _items
         # override the default output from pydantic by calling `to_dict()` of node_history_ref
         if self.node_history_ref:

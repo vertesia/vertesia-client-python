@@ -77,8 +77,7 @@ class ToolResultMeta(BaseModel):
         _items = []
         if self.resources:
             for _item_resources in self.resources:
-                if _item_resources:
-                    _items.append(_item_resources.to_dict())
+                _items.append(_item_resources.to_dict() if _item_resources is not None else None)
             _dict['resources'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

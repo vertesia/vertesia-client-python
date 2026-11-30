@@ -76,8 +76,7 @@ class MarkNotificationsReadPayload(BaseModel):
         _items = []
         if self.occurrences:
             for _item_occurrences in self.occurrences:
-                if _item_occurrences:
-                    _items.append(_item_occurrences.to_dict())
+                _items.append(_item_occurrences.to_dict() if _item_occurrences is not None else None)
             _dict['occurrences'] = _items
         return _dict
 

@@ -90,8 +90,7 @@ class QuotaStandingResponse(BaseModel):
         _items = []
         if self.api:
             for _item_api in self.api:
-                if _item_api:
-                    _items.append(_item_api.to_dict())
+                _items.append(_item_api.to_dict() if _item_api is not None else None)
             _dict['api'] = _items
         # override the default output from pydantic by calling `to_dict()` of admission
         if self.admission:

@@ -109,8 +109,7 @@ class InteractionCreatePayload(BaseModel):
         _items = []
         if self.prompts:
             for _item_prompts in self.prompts:
-                if _item_prompts:
-                    _items.append(_item_prompts.to_dict())
+                _items.append(_item_prompts.to_dict() if _item_prompts is not None else None)
             _dict['prompts'] = _items
         # override the default output from pydantic by calling `to_dict()` of agent_runner_options
         if self.agent_runner_options:

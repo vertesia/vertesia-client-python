@@ -74,8 +74,7 @@ class ListPendingAsksResponse(BaseModel):
         _items = []
         if self.asks:
             for _item_asks in self.asks:
-                if _item_asks:
-                    _items.append(_item_asks.to_dict())
+                _items.append(_item_asks.to_dict() if _item_asks is not None else None)
             _dict['asks'] = _items
         return _dict
 

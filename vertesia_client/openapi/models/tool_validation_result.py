@@ -84,8 +84,7 @@ class ToolValidationResult(BaseModel):
         _items = []
         if self.collisions:
             for _item_collisions in self.collisions:
-                if _item_collisions:
-                    _items.append(_item_collisions.to_dict())
+                _items.append(_item_collisions.to_dict() if _item_collisions is not None else None)
             _dict['collisions'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

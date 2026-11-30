@@ -96,10 +96,9 @@ class DSLChildWorkflowStepOptions(BaseModel):
         _field_dict_of_array = {}
         if self.search_attributes:
             for _key_search_attributes in self.search_attributes:
-                if self.search_attributes[_key_search_attributes] is not None:
-                    _field_dict_of_array[_key_search_attributes] = [
-                        _item.to_dict() for _item in self.search_attributes[_key_search_attributes]
-                    ]
+                _field_dict_of_array[_key_search_attributes] = [
+                    _item.to_dict() if _item is not None else None for _item in self.search_attributes[_key_search_attributes]
+                ] if self.search_attributes[_key_search_attributes] is not None else None
             _dict['searchAttributes'] = _field_dict_of_array
         # override the default output from pydantic by calling `to_dict()` of workflow_execution_timeout
         if self.workflow_execution_timeout:

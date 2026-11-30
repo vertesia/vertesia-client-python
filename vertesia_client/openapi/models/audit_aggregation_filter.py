@@ -83,15 +83,13 @@ class AuditAggregationFilter(BaseModel):
         _items = []
         if self.actions:
             for _item_actions in self.actions:
-                if _item_actions:
-                    _items.append(_item_actions.to_dict())
+                _items.append(_item_actions.to_dict() if _item_actions is not None else None)
             _dict['actions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in details (list)
         _items = []
         if self.details:
             for _item_details in self.details:
-                if _item_details:
-                    _items.append(_item_details.to_dict())
+                _items.append(_item_details.to_dict() if _item_details is not None else None)
             _dict['details'] = _items
         return _dict
 

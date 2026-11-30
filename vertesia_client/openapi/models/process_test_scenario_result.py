@@ -97,22 +97,19 @@ class ProcessTestScenarioResult(BaseModel):
         _items = []
         if self.node_history:
             for _item_node_history in self.node_history:
-                if _item_node_history:
-                    _items.append(_item_node_history.to_dict())
+                _items.append(_item_node_history.to_dict() if _item_node_history is not None else None)
             _dict['node_history'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in assertions (list)
         _items = []
         if self.assertions:
             for _item_assertions in self.assertions:
-                if _item_assertions:
-                    _items.append(_item_assertions.to_dict())
+                _items.append(_item_assertions.to_dict() if _item_assertions is not None else None)
             _dict['assertions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in actor_decisions (list)
         _items = []
         if self.actor_decisions:
             for _item_actor_decisions in self.actor_decisions:
-                if _item_actor_decisions:
-                    _items.append(_item_actor_decisions.to_dict())
+                _items.append(_item_actor_decisions.to_dict() if _item_actor_decisions is not None else None)
             _dict['actor_decisions'] = _items
         # override the default output from pydantic by calling `to_dict()` of coverage
         if self.coverage:
@@ -121,8 +118,7 @@ class ProcessTestScenarioResult(BaseModel):
         _items = []
         if self.child_traces:
             for _item_child_traces in self.child_traces:
-                if _item_child_traces:
-                    _items.append(_item_child_traces.to_dict())
+                _items.append(_item_child_traces.to_dict() if _item_child_traces is not None else None)
             _dict['child_traces'] = _items
         return _dict
 

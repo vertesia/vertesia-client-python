@@ -87,8 +87,7 @@ class CompositeAppMenuNavItem(BaseModel):
         _items = []
         if self.children:
             for _item_children in self.children:
-                if _item_children:
-                    _items.append(_item_children.to_dict())
+                _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # set to None if description (nullable) is None
         # and model_fields_set contains the field

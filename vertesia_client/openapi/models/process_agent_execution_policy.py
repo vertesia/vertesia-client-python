@@ -89,15 +89,13 @@ class ProcessAgentExecutionPolicy(BaseModel):
         _items = []
         if self.phases:
             for _item_phases in self.phases:
-                if _item_phases:
-                    _items.append(_item_phases.to_dict())
+                _items.append(_item_phases.to_dict() if _item_phases is not None else None)
             _dict['phases'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in phase_resets (list)
         _items = []
         if self.phase_resets:
             for _item_phase_resets in self.phase_resets:
-                if _item_phase_resets:
-                    _items.append(_item_phase_resets.to_dict())
+                _items.append(_item_phase_resets.to_dict() if _item_phase_resets is not None else None)
             _dict['phase_resets'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

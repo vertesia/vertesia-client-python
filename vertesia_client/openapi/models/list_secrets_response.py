@@ -74,8 +74,7 @@ class ListSecretsResponse(BaseModel):
         _items = []
         if self.secrets:
             for _item_secrets in self.secrets:
-                if _item_secrets:
-                    _items.append(_item_secrets.to_dict())
+                _items.append(_item_secrets.to_dict() if _item_secrets is not None else None)
             _dict['secrets'] = _items
         return _dict
 

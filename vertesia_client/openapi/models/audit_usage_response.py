@@ -90,8 +90,7 @@ class AuditUsageResponse(BaseModel):
         _items = []
         if self.timeline:
             for _item_timeline in self.timeline:
-                if _item_timeline:
-                    _items.append(_item_timeline.to_dict())
+                _items.append(_item_timeline.to_dict() if _item_timeline is not None else None)
             _dict['timeline'] = _items
         return _dict
 

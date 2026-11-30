@@ -124,8 +124,7 @@ class CreateContentObjectPayload(BaseModel):
         _items = []
         if self.inherited_properties:
             for _item_inherited_properties in self.inherited_properties:
-                if _item_inherited_properties:
-                    _items.append(_item_inherited_properties.to_dict())
+                _items.append(_item_inherited_properties.to_dict() if _item_inherited_properties is not None else None)
             _dict['inherited_properties'] = _items
         # override the default output from pydantic by calling `to_dict()` of content
         if self.content:

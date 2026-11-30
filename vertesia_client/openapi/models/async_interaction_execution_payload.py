@@ -34,12 +34,12 @@ class AsyncInteractionExecutionPayload(BaseModel):
     AsyncInteractionExecutionPayload
     """ # noqa: E501
     interaction: Annotated[str, Field(strict=True)] = Field(description="The interaction name and suffixed by an optional tag or version separated from the name using a @ character If no version/tag part is specified then the latest version is used. Example: ReviewContract, ReviewContract@draft, ReviewContract@1, ReviewContract@some-tag")
-    data: Optional[Any] = None
+    data: Optional[Any] = Field(default=None, description="If a `@memory` property exists on the input data then the value will be used as the value of a memory pack location. and the other properties of the data will contain the memory pack mapping.")
     config: Optional[InteractionExecutionConfiguration] = None
     result_schema: Optional[AsyncConversationExecutionPayloadResultSchema] = None
     do_validate: Optional[StrictBool] = None
     tags: Optional[List[StrictStr]] = None
-    conversation: Optional[Any] = None
+    conversation: Optional[Any] = Field(default=None, description="The conversation state to be used in the execution if any. If the `true` is passed then the conversation will be returned in the result. The true value must be used for the first execution that starts the conversation. If conversation is falsy then no conversation is returned back. For regular executions the conversation is not returned back to save memory.")
     workflow: Optional[ExecutionRunWorkflow] = Field(default=None, description="The workflow related to this Interaction Run.")
     prompts: Optional[List[InCodePrompt]] = Field(default=None, description="Only used by ad-hoc interactions which defines the prompt in the execution payload itself These are temporary interactions using \"tmp:\" suffix.")
     async_completion: Optional[AsyncCompletionOptions] = Field(default=None, description="Options for async completion and/or streaming LLM response chunks to Redis. Used by agent workflows for async activity completion and real-time streaming.", alias="asyncCompletion")
@@ -111,8 +111,7 @@ class AsyncInteractionExecutionPayload(BaseModel):
         _items = []
         if self.prompts:
             for _item_prompts in self.prompts:
-                if _item_prompts:
-                    _items.append(_item_prompts.to_dict())
+                _items.append(_item_prompts.to_dict() if _item_prompts is not None else None)
             _dict['prompts'] = _items
         # override the default output from pydantic by calling `to_dict()` of async_completion
         if self.async_completion:

@@ -134,22 +134,19 @@ class ContentObjectApiResponse(BaseModel):
         _items = []
         if self.search_type_result:
             for _item_search_type_result in self.search_type_result:
-                if _item_search_type_result:
-                    _items.append(_item_search_type_result.to_dict())
+                _items.append(_item_search_type_result.to_dict() if _item_search_type_result is not None else None)
             _dict['searchTypeResult'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in embeddings (dict)
         _field_dict = {}
         if self.embeddings:
             for _key_embeddings in self.embeddings:
-                if self.embeddings[_key_embeddings]:
-                    _field_dict[_key_embeddings] = self.embeddings[_key_embeddings].to_dict()
+                _field_dict[_key_embeddings] = self.embeddings[_key_embeddings].to_dict() if self.embeddings[_key_embeddings] is not None else None
             _dict['embeddings'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each item in inherited_properties (list)
         _items = []
         if self.inherited_properties:
             for _item_inherited_properties in self.inherited_properties:
-                if _item_inherited_properties:
-                    _items.append(_item_inherited_properties.to_dict())
+                _items.append(_item_inherited_properties.to_dict() if _item_inherited_properties is not None else None)
             _dict['inherited_properties'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

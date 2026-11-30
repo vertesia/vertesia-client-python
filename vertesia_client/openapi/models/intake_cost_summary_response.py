@@ -101,8 +101,7 @@ class IntakeCostSummaryResponse(BaseModel):
         _items = []
         if self.time_series:
             for _item_time_series in self.time_series:
-                if _item_time_series:
-                    _items.append(_item_time_series.to_dict())
+                _items.append(_item_time_series.to_dict() if _item_time_series is not None else None)
             _dict['time_series'] = _items
         # override the default output from pydantic by calling `to_dict()` of per_page
         if self.per_page:
@@ -111,29 +110,25 @@ class IntakeCostSummaryResponse(BaseModel):
         _items = []
         if self.by_content_type:
             for _item_by_content_type in self.by_content_type:
-                if _item_by_content_type:
-                    _items.append(_item_by_content_type.to_dict())
+                _items.append(_item_by_content_type.to_dict() if _item_by_content_type is not None else None)
             _dict['by_content_type'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in by_content_nature (list)
         _items = []
         if self.by_content_nature:
             for _item_by_content_nature in self.by_content_nature:
-                if _item_by_content_nature:
-                    _items.append(_item_by_content_nature.to_dict())
+                _items.append(_item_by_content_nature.to_dict() if _item_by_content_nature is not None else None)
             _dict['by_content_nature'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in by_outcome (list)
         _items = []
         if self.by_outcome:
             for _item_by_outcome in self.by_outcome:
-                if _item_by_outcome:
-                    _items.append(_item_by_outcome.to_dict())
+                _items.append(_item_by_outcome.to_dict() if _item_by_outcome is not None else None)
             _dict['by_outcome'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in top_documents (list)
         _items = []
         if self.top_documents:
             for _item_top_documents in self.top_documents:
-                if _item_top_documents:
-                    _items.append(_item_top_documents.to_dict())
+                _items.append(_item_top_documents.to_dict() if _item_top_documents is not None else None)
             _dict['top_documents'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

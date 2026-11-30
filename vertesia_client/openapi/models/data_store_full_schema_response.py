@@ -88,15 +88,13 @@ class DataStoreFullSchemaResponse(BaseModel):
         _items = []
         if self.tables:
             for _item_tables in self.tables:
-                if _item_tables:
-                    _items.append(_item_tables.to_dict())
+                _items.append(_item_tables.to_dict() if _item_tables is not None else None)
             _dict['tables'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in relationships (list)
         _items = []
         if self.relationships:
             for _item_relationships in self.relationships:
-                if _item_relationships:
-                    _items.append(_item_relationships.to_dict())
+                _items.append(_item_relationships.to_dict() if _item_relationships is not None else None)
             _dict['relationships'] = _items
         return _dict
 

@@ -89,8 +89,7 @@ class RunSearchPayload(BaseModel):
         _items = []
         if self.facets:
             for _item_facets in self.facets:
-                if _item_facets:
-                    _items.append(_item_facets.to_dict())
+                _items.append(_item_facets.to_dict() if _item_facets is not None else None)
             _dict['facets'] = _items
         # override the default output from pydantic by calling `to_dict()` of query
         if self.query:
@@ -99,8 +98,7 @@ class RunSearchPayload(BaseModel):
         _items = []
         if self.sort:
             for _item_sort in self.sort:
-                if _item_sort:
-                    _items.append(_item_sort.to_dict())
+                _items.append(_item_sort.to_dict() if _item_sort is not None else None)
             _dict['sort'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

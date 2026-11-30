@@ -93,8 +93,7 @@ class ExecutionEnvironment(BaseModel):
         _items = []
         if self.enabled_models:
             for _item_enabled_models in self.enabled_models:
-                if _item_enabled_models:
-                    _items.append(_item_enabled_models.to_dict())
+                _items.append(_item_enabled_models.to_dict() if _item_enabled_models is not None else None)
             _dict['enabled_models'] = _items
         # override the default output from pydantic by calling `to_dict()` of settings
         if self.settings:

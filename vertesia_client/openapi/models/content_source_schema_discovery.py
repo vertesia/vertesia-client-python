@@ -79,15 +79,13 @@ class ContentSourceSchemaDiscovery(BaseModel):
         _items = []
         if self.content_types:
             for _item_content_types in self.content_types:
-                if _item_content_types:
-                    _items.append(_item_content_types.to_dict())
+                _items.append(_item_content_types.to_dict() if _item_content_types is not None else None)
             _dict['content_types'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in columns (list)
         _items = []
         if self.columns:
             for _item_columns in self.columns:
-                if _item_columns:
-                    _items.append(_item_columns.to_dict())
+                _items.append(_item_columns.to_dict() if _item_columns is not None else None)
             _dict['columns'] = _items
         return _dict
 

@@ -99,8 +99,7 @@ class Project(BaseModel):
         _items = []
         if self.sharepoint_library_attachments:
             for _item_sharepoint_library_attachments in self.sharepoint_library_attachments:
-                if _item_sharepoint_library_attachments:
-                    _items.append(_item_sharepoint_library_attachments.to_dict())
+                _items.append(_item_sharepoint_library_attachments.to_dict() if _item_sharepoint_library_attachments is not None else None)
             _dict['sharepoint_library_attachments'] = _items
         # override the default output from pydantic by calling `to_dict()` of configuration
         if self.configuration:

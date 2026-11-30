@@ -131,8 +131,7 @@ class InteractionExecutionResult(BaseModel):
         _items = []
         if self.result:
             for _item_result in self.result:
-                if _item_result:
-                    _items.append(_item_result.to_dict())
+                _items.append(_item_result.to_dict() if _item_result is not None else None)
             _dict['result'] = _items
         # override the default output from pydantic by calling `to_dict()` of environment
         if self.environment:
@@ -147,8 +146,7 @@ class InteractionExecutionResult(BaseModel):
         _items = []
         if self.prompt_cache_diagnostics:
             for _item_prompt_cache_diagnostics in self.prompt_cache_diagnostics:
-                if _item_prompt_cache_diagnostics:
-                    _items.append(_item_prompt_cache_diagnostics.to_dict())
+                _items.append(_item_prompt_cache_diagnostics.to_dict() if _item_prompt_cache_diagnostics is not None else None)
             _dict['prompt_cache_diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of config
         if self.config:
@@ -169,8 +167,7 @@ class InteractionExecutionResult(BaseModel):
         _items = []
         if self.tool_use:
             for _item_tool_use in self.tool_use:
-                if _item_tool_use:
-                    _items.append(_item_tool_use.to_dict())
+                _items.append(_item_tool_use.to_dict() if _item_tool_use is not None else None)
             _dict['tool_use'] = _items
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:

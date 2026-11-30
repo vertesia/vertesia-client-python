@@ -76,8 +76,7 @@ class UpdateProcessTestSuitePayload(BaseModel):
         _items = []
         if self.scenarios:
             for _item_scenarios in self.scenarios:
-                if _item_scenarios:
-                    _items.append(_item_scenarios.to_dict())
+                _items.append(_item_scenarios.to_dict() if _item_scenarios is not None else None)
             _dict['scenarios'] = _items
         return _dict
 

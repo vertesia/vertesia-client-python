@@ -97,8 +97,7 @@ class MCPToolCollectionObject(BaseModel):
         _field_dict = {}
         if self.parameters:
             for _key_parameters in self.parameters:
-                if self.parameters[_key_parameters]:
-                    _field_dict[_key_parameters] = self.parameters[_key_parameters].to_dict()
+                _field_dict[_key_parameters] = self.parameters[_key_parameters].to_dict() if self.parameters[_key_parameters] is not None else None
             _dict['parameters'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of oauth_config
         if self.oauth_config:

@@ -92,8 +92,7 @@ class WorkflowAgentHistory(BaseModel):
         _items = []
         if self.agent_tasks:
             for _item_agent_tasks in self.agent_tasks:
-                if _item_agent_tasks:
-                    _items.append(_item_agent_tasks.to_dict())
+                _items.append(_item_agent_tasks.to_dict() if _item_agent_tasks is not None else None)
             _dict['agentTasks'] = _items
         return _dict
 

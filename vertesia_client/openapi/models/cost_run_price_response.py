@@ -95,15 +95,13 @@ class CostRunPriceResponse(BaseModel):
         _items = []
         if self.by_model:
             for _item_by_model in self.by_model:
-                if _item_by_model:
-                    _items.append(_item_by_model.to_dict())
+                _items.append(_item_by_model.to_dict() if _item_by_model is not None else None)
             _dict['by_model'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pricing (list)
         _items = []
         if self.pricing:
             for _item_pricing in self.pricing:
-                if _item_pricing:
-                    _items.append(_item_pricing.to_dict())
+                _items.append(_item_pricing.to_dict() if _item_pricing is not None else None)
             _dict['pricing'] = _items
         # override the default output from pydantic by calling `to_dict()` of pricing_coverage
         if self.pricing_coverage:

@@ -146,15 +146,13 @@ class ConversationState(BaseModel):
         _items = []
         if self.tool_use:
             for _item_tool_use in self.tool_use:
-                if _item_tool_use:
-                    _items.append(_item_tool_use.to_dict())
+                _items.append(_item_tool_use.to_dict() if _item_tool_use is not None else None)
             _dict['tool_use'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in tool_approval_grants (dict)
         _field_dict = {}
         if self.tool_approval_grants:
             for _key_tool_approval_grants in self.tool_approval_grants:
-                if self.tool_approval_grants[_key_tool_approval_grants]:
-                    _field_dict[_key_tool_approval_grants] = self.tool_approval_grants[_key_tool_approval_grants].to_dict()
+                _field_dict[_key_tool_approval_grants] = self.tool_approval_grants[_key_tool_approval_grants].to_dict() if self.tool_approval_grants[_key_tool_approval_grants] is not None else None
             _dict['tool_approval_grants'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of pending_tool_approval_results
         if self.pending_tool_approval_results:
@@ -163,17 +161,15 @@ class ConversationState(BaseModel):
         _field_dict_of_array = {}
         if self.tool_input_refs:
             for _key_tool_input_refs in self.tool_input_refs:
-                if self.tool_input_refs[_key_tool_input_refs] is not None:
-                    _field_dict_of_array[_key_tool_input_refs] = [
-                        _item.to_dict() for _item in self.tool_input_refs[_key_tool_input_refs]
-                    ]
+                _field_dict_of_array[_key_tool_input_refs] = [
+                    _item.to_dict() if _item is not None else None for _item in self.tool_input_refs[_key_tool_input_refs]
+                ] if self.tool_input_refs[_key_tool_input_refs] is not None else None
             _dict['tool_input_refs'] = _field_dict_of_array
         # override the default output from pydantic by calling `to_dict()` of each item in output (list)
         _items = []
         if self.output:
             for _item_output in self.output:
-                if _item_output:
-                    _items.append(_item_output.to_dict())
+                _items.append(_item_output.to_dict() if _item_output is not None else None)
             _dict['output'] = _items
         # override the default output from pydantic by calling `to_dict()` of token_usage
         if self.token_usage:
@@ -185,8 +181,7 @@ class ConversationState(BaseModel):
         _items = []
         if self.ancestors:
             for _item_ancestors in self.ancestors:
-                if _item_ancestors:
-                    _items.append(_item_ancestors.to_dict())
+                _items.append(_item_ancestors.to_dict() if _item_ancestors is not None else None)
             _dict['ancestors'] = _items
         # override the default output from pydantic by calling `to_dict()` of plan
         if self.plan:
@@ -201,8 +196,7 @@ class ConversationState(BaseModel):
         _items = []
         if self.used_skills:
             for _item_used_skills in self.used_skills:
-                if _item_used_skills:
-                    _items.append(_item_used_skills.to_dict())
+                _items.append(_item_used_skills.to_dict() if _item_used_skills is not None else None)
             _dict['used_skills'] = _items
         # override the default output from pydantic by calling `to_dict()` of budget
         if self.budget:
@@ -211,8 +205,7 @@ class ConversationState(BaseModel):
         _items = []
         if self.user_channels:
             for _item_user_channels in self.user_channels:
-                if _item_user_channels:
-                    _items.append(_item_user_channels.to_dict())
+                _items.append(_item_user_channels.to_dict() if _item_user_channels is not None else None)
             _dict['user_channels'] = _items
         # override the default output from pydantic by calling `to_dict()` of resolved_interaction
         if self.resolved_interaction:
@@ -224,15 +217,13 @@ class ConversationState(BaseModel):
         _items = []
         if self.pending_mcp_connections:
             for _item_pending_mcp_connections in self.pending_mcp_connections:
-                if _item_pending_mcp_connections:
-                    _items.append(_item_pending_mcp_connections.to_dict())
+                _items.append(_item_pending_mcp_connections.to_dict() if _item_pending_mcp_connections is not None else None)
             _dict['pending_mcp_connections'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in held_mcp_reconnects (list)
         _items = []
         if self.held_mcp_reconnects:
             for _item_held_mcp_reconnects in self.held_mcp_reconnects:
-                if _item_held_mcp_reconnects:
-                    _items.append(_item_held_mcp_reconnects.to_dict())
+                _items.append(_item_held_mcp_reconnects.to_dict() if _item_held_mcp_reconnects is not None else None)
             _dict['held_mcp_reconnects'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

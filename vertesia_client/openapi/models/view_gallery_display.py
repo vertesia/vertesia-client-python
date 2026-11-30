@@ -105,8 +105,7 @@ class ViewGalleryDisplay(BaseModel):
         _items = []
         if self.caption:
             for _item_caption in self.caption:
-                if _item_caption:
-                    _items.append(_item_caption.to_dict())
+                _items.append(_item_caption.to_dict() if _item_caption is not None else None)
             _dict['caption'] = _items
         return _dict
 

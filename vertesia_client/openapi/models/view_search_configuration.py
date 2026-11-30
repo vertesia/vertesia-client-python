@@ -90,15 +90,13 @@ class ViewSearchConfiguration(BaseModel):
         _items = []
         if self.fields:
             for _item_fields in self.fields:
-                if _item_fields:
-                    _items.append(_item_fields.to_dict())
+                _items.append(_item_fields.to_dict() if _item_fields is not None else None)
             _dict['fields'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in key_terms (list)
         _items = []
         if self.key_terms:
             for _item_key_terms in self.key_terms:
-                if _item_key_terms:
-                    _items.append(_item_key_terms.to_dict())
+                _items.append(_item_key_terms.to_dict() if _item_key_terms is not None else None)
             _dict['key_terms'] = _items
         # override the default output from pydantic by calling `to_dict()` of agentic
         if self.agentic:

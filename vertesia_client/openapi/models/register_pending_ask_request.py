@@ -83,15 +83,13 @@ class RegisterPendingAskRequest(BaseModel):
         _items = []
         if self.user_channels:
             for _item_user_channels in self.user_channels:
-                if _item_user_channels:
-                    _items.append(_item_user_channels.to_dict())
+                _items.append(_item_user_channels.to_dict() if _item_user_channels is not None else None)
             _dict['userChannels'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in task_fields (list)
         _items = []
         if self.task_fields:
             for _item_task_fields in self.task_fields:
-                if _item_task_fields:
-                    _items.append(_item_task_fields.to_dict())
+                _items.append(_item_task_fields.to_dict() if _item_task_fields is not None else None)
             _dict['taskFields'] = _items
         return _dict
 

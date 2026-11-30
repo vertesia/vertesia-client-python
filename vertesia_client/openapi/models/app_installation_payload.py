@@ -21,7 +21,6 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.app_access_control import AppAccessControl
-from vertesia_client.openapi.models.app_installation_payload_mcp_shared_parameters_value import AppInstallationPayloadMcpSharedParametersValue
 from vertesia_client.openapi.models.mcp_api_key_credential import McpApiKeyCredential
 from vertesia_client.openapi.models.o_auth_client_credentials import OAuthClientCredentials
 from typing import Optional, Set
@@ -37,8 +36,8 @@ class AppInstallationPayload(BaseModel):
     instance_key: Optional[Annotated[str, Field(strict=True)]] = None
     display_name: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional instance label. Send an empty string to clear the saved label; omit to preserve it.")
     namespace_overrides: Optional[Dict[str, Annotated[str, Field(strict=True)]]] = None
-    mcp_shared_parameters: Optional[Dict[str, Optional[AppInstallationPayloadMcpSharedParametersValue]]] = Field(default=None, description="Shared MCP parameter overrides. Omitted values are retained; null clears an override or restores its default.")
-    mcp_parameters: Optional[Dict[str, Dict[str, Optional[AppInstallationPayloadMcpSharedParametersValue]]]] = Field(default=None, description="Installation parameter overrides by MCP collection id. Omit to preserve; null clears an override. Secret inputs are write-only.")
+    mcp_shared_parameters: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Shared MCP parameter overrides. Omitted values are retained; null clears an override or restores its default.")
+    mcp_parameters: Optional[Dict[str, Dict[str, Optional[StrictStr]]]] = Field(default=None, description="Installation parameter overrides by MCP collection id. Omit to preserve; null clears an override. Secret inputs are write-only.")
     settings: Optional[Dict[str, Any]] = None
     access_control: Optional[AppAccessControl] = Field(default=None, description="Per-installation override of the manifest's `access_control` policy. When provided, takes precedence over the manifest default for every access check. Sibling of `settings` — admin-controlled, not part of the app's own settings JSON.  Three send-time semantics on update:  - Field omitted entirely from the payload → leave the existing override unchanged.  - Explicit `null` → clear the override, fall back to the manifest default.  - String enum → set the override to that value.  (On install, the same shape applies; omit or pass `null` to use the manifest default.)")
     approved_scopes: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = Field(default=None, description="OAuth scopes approved by the project manager during installation. The server records the approving user and timestamp; omitted defaults to all scopes requested by the selected deployment.")
@@ -89,42 +88,23 @@ class AppInstallationPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each value in mcp_shared_parameters (dict)
-        _field_dict = {}
-        if self.mcp_shared_parameters:
-            for _key_mcp_shared_parameters in self.mcp_shared_parameters:
-                if self.mcp_shared_parameters[_key_mcp_shared_parameters]:
-                    _field_dict[_key_mcp_shared_parameters] = self.mcp_shared_parameters[_key_mcp_shared_parameters].to_dict()
-            _dict['mcp_shared_parameters'] = _field_dict
-        # override the default output from pydantic by calling `to_dict()` of each value in mcp_parameters (dict of dict)
-        _field_dict_of_dict = {}
-        if self.mcp_parameters:
-            for _key_mcp_parameters, _value_mcp_parameters in self.mcp_parameters.items():
-                if _value_mcp_parameters is not None:
-                    _field_dict_of_dict[_key_mcp_parameters] = {
-                        _key: _value.to_dict() for _key, _value in _value_mcp_parameters.items()
-                    }
-            _dict['mcp_parameters'] = _field_dict_of_dict
         # override the default output from pydantic by calling `to_dict()` of each value in oauth_params (dict)
         _field_dict = {}
         if self.oauth_params:
             for _key_oauth_params in self.oauth_params:
-                if self.oauth_params[_key_oauth_params]:
-                    _field_dict[_key_oauth_params] = self.oauth_params[_key_oauth_params].to_dict()
+                _field_dict[_key_oauth_params] = self.oauth_params[_key_oauth_params].to_dict() if self.oauth_params[_key_oauth_params] is not None else None
             _dict['oauth_params'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each value in oauth_provider_params (dict)
         _field_dict = {}
         if self.oauth_provider_params:
             for _key_oauth_provider_params in self.oauth_provider_params:
-                if self.oauth_provider_params[_key_oauth_provider_params]:
-                    _field_dict[_key_oauth_provider_params] = self.oauth_provider_params[_key_oauth_provider_params].to_dict()
+                _field_dict[_key_oauth_provider_params] = self.oauth_provider_params[_key_oauth_provider_params].to_dict() if self.oauth_provider_params[_key_oauth_provider_params] is not None else None
             _dict['oauth_provider_params'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each value in api_key_params (dict)
         _field_dict = {}
         if self.api_key_params:
             for _key_api_key_params in self.api_key_params:
-                if self.api_key_params[_key_api_key_params]:
-                    _field_dict[_key_api_key_params] = self.api_key_params[_key_api_key_params].to_dict()
+                _field_dict[_key_api_key_params] = self.api_key_params[_key_api_key_params].to_dict() if self.api_key_params[_key_api_key_params] is not None else None
             _dict['api_key_params'] = _field_dict
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
@@ -158,24 +138,8 @@ class AppInstallationPayload(BaseModel):
             "instance_key": obj.get("instance_key"),
             "display_name": obj.get("display_name"),
             "namespace_overrides": obj.get("namespace_overrides"),
-            "mcp_shared_parameters": dict(
-                (_k, AppInstallationPayloadMcpSharedParametersValue.from_dict(_v))
-                for _k, _v in obj["mcp_shared_parameters"].items()
-            )
-            if obj.get("mcp_shared_parameters") is not None
-            else None,
-            "mcp_parameters": dict(
-                (_k, dict(
-                    (_ik, AppInstallationPayloadMcpSharedParametersValue.from_dict(_iv))
-                        for _ik, _iv in _v.items()
-                    )
-                    if _v is not None
-                    else None
-                )
-                for _k, _v in obj["mcp_parameters"].items()
-            )
-            if obj.get("mcp_parameters") is not None
-            else None,
+            "mcp_shared_parameters": obj.get("mcp_shared_parameters"),
+            "mcp_parameters": obj.get("mcp_parameters"),
             "settings": obj.get("settings"),
             "access_control": obj.get("access_control"),
             "approved_scopes": obj.get("approved_scopes"),

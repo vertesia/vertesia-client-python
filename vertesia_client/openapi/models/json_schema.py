@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from collections.abc import Mapping as _Mapping
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ModelWrapValidatorHandler as _ModelWrapValidatorHandler, StrictStr, model_validator as _model_validator
+from typing import Any, ClassVar, Dict, List, Optional, cast as _cast
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,10 +35,51 @@ class JSONSchema(BaseModel):
     format: Optional[StrictStr] = None
     editor: Optional[Any] = None
     default: Optional[Any] = None
-    additional_properties: Optional[JSONSchemaAdditionalProperties] = Field(default=None, alias="additionalProperties")
+    schema_additional_properties: Optional[JSONSchemaAdditionalProperties] = Field(default=None, validation_alias=AliasChoices("additionalProperties", "schema_additional_properties"), serialization_alias="additionalProperties")
     required: Optional[List[StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "description", "properties", "items", "format", "editor", "default", "additionalProperties", "required"]
+
+    @classmethod
+    def __preprocess_input_names(
+        cls,
+        obj: Any,
+        remove_hidden_storage_names: bool = True,
+    ) -> Any:
+        if not isinstance(obj, _Mapping):
+            return obj
+        obj = dict(obj)
+        if (
+            "additionalProperties" in obj
+            and "schema_additional_properties" in obj
+        ):
+            raise ValueError(
+                "%s received both %r and %r"
+                % (
+                    cls.__name__,
+                    "additionalProperties",
+                    "schema_additional_properties",
+                )
+            )
+        if "additionalProperties" not in obj and "schema_additional_properties" in obj:
+            obj["additionalProperties"] = obj["schema_additional_properties"]
+        obj.pop("schema_additional_properties", None)
+        return obj
+
+    # Pydantic passes the model instance to wrap validators during assignment:
+    # https://docs.pydantic.dev/2.11/migration/#changes-to-validators
+    # Private names also keep inherited model validators distinct:
+    # https://docs.pydantic.dev/2.11/concepts/validators/#on-inheritance
+    @_model_validator(mode="wrap")
+    @classmethod
+    def __validate_input_names(
+        cls,
+        obj: Any,
+        handler: _ModelWrapValidatorHandler[Self],
+    ) -> Self:
+        if not isinstance(obj, cls):
+            obj = cls.__preprocess_input_names(obj)
+        return handler(obj)
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,15 +126,14 @@ class JSONSchema(BaseModel):
         _field_dict = {}
         if self.properties:
             for _key_properties in self.properties:
-                if self.properties[_key_properties]:
-                    _field_dict[_key_properties] = self.properties[_key_properties].to_dict()
+                _field_dict[_key_properties] = self.properties[_key_properties].to_dict() if self.properties[_key_properties] is not None else None
             _dict['properties'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of items
         if self.items:
             _dict['items'] = self.items.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of additional_properties
-        if self.additional_properties:
-            _dict['additionalProperties'] = self.additional_properties.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of schema_additional_properties
+        if self.schema_additional_properties:
+            _dict['additionalProperties'] = self.schema_additional_properties.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -123,6 +164,14 @@ class JSONSchema(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
+
+        obj = _cast(
+            Dict[str, Any],
+            cls.__preprocess_input_names(
+                obj,
+                remove_hidden_storage_names=True,
+            ),
+        )
 
         _obj = cls.model_validate({
             "type": obj.get("type"),

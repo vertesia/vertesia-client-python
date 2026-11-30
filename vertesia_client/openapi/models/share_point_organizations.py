@@ -74,8 +74,7 @@ class SharePointOrganizations(BaseModel):
         _items = []
         if self.organizations:
             for _item_organizations in self.organizations:
-                if _item_organizations:
-                    _items.append(_item_organizations.to_dict())
+                _items.append(_item_organizations.to_dict() if _item_organizations is not None else None)
             _dict['organizations'] = _items
         return _dict
 

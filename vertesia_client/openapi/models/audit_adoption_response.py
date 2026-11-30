@@ -104,22 +104,19 @@ class AuditAdoptionResponse(BaseModel):
         _items = []
         if self.timeline:
             for _item_timeline in self.timeline:
-                if _item_timeline:
-                    _items.append(_item_timeline.to_dict())
+                _items.append(_item_timeline.to_dict() if _item_timeline is not None else None)
             _dict['timeline'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in active_day_distribution (list)
         _items = []
         if self.active_day_distribution:
             for _item_active_day_distribution in self.active_day_distribution:
-                if _item_active_day_distribution:
-                    _items.append(_item_active_day_distribution.to_dict())
+                _items.append(_item_active_day_distribution.to_dict() if _item_active_day_distribution is not None else None)
             _dict['active_day_distribution'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in top_projects (list)
         _items = []
         if self.top_projects:
             for _item_top_projects in self.top_projects:
-                if _item_top_projects:
-                    _items.append(_item_top_projects.to_dict())
+                _items.append(_item_top_projects.to_dict() if _item_top_projects is not None else None)
             _dict['top_projects'] = _items
         # override the default output from pydantic by calling `to_dict()` of history
         if self.history:

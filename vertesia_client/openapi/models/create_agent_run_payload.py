@@ -129,8 +129,7 @@ class CreateAgentRunPayload(BaseModel):
         _items = []
         if self.initial_tool_calls:
             for _item_initial_tool_calls in self.initial_tool_calls:
-                if _item_initial_tool_calls:
-                    _items.append(_item_initial_tool_calls.to_dict())
+                _items.append(_item_initial_tool_calls.to_dict() if _item_initial_tool_calls is not None else None)
             _dict['initial_tool_calls'] = _items
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
@@ -139,8 +138,7 @@ class CreateAgentRunPayload(BaseModel):
         _items = []
         if self.user_channels:
             for _item_user_channels in self.user_channels:
-                if _item_user_channels:
-                    _items.append(_item_user_channels.to_dict())
+                _items.append(_item_user_channels.to_dict() if _item_user_channels is not None else None)
             _dict['user_channels'] = _items
         # override the default output from pydantic by calling `to_dict()` of checkpoint
         if self.checkpoint:

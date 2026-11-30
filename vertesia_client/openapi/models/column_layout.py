@@ -31,7 +31,7 @@ class ColumnLayout(BaseModel):
     name: StrictStr = Field(description="The name to display in the table column")
     type: Optional[StrictStr] = Field(default=None, description="The type of the field specifies how the rendering will be done. If not specified the string type will be used. The type may contain additional parameters prepended using a web-like query string syntax: date?LLL")
     fallback: Optional[StrictStr] = Field(default=None, description="Path of an alternate field to display when the primary field is absent")
-    default: Optional[Any] = None
+    default: Optional[Any] = Field(default=None, description="A default value to be used if the field is not present in the object")
     __properties: ClassVar[List[str]] = ["field", "name", "type", "fallback", "default"]
 
     model_config = ConfigDict(

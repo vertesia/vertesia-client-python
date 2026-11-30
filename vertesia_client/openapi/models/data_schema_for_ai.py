@@ -87,15 +87,13 @@ class DataSchemaForAI(BaseModel):
         _field_dict = {}
         if self.tables:
             for _key_tables in self.tables:
-                if self.tables[_key_tables]:
-                    _field_dict[_key_tables] = self.tables[_key_tables].to_dict()
+                _field_dict[_key_tables] = self.tables[_key_tables].to_dict() if self.tables[_key_tables] is not None else None
             _dict['tables'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each item in relationships (list)
         _items = []
         if self.relationships:
             for _item_relationships in self.relationships:
-                if _item_relationships:
-                    _items.append(_item_relationships.to_dict())
+                _items.append(_item_relationships.to_dict() if _item_relationships is not None else None)
             _dict['relationships'] = _items
         return _dict
 

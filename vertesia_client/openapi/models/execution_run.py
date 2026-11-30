@@ -48,7 +48,7 @@ class ExecutionRun(BaseModel):
     parent: Optional[ExecutionRunParent] = None
     evaluation: Optional[ExecutionRunEvaluation] = None
     result: List[CompletionResult]
-    parameters: Optional[Any]
+    parameters: Optional[Any] = Field(description="The parameters used to create the interaction. If the parameters contains the special property \"@memory\" it will be used to locate a memory pack and the other properties will be used as the memory pack mapping.")
     tags: Optional[List[StrictStr]] = None
     interaction: Optional[ExecutionRunInteraction] = None
     environment: ExecutionEnvironmentRef = Field(description="Environment reference - populated with full object in API responses")
@@ -128,8 +128,7 @@ class ExecutionRun(BaseModel):
         _items = []
         if self.result:
             for _item_result in self.result:
-                if _item_result:
-                    _items.append(_item_result.to_dict())
+                _items.append(_item_result.to_dict() if _item_result is not None else None)
             _dict['result'] = _items
         # override the default output from pydantic by calling `to_dict()` of interaction
         if self.interaction:
@@ -147,8 +146,7 @@ class ExecutionRun(BaseModel):
         _items = []
         if self.prompt_cache_diagnostics:
             for _item_prompt_cache_diagnostics in self.prompt_cache_diagnostics:
-                if _item_prompt_cache_diagnostics:
-                    _items.append(_item_prompt_cache_diagnostics.to_dict())
+                _items.append(_item_prompt_cache_diagnostics.to_dict() if _item_prompt_cache_diagnostics is not None else None)
             _dict['prompt_cache_diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of account
         if self.account:

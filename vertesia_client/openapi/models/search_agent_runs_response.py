@@ -75,8 +75,7 @@ class SearchAgentRunsResponse(BaseModel):
         _items = []
         if self.hits:
             for _item_hits in self.hits:
-                if _item_hits:
-                    _items.append(_item_hits.to_dict())
+                _items.append(_item_hits.to_dict() if _item_hits is not None else None)
             _dict['hits'] = _items
         return _dict
 

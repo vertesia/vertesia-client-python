@@ -135,8 +135,7 @@ class Interaction(BaseModel):
         _items = []
         if self.prompts:
             for _item_prompts in self.prompts:
-                if _item_prompts:
-                    _items.append(_item_prompts.to_dict())
+                _items.append(_item_prompts.to_dict() if _item_prompts is not None else None)
             _dict['prompts'] = _items
         # set to None if inference_profile (nullable) is None
         # and model_fields_set contains the field

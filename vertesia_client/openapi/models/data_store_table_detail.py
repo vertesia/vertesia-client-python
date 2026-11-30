@@ -90,22 +90,19 @@ class DataStoreTableDetail(BaseModel):
         _items = []
         if self.columns:
             for _item_columns in self.columns:
-                if _item_columns:
-                    _items.append(_item_columns.to_dict())
+                _items.append(_item_columns.to_dict() if _item_columns is not None else None)
             _dict['columns'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in foreign_keys (list)
         _items = []
         if self.foreign_keys:
             for _item_foreign_keys in self.foreign_keys:
-                if _item_foreign_keys:
-                    _items.append(_item_foreign_keys.to_dict())
+                _items.append(_item_foreign_keys.to_dict() if _item_foreign_keys is not None else None)
             _dict['foreign_keys'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in indexes (list)
         _items = []
         if self.indexes:
             for _item_indexes in self.indexes:
-                if _item_indexes:
-                    _items.append(_item_indexes.to_dict())
+                _items.append(_item_indexes.to_dict() if _item_indexes is not None else None)
             _dict['indexes'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

@@ -92,8 +92,7 @@ class ViewExperienceConfiguration(BaseModel):
         _items = []
         if self.navigation:
             for _item_navigation in self.navigation:
-                if _item_navigation:
-                    _items.append(_item_navigation.to_dict())
+                _items.append(_item_navigation.to_dict() if _item_navigation is not None else None)
             _dict['navigation'] = _items
         # override the default output from pydantic by calling `to_dict()` of search
         if self.search:

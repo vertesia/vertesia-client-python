@@ -77,8 +77,7 @@ class AppRepoCommits(BaseModel):
         _items = []
         if self.commits:
             for _item_commits in self.commits:
-                if _item_commits:
-                    _items.append(_item_commits.to_dict())
+                _items.append(_item_commits.to_dict() if _item_commits is not None else None)
             _dict['commits'] = _items
         return _dict
 

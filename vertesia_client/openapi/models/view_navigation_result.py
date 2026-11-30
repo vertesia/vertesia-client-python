@@ -79,15 +79,13 @@ class ViewNavigationResult(BaseModel):
         _items = []
         if self.nodes:
             for _item_nodes in self.nodes:
-                if _item_nodes:
-                    _items.append(_item_nodes.to_dict())
+                _items.append(_item_nodes.to_dict() if _item_nodes is not None else None)
             _dict['nodes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in breadcrumbs (list)
         _items = []
         if self.breadcrumbs:
             for _item_breadcrumbs in self.breadcrumbs:
-                if _item_breadcrumbs:
-                    _items.append(_item_breadcrumbs.to_dict())
+                _items.append(_item_breadcrumbs.to_dict() if _item_breadcrumbs is not None else None)
             _dict['breadcrumbs'] = _items
         return _dict
 

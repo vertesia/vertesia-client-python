@@ -95,15 +95,13 @@ class AppDashboardDefinition(BaseModel):
         _items = []
         if self.queries:
             for _item_queries in self.queries:
-                if _item_queries:
-                    _items.append(_item_queries.to_dict())
+                _items.append(_item_queries.to_dict() if _item_queries is not None else None)
             _dict['queries'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in panels (list)
         _items = []
         if self.panels:
             for _item_panels in self.panels:
-                if _item_panels:
-                    _items.append(_item_panels.to_dict())
+                _items.append(_item_panels.to_dict() if _item_panels is not None else None)
             _dict['panels'] = _items
         # override the default output from pydantic by calling `to_dict()` of layout
         if self.layout:

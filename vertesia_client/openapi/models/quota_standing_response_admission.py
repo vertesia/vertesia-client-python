@@ -75,8 +75,7 @@ class QuotaStandingResponseAdmission(BaseModel):
         _items = []
         if self.classes:
             for _item_classes in self.classes:
-                if _item_classes:
-                    _items.append(_item_classes.to_dict())
+                _items.append(_item_classes.to_dict() if _item_classes is not None else None)
             _dict['classes'] = _items
         return _dict
 

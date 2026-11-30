@@ -75,8 +75,7 @@ class Plan(BaseModel):
         _items = []
         if self.plan:
             for _item_plan in self.plan:
-                if _item_plan:
-                    _items.append(_item_plan.to_dict())
+                _items.append(_item_plan.to_dict() if _item_plan is not None else None)
             _dict['plan'] = _items
         return _dict
 

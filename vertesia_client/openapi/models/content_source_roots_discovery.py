@@ -76,8 +76,7 @@ class ContentSourceRootsDiscovery(BaseModel):
         _items = []
         if self.roots:
             for _item_roots in self.roots:
-                if _item_roots:
-                    _items.append(_item_roots.to_dict())
+                _items.append(_item_roots.to_dict() if _item_roots is not None else None)
             _dict['roots'] = _items
         return _dict
 

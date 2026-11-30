@@ -119,8 +119,7 @@ class CompositeAppConfigPayload(BaseModel):
         _items = []
         if self.header_menu:
             for _item_header_menu in self.header_menu:
-                if _item_header_menu:
-                    _items.append(_item_header_menu.to_dict())
+                _items.append(_item_header_menu.to_dict() if _item_header_menu is not None else None)
             _dict['headerMenu'] = _items
         # override the default output from pydantic by calling `to_dict()` of theme
         if self.theme:
@@ -132,15 +131,13 @@ class CompositeAppConfigPayload(BaseModel):
         _items = []
         if self.apps:
             for _item_apps in self.apps:
-                if _item_apps:
-                    _items.append(_item_apps.to_dict())
+                _items.append(_item_apps.to_dict() if _item_apps is not None else None)
             _dict['apps'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in menu (list)
         _items = []
         if self.menu:
             for _item_menu in self.menu:
-                if _item_menu:
-                    _items.append(_item_menu.to_dict())
+                _items.append(_item_menu.to_dict() if _item_menu is not None else None)
             _dict['menu'] = _items
         # set to None if home_plugin (nullable) is None
         # and model_fields_set contains the field

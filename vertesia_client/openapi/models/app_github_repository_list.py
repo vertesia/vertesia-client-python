@@ -77,8 +77,7 @@ class AppGithubRepositoryList(BaseModel):
         _items = []
         if self.repositories:
             for _item_repositories in self.repositories:
-                if _item_repositories:
-                    _items.append(_item_repositories.to_dict())
+                _items.append(_item_repositories.to_dict() if _item_repositories is not None else None)
             _dict['repositories'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

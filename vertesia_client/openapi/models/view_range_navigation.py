@@ -98,8 +98,7 @@ class ViewRangeNavigation(BaseModel):
         _items = []
         if self.ranges:
             for _item_ranges in self.ranges:
-                if _item_ranges:
-                    _items.append(_item_ranges.to_dict())
+                _items.append(_item_ranges.to_dict() if _item_ranges is not None else None)
             _dict['ranges'] = _items
         return _dict
 

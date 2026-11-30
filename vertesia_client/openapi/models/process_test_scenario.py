@@ -86,22 +86,19 @@ class ProcessTestScenario(BaseModel):
         _items = []
         if self.actors:
             for _item_actors in self.actors:
-                if _item_actors:
-                    _items.append(_item_actors.to_dict())
+                _items.append(_item_actors.to_dict() if _item_actors is not None else None)
             _dict['actors'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in fixtures (list)
         _items = []
         if self.fixtures:
             for _item_fixtures in self.fixtures:
-                if _item_fixtures:
-                    _items.append(_item_fixtures.to_dict())
+                _items.append(_item_fixtures.to_dict() if _item_fixtures is not None else None)
             _dict['fixtures'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in human_actions (list)
         _items = []
         if self.human_actions:
             for _item_human_actions in self.human_actions:
-                if _item_human_actions:
-                    _items.append(_item_human_actions.to_dict())
+                _items.append(_item_human_actions.to_dict() if _item_human_actions is not None else None)
             _dict['human_actions'] = _items
         # override the default output from pydantic by calling `to_dict()` of assertions
         if self.assertions:

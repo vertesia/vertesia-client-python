@@ -80,8 +80,7 @@ class EmbeddingsApiRequest(BaseModel):
         _items = []
         if self.inputs:
             for _item_inputs in self.inputs:
-                if _item_inputs:
-                    _items.append(_item_inputs.to_dict())
+                _items.append(_item_inputs.to_dict() if _item_inputs is not None else None)
             _dict['inputs'] = _items
         return _dict
 

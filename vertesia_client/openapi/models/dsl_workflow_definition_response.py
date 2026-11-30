@@ -101,15 +101,13 @@ class DSLWorkflowDefinitionResponse(BaseModel):
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in activities (list)
         _items = []
         if self.activities:
             for _item_activities in self.activities:
-                if _item_activities:
-                    _items.append(_item_activities.to_dict())
+                _items.append(_item_activities.to_dict() if _item_activities is not None else None)
             _dict['activities'] = _items
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:

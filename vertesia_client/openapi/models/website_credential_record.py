@@ -100,8 +100,7 @@ class WebsiteCredentialRecord(BaseModel):
         _items = []
         if self.websites:
             for _item_websites in self.websites:
-                if _item_websites:
-                    _items.append(_item_websites.to_dict())
+                _items.append(_item_websites.to_dict() if _item_websites is not None else None)
             _dict['websites'] = _items
         # override the default output from pydantic by calling `to_dict()` of totp_metadata
         if self.totp_metadata:

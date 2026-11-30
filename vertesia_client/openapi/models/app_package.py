@@ -108,71 +108,61 @@ class AppPackage(BaseModel):
         _items = []
         if self.tools:
             for _item_tools in self.tools:
-                if _item_tools:
-                    _items.append(_item_tools.to_dict())
+                _items.append(_item_tools.to_dict() if _item_tools is not None else None)
             _dict['tools'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in skills (list)
         _items = []
         if self.skills:
             for _item_skills in self.skills:
-                if _item_skills:
-                    _items.append(_item_skills.to_dict())
+                _items.append(_item_skills.to_dict() if _item_skills is not None else None)
             _dict['skills'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in interactions (list)
         _items = []
         if self.interactions:
             for _item_interactions in self.interactions:
-                if _item_interactions:
-                    _items.append(_item_interactions.to_dict())
+                _items.append(_item_interactions.to_dict() if _item_interactions is not None else None)
             _dict['interactions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in types (list)
         _items = []
         if self.types:
             for _item_types in self.types:
-                if _item_types:
-                    _items.append(_item_types.to_dict())
+                _items.append(_item_types.to_dict() if _item_types is not None else None)
             _dict['types'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in processes (list)
         _items = []
         if self.processes:
             for _item_processes in self.processes:
-                if _item_processes:
-                    _items.append(_item_processes.to_dict())
+                _items.append(_item_processes.to_dict() if _item_processes is not None else None)
             _dict['processes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in views (list)
         _items = []
         if self.views:
             for _item_views in self.views:
-                if _item_views:
-                    _items.append(_item_views.to_dict())
+                _items.append(_item_views.to_dict() if _item_views is not None else None)
             _dict['views'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in templates (list)
         _items = []
         if self.templates:
             for _item_templates in self.templates:
-                if _item_templates:
-                    _items.append(_item_templates.to_dict())
+                _items.append(_item_templates.to_dict() if _item_templates is not None else None)
             _dict['templates'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dashboards (list)
         _items = []
         if self.dashboards:
             for _item_dashboards in self.dashboards:
-                if _item_dashboards:
-                    _items.append(_item_dashboards.to_dict())
+                _items.append(_item_dashboards.to_dict() if _item_dashboards is not None else None)
             _dict['dashboards'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in widgets (dict)
         _field_dict = {}
         if self.widgets:
             for _key_widgets in self.widgets:
-                if self.widgets[_key_widgets]:
-                    _field_dict[_key_widgets] = self.widgets[_key_widgets].to_dict()
+                _field_dict[_key_widgets] = self.widgets[_key_widgets].to_dict() if self.widgets[_key_widgets] is not None else None
             _dict['widgets'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each item in activities (list)
         _items = []
         if self.activities:
             for _item_activities in self.activities:
-                if _item_activities:
-                    _items.append(_item_activities.to_dict())
+                _items.append(_item_activities.to_dict() if _item_activities is not None else None)
             _dict['activities'] = _items
         # override the default output from pydantic by calling `to_dict()` of settings_schema
         if self.settings_schema:
@@ -184,8 +174,7 @@ class AppPackage(BaseModel):
         _items = []
         if self.subscriptions:
             for _item_subscriptions in self.subscriptions:
-                if _item_subscriptions:
-                    _items.append(_item_subscriptions.to_dict())
+                _items.append(_item_subscriptions.to_dict() if _item_subscriptions is not None else None)
             _dict['subscriptions'] = _items
         return _dict
 

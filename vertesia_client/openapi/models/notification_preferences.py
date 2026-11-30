@@ -76,15 +76,13 @@ class NotificationPreferences(BaseModel):
         _field_dict = {}
         if self.categories:
             for _key_categories in self.categories:
-                if self.categories[_key_categories]:
-                    _field_dict[_key_categories] = self.categories[_key_categories].to_dict()
+                _field_dict[_key_categories] = self.categories[_key_categories].to_dict() if self.categories[_key_categories] is not None else None
             _dict['categories'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of each value in kinds (dict)
         _field_dict = {}
         if self.kinds:
             for _key_kinds in self.kinds:
-                if self.kinds[_key_kinds]:
-                    _field_dict[_key_kinds] = self.kinds[_key_kinds].to_dict()
+                _field_dict[_key_kinds] = self.kinds[_key_kinds].to_dict() if self.kinds[_key_kinds] is not None else None
             _dict['kinds'] = _field_dict
         return _dict
 

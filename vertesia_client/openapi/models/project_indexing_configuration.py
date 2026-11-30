@@ -79,8 +79,7 @@ class ProjectIndexingConfiguration(BaseModel):
         _field_dict = {}
         if self.property_mappings:
             for _key_property_mappings in self.property_mappings:
-                if self.property_mappings[_key_property_mappings]:
-                    _field_dict[_key_property_mappings] = self.property_mappings[_key_property_mappings].to_dict()
+                _field_dict[_key_property_mappings] = self.property_mappings[_key_property_mappings].to_dict() if self.property_mappings[_key_property_mappings] is not None else None
             _dict['property_mappings'] = _field_dict
         return _dict
 

@@ -123,8 +123,7 @@ class UpdateAppPayload(BaseModel):
         _field_dict = {}
         if self.parameters:
             for _key_parameters in self.parameters:
-                if self.parameters[_key_parameters]:
-                    _field_dict[_key_parameters] = self.parameters[_key_parameters].to_dict()
+                _field_dict[_key_parameters] = self.parameters[_key_parameters].to_dict() if self.parameters[_key_parameters] is not None else None
             _dict['parameters'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of oauth_client
         if self.oauth_client:
@@ -142,15 +141,13 @@ class UpdateAppPayload(BaseModel):
         _items = []
         if self.tool_collections:
             for _item_tool_collections in self.tool_collections:
-                if _item_tool_collections:
-                    _items.append(_item_tool_collections.to_dict())
+                _items.append(_item_tool_collections.to_dict() if _item_tool_collections is not None else None)
             _dict['tool_collections'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in oauth_providers (dict)
         _field_dict = {}
         if self.oauth_providers:
             for _key_oauth_providers in self.oauth_providers:
-                if self.oauth_providers[_key_oauth_providers]:
-                    _field_dict[_key_oauth_providers] = self.oauth_providers[_key_oauth_providers].to_dict()
+                _field_dict[_key_oauth_providers] = self.oauth_providers[_key_oauth_providers].to_dict() if self.oauth_providers[_key_oauth_providers] is not None else None
             _dict['oauth_providers'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of settings_schema
         if self.settings_schema:

@@ -118,15 +118,13 @@ class AppInstallationListEntry(BaseModel):
         _items = []
         if self.oauth_bindings:
             for _item_oauth_bindings in self.oauth_bindings:
-                if _item_oauth_bindings:
-                    _items.append(_item_oauth_bindings.to_dict())
+                _items.append(_item_oauth_bindings.to_dict() if _item_oauth_bindings is not None else None)
             _dict['oauth_bindings'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in provider_bindings (list)
         _items = []
         if self.provider_bindings:
             for _item_provider_bindings in self.provider_bindings:
-                if _item_provider_bindings:
-                    _items.append(_item_provider_bindings.to_dict())
+                _items.append(_item_provider_bindings.to_dict() if _item_provider_bindings is not None else None)
             _dict['provider_bindings'] = _items
         # override the default output from pydantic by calling `to_dict()` of manifest
         if self.manifest:

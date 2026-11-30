@@ -138,8 +138,7 @@ class ExecutionRunRef(BaseModel):
         _items = []
         if self.prompt_cache_diagnostics:
             for _item_prompt_cache_diagnostics in self.prompt_cache_diagnostics:
-                if _item_prompt_cache_diagnostics:
-                    _items.append(_item_prompt_cache_diagnostics.to_dict())
+                _items.append(_item_prompt_cache_diagnostics.to_dict() if _item_prompt_cache_diagnostics is not None else None)
             _dict['prompt_cache_diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of account
         if self.account:
@@ -169,8 +168,7 @@ class ExecutionRunRef(BaseModel):
         _items = []
         if self.result:
             for _item_result in self.result:
-                if _item_result:
-                    _items.append(_item_result.to_dict())
+                _items.append(_item_result.to_dict() if _item_result is not None else None)
             _dict['result'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

@@ -76,8 +76,7 @@ class ComputeObjectFacetPayload(BaseModel):
         _items = []
         if self.facets:
             for _item_facets in self.facets:
-                if _item_facets:
-                    _items.append(_item_facets.to_dict())
+                _items.append(_item_facets.to_dict() if _item_facets is not None else None)
             _dict['facets'] = _items
         # override the default output from pydantic by calling `to_dict()` of query
         if self.query:

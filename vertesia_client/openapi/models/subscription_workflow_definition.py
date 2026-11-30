@@ -89,15 +89,13 @@ class SubscriptionWorkflowDefinition(BaseModel):
         _items = []
         if self.templates:
             for _item_templates in self.templates:
-                if _item_templates:
-                    _items.append(_item_templates.to_dict())
+                _items.append(_item_templates.to_dict() if _item_templates is not None else None)
             _dict['templates'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in system_targets (list)
         _items = []
         if self.system_targets:
             for _item_system_targets in self.system_targets:
-                if _item_system_targets:
-                    _items.append(_item_system_targets.to_dict())
+                _items.append(_item_system_targets.to_dict() if _item_system_targets is not None else None)
             _dict['system_targets'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

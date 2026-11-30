@@ -109,8 +109,7 @@ class WorkflowRunWithDetails(BaseModel):
         _items = []
         if self.interactions:
             for _item_interactions in self.interactions:
-                if _item_interactions:
-                    _items.append(_item_interactions.to_dict())
+                _items.append(_item_interactions.to_dict() if _item_interactions is not None else None)
             _dict['interactions'] = _items
         # override the default output from pydantic by calling `to_dict()` of history
         if self.history:
@@ -119,15 +118,13 @@ class WorkflowRunWithDetails(BaseModel):
         _items = []
         if self.pending_activities:
             for _item_pending_activities in self.pending_activities:
-                if _item_pending_activities:
-                    _items.append(_item_pending_activities.to_dict())
+                _items.append(_item_pending_activities.to_dict() if _item_pending_activities is not None else None)
             _dict['pendingActivities'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
         if self.children:
             for _item_children in self.children:
-                if _item_children:
-                    _items.append(_item_children.to_dict())
+                _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

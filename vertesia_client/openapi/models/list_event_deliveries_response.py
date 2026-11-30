@@ -74,8 +74,7 @@ class ListEventDeliveriesResponse(BaseModel):
         _items = []
         if self.deliveries:
             for _item_deliveries in self.deliveries:
-                if _item_deliveries:
-                    _items.append(_item_deliveries.to_dict())
+                _items.append(_item_deliveries.to_dict() if _item_deliveries is not None else None)
             _dict['deliveries'] = _items
         return _dict
 

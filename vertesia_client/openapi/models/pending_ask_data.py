@@ -89,8 +89,7 @@ class PendingAskData(BaseModel):
         _items = []
         if self.user_channels:
             for _item_user_channels in self.user_channels:
-                if _item_user_channels:
-                    _items.append(_item_user_channels.to_dict())
+                _items.append(_item_user_channels.to_dict() if _item_user_channels is not None else None)
             _dict['userChannels'] = _items
         return _dict
 

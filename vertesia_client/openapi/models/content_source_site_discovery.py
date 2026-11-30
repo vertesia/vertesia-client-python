@@ -77,8 +77,7 @@ class ContentSourceSiteDiscovery(BaseModel):
         _items = []
         if self.libraries:
             for _item_libraries in self.libraries:
-                if _item_libraries:
-                    _items.append(_item_libraries.to_dict())
+                _items.append(_item_libraries.to_dict() if _item_libraries is not None else None)
             _dict['libraries'] = _items
         return _dict
 

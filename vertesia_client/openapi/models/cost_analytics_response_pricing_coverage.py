@@ -79,8 +79,7 @@ class CostAnalyticsResponsePricingCoverage(BaseModel):
         _items = []
         if self.unpriced:
             for _item_unpriced in self.unpriced:
-                if _item_unpriced:
-                    _items.append(_item_unpriced.to_dict())
+                _items.append(_item_unpriced.to_dict() if _item_unpriced is not None else None)
             _dict['unpriced'] = _items
         # override the default output from pydantic by calling `to_dict()` of cost_by_source
         if self.cost_by_source:

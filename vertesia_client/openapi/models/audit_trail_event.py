@@ -116,8 +116,7 @@ class AuditTrailEvent(BaseModel):
         _items = []
         if self.meters:
             for _item_meters in self.meters:
-                if _item_meters:
-                    _items.append(_item_meters.to_dict())
+                _items.append(_item_meters.to_dict() if _item_meters is not None else None)
             _dict['meters'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

@@ -161,8 +161,7 @@ class AutonomousRunResponse(BaseModel):
         _items = []
         if self.initial_tool_calls:
             for _item_initial_tool_calls in self.initial_tool_calls:
-                if _item_initial_tool_calls:
-                    _items.append(_item_initial_tool_calls.to_dict())
+                _items.append(_item_initial_tool_calls.to_dict() if _item_initial_tool_calls is not None else None)
             _dict['initial_tool_calls'] = _items
         # override the default output from pydantic by calling `to_dict()` of content_type
         if self.content_type:
@@ -186,8 +185,7 @@ class AutonomousRunResponse(BaseModel):
         _items = []
         if self.feedback:
             for _item_feedback in self.feedback:
-                if _item_feedback:
-                    _items.append(_item_feedback.to_dict())
+                _items.append(_item_feedback.to_dict() if _item_feedback is not None else None)
             _dict['feedback'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:

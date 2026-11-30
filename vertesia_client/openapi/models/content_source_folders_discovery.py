@@ -79,8 +79,7 @@ class ContentSourceFoldersDiscovery(BaseModel):
         _items = []
         if self.folders:
             for _item_folders in self.folders:
-                if _item_folders:
-                    _items.append(_item_folders.to_dict())
+                _items.append(_item_folders.to_dict() if _item_folders is not None else None)
             _dict['folders'] = _items
         return _dict
 
