@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional, Union
+from typing_extensions import Annotated
 from vertesia_client.openapi.models.agent_message_details import AgentMessageDetails
 from vertesia_client.openapi.models.agent_message_type import AgentMessageType
 from typing import Optional, Set
@@ -35,8 +36,9 @@ class CompactMessage(BaseModel):
     d: Optional[AgentMessageDetails] = Field(default=None, description="Type-specific details")
     f: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Is final chunk (only for STREAMING_CHUNK, 0 or 1)")
     ts: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Timestamp (only for stored/persisted messages)")
+    seq: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Position of the message in its run, from 1, in the order the messages were stored. Only on messages stored since it was introduced; never on streaming chunks.")
     i: Optional[StrictStr] = Field(default=None, description="Activity ID for deduplication between streaming chunks and final messages")
-    __properties: ClassVar[List[str]] = ["t", "m", "w", "d", "f", "ts", "i"]
+    __properties: ClassVar[List[str]] = ["t", "m", "w", "d", "f", "ts", "seq", "i"]
 
     @field_validator('f')
     def f_validate_enum(cls, value):
@@ -111,6 +113,7 @@ class CompactMessage(BaseModel):
             "d": AgentMessageDetails.from_dict(obj["d"]) if obj.get("d") is not None else None,
             "f": obj.get("f"),
             "ts": obj.get("ts"),
+            "seq": obj.get("seq"),
             "i": obj.get("i")
         })
         return _obj

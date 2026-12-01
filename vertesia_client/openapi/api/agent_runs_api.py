@@ -8032,6 +8032,7 @@ class AgentRunsApi:
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
+        since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8055,6 +8056,8 @@ class AgentRunsApi:
         :type since: float
         :param skip_history:
         :type skip_history: bool
+        :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
+        :type since_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8081,6 +8084,7 @@ class AgentRunsApi:
             agent_run_id=agent_run_id,
             since=since,
             skip_history=skip_history,
+            since_seq=since_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8109,6 +8113,7 @@ class AgentRunsApi:
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
+        since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8132,6 +8137,8 @@ class AgentRunsApi:
         :type since: float
         :param skip_history:
         :type skip_history: bool
+        :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
+        :type since_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8158,6 +8165,7 @@ class AgentRunsApi:
             agent_run_id=agent_run_id,
             since=since,
             skip_history=skip_history,
+            since_seq=since_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8186,6 +8194,7 @@ class AgentRunsApi:
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
+        since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8209,6 +8218,8 @@ class AgentRunsApi:
         :type since: float
         :param skip_history:
         :type skip_history: bool
+        :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
+        :type since_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8235,6 +8246,7 @@ class AgentRunsApi:
             agent_run_id=agent_run_id,
             since=since,
             skip_history=skip_history,
+            since_seq=since_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8258,6 +8270,7 @@ class AgentRunsApi:
         agent_run_id,
         since,
         skip_history,
+        since_seq,
         _request_auth,
         _content_type,
         _headers,
@@ -8289,6 +8302,10 @@ class AgentRunsApi:
         if skip_history is not None:
             
             _query_params.append(('skipHistory', skip_history))
+            
+        if since_seq is not None:
+            
+            _query_params.append(('since_seq', since_seq))
             
         # process the header parameters
         # process the form parameters
