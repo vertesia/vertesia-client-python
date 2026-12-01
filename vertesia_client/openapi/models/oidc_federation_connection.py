@@ -40,12 +40,13 @@ class OidcFederationConnection(BaseModel):
     allowed_project_ids: Annotated[List[Annotated[str, Field(strict=True)]], Field()] = Field(description="Explicit project allowlist. Must contain 1–100 projects unless all_projects is true.")
     allowed_client_ids: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = Field(default=None, description="When set, require authentication by one of these account-owned confidential OAuth clients. Omit to allow exchanges without separate client authentication.")
     allowed_scopes: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = Field(default=None, description="Optional restriction on delegable Vertesia permissions, excluding account:admin. Omit to use the user’s current permissions. An explicit list further restricts the grant.")
+    app_name: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The one app this connection is bound to: exchanged tokens are entitled to this app only, and users who cannot use the app are refused. Absent for a connection that is not bound to an app.")
     max_token_ttl_seconds: Annotated[int, Field(strict=True)]
     max_subject_token_age_seconds: Annotated[int, Field(strict=True)]
     enabled: StrictBool
     id: Annotated[str, Field(strict=True)]
     account_id: Annotated[str, Field(strict=True)]
-    __properties: ClassVar[List[str]] = ["name", "issuer", "jwks_uri", "external_id_claim", "allowed_audiences", "allowed_algorithms", "subject_token_type", "required_claims", "all_projects", "allowed_project_ids", "allowed_client_ids", "allowed_scopes", "max_token_ttl_seconds", "max_subject_token_age_seconds", "enabled", "id", "account_id"]
+    __properties: ClassVar[List[str]] = ["name", "issuer", "jwks_uri", "external_id_claim", "allowed_audiences", "allowed_algorithms", "subject_token_type", "required_claims", "all_projects", "allowed_project_ids", "allowed_client_ids", "allowed_scopes", "app_name", "max_token_ttl_seconds", "max_subject_token_age_seconds", "enabled", "id", "account_id"]
 
     @field_validator('allowed_algorithms')
     def allowed_algorithms_validate_enum(cls, value):
@@ -123,6 +124,7 @@ class OidcFederationConnection(BaseModel):
             "allowed_project_ids": obj.get("allowed_project_ids"),
             "allowed_client_ids": obj.get("allowed_client_ids"),
             "allowed_scopes": obj.get("allowed_scopes"),
+            "app_name": obj.get("app_name"),
             "max_token_ttl_seconds": obj.get("max_token_ttl_seconds"),
             "max_subject_token_age_seconds": obj.get("max_subject_token_age_seconds"),
             "enabled": obj.get("enabled"),
