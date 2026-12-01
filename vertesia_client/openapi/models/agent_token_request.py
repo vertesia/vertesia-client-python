@@ -40,7 +40,8 @@ class AgentTokenRequest(BaseModel):
     name: Optional[StrictStr] = None
     on_behalf_of: Annotated[str, Field(strict=True)] = Field(description="User information.  The value of this field can be either:   - a signed Vertesia token used to verify the user context   - a user ID prefixed with `user:` to indicate the user on behalf of whom the agent is     acting.")
     ttl_seconds: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Shortens the lifetime of the issued token to this many seconds. It never extends it: the token expires at the earliest of this lifetime, the default lifetime and, when `on_behalf_of` is a signed token, the expiry of that token.")
-    __properties: ClassVar[List[str]] = ["type", "delegation_grant_id", "delegation_policy_hash", "continuation_token", "audience", "algorithm", "account_id", "project_id", "name", "on_behalf_of", "ttl_seconds"]
+    app_name: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Issues, instead of an agent token, the session token that this account's app of that name gets when the same user signs in to it: limited to the permissions the app is allowed and the user holds. It is never wider than the agent token. Requires `on_behalf_of` to be a signed token that is not delegated.")
+    __properties: ClassVar[List[str]] = ["type", "delegation_grant_id", "delegation_policy_hash", "continuation_token", "audience", "algorithm", "account_id", "project_id", "name", "on_behalf_of", "ttl_seconds", "app_name"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -110,7 +111,8 @@ class AgentTokenRequest(BaseModel):
             "project_id": obj.get("project_id"),
             "name": obj.get("name"),
             "on_behalf_of": obj.get("on_behalf_of"),
-            "ttl_seconds": obj.get("ttl_seconds")
+            "ttl_seconds": obj.get("ttl_seconds"),
+            "app_name": obj.get("app_name")
         })
         return _obj
 

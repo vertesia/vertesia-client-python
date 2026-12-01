@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from vertesia_client.openapi.models.agent_run_search_hit import AgentRunSearchHit
+from vertesia_client.openapi.models.app_development_task_outcome import AppDevelopmentTaskOutcome
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +33,9 @@ class AppDevelopmentTaskDetails(BaseModel):
     branch: StrictStr = Field(description="Complete Git branch name.")
     source_commit: StrictStr = Field(description="Commit currently at the branch head.")
     commit_date: Optional[StrictStr] = Field(default=None, description="Branch-head commit date, when available.")
-    agent_run: Optional[AgentRunSearchHit] = Field(default=None, description="Latest App Builder parent run started for this task branch.")
-    __properties: ClassVar[List[str]] = ["id", "branch", "source_commit", "commit_date", "agent_run"]
+    agent_run: Optional[AgentRunSearchHit] = Field(default=None, description="Latest App Builder parent run started for this task branch. It is the conversation about the task, and can stay open after the work ended: read `task_outcome` for the work.")
+    task_outcome: Optional[AppDevelopmentTaskOutcome] = Field(default=None, description="Whether the work of the latest run is done. Absent before the first run, and from older servers.")
+    __properties: ClassVar[List[str]] = ["id", "branch", "source_commit", "commit_date", "agent_run", "task_outcome"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +79,9 @@ class AppDevelopmentTaskDetails(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of agent_run
         if self.agent_run:
             _dict['agent_run'] = self.agent_run.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of task_outcome
+        if self.task_outcome:
+            _dict['task_outcome'] = self.task_outcome.to_dict()
         return _dict
 
     @classmethod
@@ -93,7 +98,8 @@ class AppDevelopmentTaskDetails(BaseModel):
             "branch": obj.get("branch"),
             "source_commit": obj.get("source_commit"),
             "commit_date": obj.get("commit_date"),
-            "agent_run": AgentRunSearchHit.from_dict(obj["agent_run"]) if obj.get("agent_run") is not None else None
+            "agent_run": AgentRunSearchHit.from_dict(obj["agent_run"]) if obj.get("agent_run") is not None else None,
+            "task_outcome": AppDevelopmentTaskOutcome.from_dict(obj["task_outcome"]) if obj.get("task_outcome") is not None else None
         })
         return _obj
 

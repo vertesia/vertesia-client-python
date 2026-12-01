@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +34,10 @@ class StartAppScaffoldResponse(BaseModel):
     app_record_id: Optional[StrictStr] = None
     git_url: Optional[StrictStr] = None
     create_version: StrictBool
-    __properties: ClassVar[List[str]] = ["workflow_id", "run_id", "app_id", "app_record_id", "git_url", "create_version"]
+    development_task: Optional[AppScaffoldDevelopmentTask] = Field(default=None, description="The development task this scaffold starts once its source is pushed, when one was requested.")
+    oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="The permissions the app is allowed (its OAuth scopes), as it was created.")
+    permissions_note: Optional[StrictStr] = Field(default=None, description="Set when the app was created without a permission it is allowed by default: which one, why, and how its owner allows it in Studio.")
+    __properties: ClassVar[List[str]] = ["workflow_id", "run_id", "app_id", "app_record_id", "git_url", "create_version", "development_task", "oauth_scopes", "permissions_note"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +78,9 @@ class StartAppScaffoldResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of development_task
+        if self.development_task:
+            _dict['development_task'] = self.development_task.to_dict()
         return _dict
 
     @classmethod
@@ -91,7 +98,10 @@ class StartAppScaffoldResponse(BaseModel):
             "app_id": obj.get("app_id"),
             "app_record_id": obj.get("app_record_id"),
             "git_url": obj.get("git_url"),
-            "create_version": obj.get("create_version")
+            "create_version": obj.get("create_version"),
+            "development_task": AppScaffoldDevelopmentTask.from_dict(obj["development_task"]) if obj.get("development_task") is not None else None,
+            "oauth_scopes": obj.get("oauth_scopes"),
+            "permissions_note": obj.get("permissions_note")
         })
         return _obj
 

@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask
 from vertesia_client.openapi.models.app_scaffold_progress_status import AppScaffoldProgressStatus
 from vertesia_client.openapi.models.start_app_build_response import StartAppBuildResponse
 from typing import Optional, Set
@@ -37,10 +38,12 @@ class AppScaffoldProgress(BaseModel):
     git_url: Optional[StrictStr] = None
     files: Optional[Union[StrictFloat, StrictInt]] = None
     initial_version_build: Optional[StartAppBuildResponse] = None
+    development_task: Optional[AppScaffoldDevelopmentTask] = None
     error: Optional[StrictStr] = None
     error_details: Optional[List[StrictStr]] = None
+    next_step: Optional[StrictStr] = Field(default=None, description="When the scaffold failed: whether it can be retried and how, in plain words. Absent from older servers.")
     updated_at: StrictStr
-    __properties: ClassVar[List[str]] = ["status", "step", "app_id", "app_record_id", "installation_id", "git_url", "files", "initial_version_build", "error", "error_details", "updated_at"]
+    __properties: ClassVar[List[str]] = ["status", "step", "app_id", "app_record_id", "installation_id", "git_url", "files", "initial_version_build", "development_task", "error", "error_details", "next_step", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +87,9 @@ class AppScaffoldProgress(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of initial_version_build
         if self.initial_version_build:
             _dict['initial_version_build'] = self.initial_version_build.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of development_task
+        if self.development_task:
+            _dict['development_task'] = self.development_task.to_dict()
         return _dict
 
     @classmethod
@@ -104,8 +110,10 @@ class AppScaffoldProgress(BaseModel):
             "git_url": obj.get("git_url"),
             "files": obj.get("files"),
             "initial_version_build": StartAppBuildResponse.from_dict(obj["initial_version_build"]) if obj.get("initial_version_build") is not None else None,
+            "development_task": AppScaffoldDevelopmentTask.from_dict(obj["development_task"]) if obj.get("development_task") is not None else None,
             "error": obj.get("error"),
             "error_details": obj.get("error_details"),
+            "next_step": obj.get("next_step"),
             "updated_at": obj.get("updated_at")
         })
         return _obj

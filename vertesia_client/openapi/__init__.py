@@ -177,6 +177,10 @@ __all__ = [
     "AppDevelopmentTask",
     "AppDevelopmentTaskDetails",
     "AppDevelopmentTaskList",
+    "AppDevelopmentTaskOutcome",
+    "AppDevelopmentTaskOutcomeState",
+    "AppDevelopmentTaskRetry",
+    "AppDevelopmentTaskVersion",
     "AppEventDeliveryTarget",
     "AppEventDeliveryTargetInput",
     "AppEventSubscriptionDefinition",
@@ -221,6 +225,7 @@ __all__ = [
     "AppRepoRefs",
     "AppRepoTree",
     "AppRepoTreeEntry",
+    "AppScaffoldDevelopmentTask",
     "AppScaffoldModule",
     "AppScaffoldProgress",
     "AppScaffoldProgressStatus",
@@ -1615,6 +1620,10 @@ from vertesia_client.openapi.models.app_deployment_alias_target import AppDeploy
 from vertesia_client.openapi.models.app_development_task import AppDevelopmentTask as AppDevelopmentTask
 from vertesia_client.openapi.models.app_development_task_details import AppDevelopmentTaskDetails as AppDevelopmentTaskDetails
 from vertesia_client.openapi.models.app_development_task_list import AppDevelopmentTaskList as AppDevelopmentTaskList
+from vertesia_client.openapi.models.app_development_task_outcome import AppDevelopmentTaskOutcome as AppDevelopmentTaskOutcome
+from vertesia_client.openapi.models.app_development_task_outcome_state import AppDevelopmentTaskOutcomeState as AppDevelopmentTaskOutcomeState
+from vertesia_client.openapi.models.app_development_task_retry import AppDevelopmentTaskRetry as AppDevelopmentTaskRetry
+from vertesia_client.openapi.models.app_development_task_version import AppDevelopmentTaskVersion as AppDevelopmentTaskVersion
 from vertesia_client.openapi.models.app_event_delivery_target import AppEventDeliveryTarget as AppEventDeliveryTarget
 from vertesia_client.openapi.models.app_event_delivery_target_input import AppEventDeliveryTargetInput as AppEventDeliveryTargetInput
 from vertesia_client.openapi.models.app_event_subscription_definition import AppEventSubscriptionDefinition as AppEventSubscriptionDefinition
@@ -1659,6 +1668,7 @@ from vertesia_client.openapi.models.app_repo_ref import AppRepoRef as AppRepoRef
 from vertesia_client.openapi.models.app_repo_refs import AppRepoRefs as AppRepoRefs
 from vertesia_client.openapi.models.app_repo_tree import AppRepoTree as AppRepoTree
 from vertesia_client.openapi.models.app_repo_tree_entry import AppRepoTreeEntry as AppRepoTreeEntry
+from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask as AppScaffoldDevelopmentTask
 from vertesia_client.openapi.models.app_scaffold_module import AppScaffoldModule as AppScaffoldModule
 from vertesia_client.openapi.models.app_scaffold_progress import AppScaffoldProgress as AppScaffoldProgress
 from vertesia_client.openapi.models.app_scaffold_progress_status import AppScaffoldProgressStatus as AppScaffoldProgressStatus

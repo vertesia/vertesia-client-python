@@ -155,6 +155,10 @@ vertesia_client/openapi/models/app_deployment_alias_target.py
 vertesia_client/openapi/models/app_development_task.py
 vertesia_client/openapi/models/app_development_task_details.py
 vertesia_client/openapi/models/app_development_task_list.py
+vertesia_client/openapi/models/app_development_task_outcome.py
+vertesia_client/openapi/models/app_development_task_outcome_state.py
+vertesia_client/openapi/models/app_development_task_retry.py
+vertesia_client/openapi/models/app_development_task_version.py
 vertesia_client/openapi/models/app_event_delivery_target.py
 vertesia_client/openapi/models/app_event_delivery_target_input.py
 vertesia_client/openapi/models/app_event_subscription_definition.py
@@ -199,6 +203,7 @@ vertesia_client/openapi/models/app_repo_ref.py
 vertesia_client/openapi/models/app_repo_refs.py
 vertesia_client/openapi/models/app_repo_tree.py
 vertesia_client/openapi/models/app_repo_tree_entry.py
+vertesia_client/openapi/models/app_scaffold_development_task.py
 vertesia_client/openapi/models/app_scaffold_module.py
 vertesia_client/openapi/models/app_scaffold_progress.py
 vertesia_client/openapi/models/app_scaffold_progress_status.py
