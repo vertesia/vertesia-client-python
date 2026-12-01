@@ -348,6 +348,7 @@ __all__ = [
     "CollectionStatus",
     "ColumnLayout",
     "CompactMessage",
+    "CompleteInteractiveSharePointLinkPayload",
     "CompleteSharePointOrganizationLinkPayload",
     "CompleteTaskPayload",
     "CompleteUploadSessionPayload",
@@ -1150,12 +1151,20 @@ __all__ = [
     "SetObjectTextPayload",
     "SharePointContentSource",
     "SharePointContentSourcePermissions",
+    "SharePointDiscoveredTypeCount",
+    "SharePointEntryLibraryStatus",
+    "SharePointGrantSiteAccessPayload",
+    "SharePointGrantSiteAccessResponse",
     "SharePointLibraryApproval",
     "SharePointLibraryConnection",
     "SharePointLibraryContext",
+    "SharePointLibraryQuickSearchHit",
+    "SharePointLibraryQuickSearchPayload",
+    "SharePointLibraryQuickSearchResponse",
     "SharePointLibraryReceipt",
     "SharePointLibraryRequest",
     "SharePointLibraryRequests",
+    "SharePointOnboardingCapabilities",
     "SharePointOrganization",
     "SharePointOrganizationLinkAttempt",
     "SharePointOrganizationReader",
@@ -1163,6 +1172,16 @@ __all__ = [
     "SharePointPermissionOptions",
     "SharePointRegion",
     "SharePointRequestProject",
+    "SharePointSiteGrantCommands",
+    "SharePointTrialAuthorizeUrlResponse",
+    "SharePointTrialBootstrapPayload",
+    "SharePointTrialBootstrapResponse",
+    "SharePointTrialExchangePayload",
+    "SharePointTrialLibrariesResponse",
+    "SharePointTrialLibrary",
+    "SharePointTrialSession",
+    "SharePointTrialSite",
+    "SharePointTrialSitesResponse",
     "SignalAgentResponse",
     "SignalEventProperties",
     "SignalEventPropertiesSender",
@@ -1767,6 +1786,7 @@ from vertesia_client.openapi.models.collection_security_settings_response import
 from vertesia_client.openapi.models.collection_status import CollectionStatus as CollectionStatus
 from vertesia_client.openapi.models.column_layout import ColumnLayout as ColumnLayout
 from vertesia_client.openapi.models.compact_message import CompactMessage as CompactMessage
+from vertesia_client.openapi.models.complete_interactive_share_point_link_payload import CompleteInteractiveSharePointLinkPayload as CompleteInteractiveSharePointLinkPayload
 from vertesia_client.openapi.models.complete_share_point_organization_link_payload import CompleteSharePointOrganizationLinkPayload as CompleteSharePointOrganizationLinkPayload
 from vertesia_client.openapi.models.complete_task_payload import CompleteTaskPayload as CompleteTaskPayload
 from vertesia_client.openapi.models.complete_upload_session_payload import CompleteUploadSessionPayload as CompleteUploadSessionPayload
@@ -2569,12 +2589,20 @@ from vertesia_client.openapi.models.set_object_embeddings_response import SetObj
 from vertesia_client.openapi.models.set_object_text_payload import SetObjectTextPayload as SetObjectTextPayload
 from vertesia_client.openapi.models.share_point_content_source import SharePointContentSource as SharePointContentSource
 from vertesia_client.openapi.models.share_point_content_source_permissions import SharePointContentSourcePermissions as SharePointContentSourcePermissions
+from vertesia_client.openapi.models.share_point_discovered_type_count import SharePointDiscoveredTypeCount as SharePointDiscoveredTypeCount
+from vertesia_client.openapi.models.share_point_entry_library_status import SharePointEntryLibraryStatus as SharePointEntryLibraryStatus
+from vertesia_client.openapi.models.share_point_grant_site_access_payload import SharePointGrantSiteAccessPayload as SharePointGrantSiteAccessPayload
+from vertesia_client.openapi.models.share_point_grant_site_access_response import SharePointGrantSiteAccessResponse as SharePointGrantSiteAccessResponse
 from vertesia_client.openapi.models.share_point_library_approval import SharePointLibraryApproval as SharePointLibraryApproval
 from vertesia_client.openapi.models.share_point_library_connection import SharePointLibraryConnection as SharePointLibraryConnection
 from vertesia_client.openapi.models.share_point_library_context import SharePointLibraryContext as SharePointLibraryContext
+from vertesia_client.openapi.models.share_point_library_quick_search_hit import SharePointLibraryQuickSearchHit as SharePointLibraryQuickSearchHit
+from vertesia_client.openapi.models.share_point_library_quick_search_payload import SharePointLibraryQuickSearchPayload as SharePointLibraryQuickSearchPayload
+from vertesia_client.openapi.models.share_point_library_quick_search_response import SharePointLibraryQuickSearchResponse as SharePointLibraryQuickSearchResponse
 from vertesia_client.openapi.models.share_point_library_receipt import SharePointLibraryReceipt as SharePointLibraryReceipt
 from vertesia_client.openapi.models.share_point_library_request import SharePointLibraryRequest as SharePointLibraryRequest
 from vertesia_client.openapi.models.share_point_library_requests import SharePointLibraryRequests as SharePointLibraryRequests
+from vertesia_client.openapi.models.share_point_onboarding_capabilities import SharePointOnboardingCapabilities as SharePointOnboardingCapabilities
 from vertesia_client.openapi.models.share_point_organization import SharePointOrganization as SharePointOrganization
 from vertesia_client.openapi.models.share_point_organization_link_attempt import SharePointOrganizationLinkAttempt as SharePointOrganizationLinkAttempt
 from vertesia_client.openapi.models.share_point_organization_reader import SharePointOrganizationReader as SharePointOrganizationReader
@@ -2582,6 +2610,16 @@ from vertesia_client.openapi.models.share_point_organizations import SharePointO
 from vertesia_client.openapi.models.share_point_permission_options import SharePointPermissionOptions as SharePointPermissionOptions
 from vertesia_client.openapi.models.share_point_region import SharePointRegion as SharePointRegion
 from vertesia_client.openapi.models.share_point_request_project import SharePointRequestProject as SharePointRequestProject
+from vertesia_client.openapi.models.share_point_site_grant_commands import SharePointSiteGrantCommands as SharePointSiteGrantCommands
+from vertesia_client.openapi.models.share_point_trial_authorize_url_response import SharePointTrialAuthorizeUrlResponse as SharePointTrialAuthorizeUrlResponse
+from vertesia_client.openapi.models.share_point_trial_bootstrap_payload import SharePointTrialBootstrapPayload as SharePointTrialBootstrapPayload
+from vertesia_client.openapi.models.share_point_trial_bootstrap_response import SharePointTrialBootstrapResponse as SharePointTrialBootstrapResponse
+from vertesia_client.openapi.models.share_point_trial_exchange_payload import SharePointTrialExchangePayload as SharePointTrialExchangePayload
+from vertesia_client.openapi.models.share_point_trial_libraries_response import SharePointTrialLibrariesResponse as SharePointTrialLibrariesResponse
+from vertesia_client.openapi.models.share_point_trial_library import SharePointTrialLibrary as SharePointTrialLibrary
+from vertesia_client.openapi.models.share_point_trial_session import SharePointTrialSession as SharePointTrialSession
+from vertesia_client.openapi.models.share_point_trial_site import SharePointTrialSite as SharePointTrialSite
+from vertesia_client.openapi.models.share_point_trial_sites_response import SharePointTrialSitesResponse as SharePointTrialSitesResponse
 from vertesia_client.openapi.models.signal_agent_response import SignalAgentResponse as SignalAgentResponse
 from vertesia_client.openapi.models.signal_event_properties import SignalEventProperties as SignalEventProperties
 from vertesia_client.openapi.models.signal_event_properties_sender import SignalEventPropertiesSender as SignalEventPropertiesSender

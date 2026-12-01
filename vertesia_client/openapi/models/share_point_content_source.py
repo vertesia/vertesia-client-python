@@ -45,7 +45,7 @@ class SharePointContentSource(BaseModel):
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     type: StrictStr
-    reader_mode: Optional[StrictStr] = Field(default=None, description="The managed library uses its organization reader, without a project OAuth provider.")
+    reader_mode: Optional[StrictStr] = Field(default=None, description="The managed library uses its organization reader or a delegated trial reader, without a project OAuth provider.")
     permissions: Optional[SharePointPermissionOptions] = None
     site_url: StrictStr = Field(description="The SharePoint site URL the source was created from.")
     site_id: StrictStr = Field(description="The Microsoft Graph site ID.")

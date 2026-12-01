@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,17 @@ class ConfigureSharePointOrganizationReaderPayload(BaseModel):
     """
     ConfigureSharePointOrganizationReaderPayload
     """ # noqa: E501
-    client_id: Annotated[str, Field(strict=True)]
-    __properties: ClassVar[List[str]] = ["client_id"]
+    client_id: Optional[Annotated[str, Field(strict=True)]] = None
+    reader_kind: Optional[StrictStr] = Field(default=None, description="federated uses a customer-owned single-tenant Entra app with OIDC federation; managed uses Vertesia’s multi-tenant reader app consented once by a Microsoft administrator.")
+    __properties: ClassVar[List[str]] = ["client_id", "reader_kind"]
+
+    @field_validator('reader_kind')
+    def reader_kind_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +91,8 @@ class ConfigureSharePointOrganizationReaderPayload(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "client_id": obj.get("client_id")
+            "client_id": obj.get("client_id"),
+            "reader_kind": obj.get("reader_kind")
         })
         return _obj
 

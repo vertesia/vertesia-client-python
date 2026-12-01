@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict
+from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,10 +29,19 @@ class SharePointOrganizationReader(BaseModel):
     SharePointOrganizationReader
     """ # noqa: E501
     client_id: Annotated[str, Field(strict=True)]
-    issuer: StrictStr
-    subject: Annotated[str, Field(strict=True)]
-    audience: Annotated[str, Field(strict=True)]
-    __properties: ClassVar[List[str]] = ["client_id", "issuer", "subject", "audience"]
+    reader_kind: Optional[StrictStr] = None
+    issuer: Optional[StrictStr] = None
+    subject: Optional[Annotated[str, Field(strict=True)]] = None
+    audience: Optional[Annotated[str, Field(strict=True)]] = None
+    __properties: ClassVar[List[str]] = ["client_id", "reader_kind", "issuer", "subject", "audience"]
+
+    @field_validator('reader_kind')
+    def reader_kind_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +95,7 @@ class SharePointOrganizationReader(BaseModel):
 
         _obj = cls.model_validate({
             "client_id": obj.get("client_id"),
+            "reader_kind": obj.get("reader_kind"),
             "issuer": obj.get("issuer"),
             "subject": obj.get("subject"),
             "audience": obj.get("audience")

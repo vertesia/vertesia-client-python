@@ -17,7 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -35,8 +36,10 @@ class ManagedSharePointLibrary(BaseModel):
     drive_id: StrictStr
     audience: StrictStr
     reader_mode: Optional[StrictStr] = None
+    is_trial: Optional[StrictBool] = None
+    trial_expires_at: Optional[datetime] = None
     lifecycle: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "site_id", "site_url", "drive_id", "audience", "reader_mode", "lifecycle"]
+    __properties: ClassVar[List[str]] = ["id", "tenant_id", "site_id", "site_url", "drive_id", "audience", "reader_mode", "is_trial", "trial_expires_at", "lifecycle"]
 
     @field_validator('audience')
     def audience_validate_enum(cls, value):
@@ -117,6 +120,8 @@ class ManagedSharePointLibrary(BaseModel):
             "drive_id": obj.get("drive_id"),
             "audience": obj.get("audience"),
             "reader_mode": obj.get("reader_mode"),
+            "is_trial": obj.get("is_trial"),
+            "trial_expires_at": obj.get("trial_expires_at"),
             "lifecycle": obj.get("lifecycle")
         })
         return _obj

@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -45,12 +46,14 @@ class SharePointLibraryConnection(BaseModel):
     project_id: Optional[Annotated[str, Field(strict=True)]] = None
     project_mode: Optional[StrictStr] = None
     reader_mode: Optional[StrictStr] = None
+    is_trial: Optional[StrictBool] = None
+    trial_expires_at: Optional[datetime] = None
     organization_reader_available: Optional[StrictBool] = None
     source_id: Optional[Annotated[str, Field(strict=True)]] = None
     approval: Optional[SharePointLibraryApproval] = None
     sync: Optional[ContentSourceSummary] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "site_id", "list_id", "drive_id", "site_url", "library_url", "library_name", "project_name", "audience", "can_manage", "stage", "project_id", "project_mode", "reader_mode", "organization_reader_available", "source_id", "approval", "sync"]
+    __properties: ClassVar[List[str]] = ["id", "tenant_id", "site_id", "list_id", "drive_id", "site_url", "library_url", "library_name", "project_name", "audience", "can_manage", "stage", "project_id", "project_mode", "reader_mode", "is_trial", "trial_expires_at", "organization_reader_available", "source_id", "approval", "sync"]
 
     @field_validator('audience')
     def audience_validate_enum(cls, value):
@@ -160,6 +163,8 @@ class SharePointLibraryConnection(BaseModel):
             "project_id": obj.get("project_id"),
             "project_mode": obj.get("project_mode"),
             "reader_mode": obj.get("reader_mode"),
+            "is_trial": obj.get("is_trial"),
+            "trial_expires_at": obj.get("trial_expires_at"),
             "organization_reader_available": obj.get("organization_reader_available"),
             "source_id": obj.get("source_id"),
             "approval": SharePointLibraryApproval.from_dict(obj["approval"]) if obj.get("approval") is not None else None,
