@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.app_github_repository_creation import AppGithubRepositoryCreation
+from vertesia_client.openapi.models.app_scaffold_development_task_request import AppScaffoldDevelopmentTaskRequest
 from vertesia_client.openapi.models.app_scaffold_module import AppScaffoldModule
 from vertesia_client.openapi.models.app_scaffold_source_mode import AppScaffoldSourceMode
 from vertesia_client.openapi.models.app_source_config import AppSourceConfig
@@ -36,14 +37,15 @@ class StartAppScaffoldRequest(BaseModel):
     title: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     modules: Optional[List[AppScaffoldModule]] = None
-    oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="App permissions declared in generated source. Defaults to sign-in only.")
+    oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="The permissions the new app is allowed (its OAuth scopes), held by its app record. Defaults to sign-in only (openid, profile, offline_access), plus content:read when the app is built from a description or a development task and the caller may allow it: only a Studio session of a user who holds content:read can. The response says which scopes the app got. Existing apps keep theirs.")
     appgen_package_spec: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional Vertesia SDK version or package track for this scaffold. Overrides the deployment default.")
     create_version: Optional[StrictBool] = Field(default=None, description="Start an initial app version build after the source has been pushed. Defaults to true.")
+    development_task: Optional[AppScaffoldDevelopmentTaskRequest] = Field(default=None, description="Start the first development task once the source is pushed, building what the description asks for. Omit to only scaffold the template.")
     source_mode: Optional[AppScaffoldSourceMode] = Field(default=None, description="Explicit source setup behavior for external repositories. Omit to retain the legacy automatic behavior.")
     source: Optional[AppSourceConfig] = Field(default=None, description="Source repository to bind to the app. Omit to create and scaffold a Vertesia-managed repository.")
     github_connection_id: Optional[StrictStr] = Field(default=None, description="Short-lived proof that the current user verified the selected GitHub installation.")
     github_repository_creation: Optional[AppGithubRepositoryCreation] = Field(default=None, description="Create an empty repository in the verified GitHub installation before generating the app source.")
-    __properties: ClassVar[List[str]] = ["app_id", "title", "description", "modules", "oauth_scopes", "appgen_package_spec", "create_version", "source_mode", "source", "github_connection_id", "github_repository_creation"]
+    __properties: ClassVar[List[str]] = ["app_id", "title", "description", "modules", "oauth_scopes", "appgen_package_spec", "create_version", "development_task", "source_mode", "source", "github_connection_id", "github_repository_creation"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,9 @@ class StartAppScaffoldRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of development_task
+        if self.development_task:
+            _dict['development_task'] = self.development_task.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
             _dict['source'] = self.source.to_dict()
@@ -109,6 +114,7 @@ class StartAppScaffoldRequest(BaseModel):
             "oauth_scopes": obj.get("oauth_scopes"),
             "appgen_package_spec": obj.get("appgen_package_spec"),
             "create_version": obj.get("create_version"),
+            "development_task": AppScaffoldDevelopmentTaskRequest.from_dict(obj["development_task"]) if obj.get("development_task") is not None else None,
             "source_mode": obj.get("source_mode"),
             "source": AppSourceConfig.from_dict(obj["source"]) if obj.get("source") is not None else None,
             "github_connection_id": obj.get("github_connection_id"),

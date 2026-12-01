@@ -29,9 +29,9 @@ class StartAppDevelopmentTaskRequest(BaseModel):
     """
     StartAppDevelopmentTaskRequest
     """ # noqa: E501
-    prompt: Annotated[str, Field(strict=True)] = Field(description="Development request passed to the App Builder parent.")
-    environment: Annotated[str, Field(strict=True)] = Field(description="Execution environment id for the App Builder run.")
-    model: Annotated[str, Field(strict=True)] = Field(description="Model id for the App Builder run.")
+    prompt: Annotated[str, Field(strict=True)] = Field(description="Development request passed to the App Builder parent. It also sees the description of the app.")
+    environment: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Execution environment id for the App Builder run. Defaults to the project's agent default, as Studio and the CLI choose it.")
+    model: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Model id for the App Builder run. Defaults to the project's agent default model, or to the default model of the environment given.")
     build_version: Optional[StrictBool] = Field(default=None, description="Create one immutable app version after validation. Defaults to false.")
     budget: Optional[AgentBudgetConfiguration] = Field(default=None, description="Token budget for the whole task, shared by the App Builder run and every step of its development process. Field-wise it overrides the project's `configuration.agent.budget`; `limit_tokens` <= 0 runs the task without a budget.")
     __properties: ClassVar[List[str]] = ["prompt", "environment", "model", "build_version", "budget"]

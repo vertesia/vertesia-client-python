@@ -226,6 +226,7 @@ __all__ = [
     "AppRepoTree",
     "AppRepoTreeEntry",
     "AppScaffoldDevelopmentTask",
+    "AppScaffoldDevelopmentTaskRequest",
     "AppScaffoldModule",
     "AppScaffoldProgress",
     "AppScaffoldProgressStatus",
@@ -1669,6 +1670,7 @@ from vertesia_client.openapi.models.app_repo_refs import AppRepoRefs as AppRepoR
 from vertesia_client.openapi.models.app_repo_tree import AppRepoTree as AppRepoTree
 from vertesia_client.openapi.models.app_repo_tree_entry import AppRepoTreeEntry as AppRepoTreeEntry
 from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask as AppScaffoldDevelopmentTask
+from vertesia_client.openapi.models.app_scaffold_development_task_request import AppScaffoldDevelopmentTaskRequest as AppScaffoldDevelopmentTaskRequest
 from vertesia_client.openapi.models.app_scaffold_module import AppScaffoldModule as AppScaffoldModule
 from vertesia_client.openapi.models.app_scaffold_progress import AppScaffoldProgress as AppScaffoldProgress
 from vertesia_client.openapi.models.app_scaffold_progress_status import AppScaffoldProgressStatus as AppScaffoldProgressStatus

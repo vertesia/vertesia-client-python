@@ -3399,7 +3399,7 @@ class AppsApi:
     ) -> AppDevelopmentTaskDetails:
         """Get an app development task
 
-        Returns the agent/* Git branch and the latest matching App Builder parent run, when started.  **Required permissions:** `account:member`
+        Returns the agent/* Git branch, the latest matching App Builder parent run, when started, and whether the work of that run is done (`task_outcome`).  **Required permissions:** `account:member`
 
         :param id: (required)
         :type id: str
@@ -3476,7 +3476,7 @@ class AppsApi:
     ) -> ApiResponse[AppDevelopmentTaskDetails]:
         """Get an app development task
 
-        Returns the agent/* Git branch and the latest matching App Builder parent run, when started.  **Required permissions:** `account:member`
+        Returns the agent/* Git branch, the latest matching App Builder parent run, when started, and whether the work of that run is done (`task_outcome`).  **Required permissions:** `account:member`
 
         :param id: (required)
         :type id: str
@@ -3553,7 +3553,7 @@ class AppsApi:
     ) -> RESTResponseType:
         """Get an app development task
 
-        Returns the agent/* Git branch and the latest matching App Builder parent run, when started.  **Required permissions:** `account:member`
+        Returns the agent/* Git branch, the latest matching App Builder parent run, when started, and whether the work of that run is done (`task_outcome`).  **Required permissions:** `account:member`
 
         :param id: (required)
         :type id: str
@@ -14023,7 +14023,7 @@ class AppsApi:
     ) -> AgentRunResponse:
         """Start an app development task run
 
-        Starts the policy-controlled App Builder parent on an existing agent/* task branch. The server fixes the interaction, orchestration skill, implementation denylist, lifecycle data, and run tags.  **Required permissions:** `app:manage`
+        Starts the App Builder agent on an existing agent/* task branch. The server fixes the agent, its starting skill, the tools it may not use, the task data and the run tags; the environment and model default to the project's agent defaults.  **Required permissions:** `app:manage`
 
         :param id: (required)
         :type id: str
@@ -14068,7 +14068,10 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AgentRunResponse",
+            '403': None,
+            '409': None,
             '500': "ErrorResponse",
+            '503': None,
             '4XX': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -14104,7 +14107,7 @@ class AppsApi:
     ) -> ApiResponse[AgentRunResponse]:
         """Start an app development task run
 
-        Starts the policy-controlled App Builder parent on an existing agent/* task branch. The server fixes the interaction, orchestration skill, implementation denylist, lifecycle data, and run tags.  **Required permissions:** `app:manage`
+        Starts the App Builder agent on an existing agent/* task branch. The server fixes the agent, its starting skill, the tools it may not use, the task data and the run tags; the environment and model default to the project's agent defaults.  **Required permissions:** `app:manage`
 
         :param id: (required)
         :type id: str
@@ -14149,7 +14152,10 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AgentRunResponse",
+            '403': None,
+            '409': None,
             '500': "ErrorResponse",
+            '503': None,
             '4XX': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -14185,7 +14191,7 @@ class AppsApi:
     ) -> RESTResponseType:
         """Start an app development task run
 
-        Starts the policy-controlled App Builder parent on an existing agent/* task branch. The server fixes the interaction, orchestration skill, implementation denylist, lifecycle data, and run tags.  **Required permissions:** `app:manage`
+        Starts the App Builder agent on an existing agent/* task branch. The server fixes the agent, its starting skill, the tools it may not use, the task data and the run tags; the environment and model default to the project's agent defaults.  **Required permissions:** `app:manage`
 
         :param id: (required)
         :type id: str
@@ -14230,7 +14236,10 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AgentRunResponse",
+            '403': None,
+            '409': None,
             '500': "ErrorResponse",
+            '503': None,
             '4XX': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -14618,7 +14627,7 @@ class AppsApi:
     ) -> StartAppScaffoldResponse:
         """Start an app scaffold
 
-        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build.  **Required permissions:** `app:manage`
+        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build of the template and a first development task that builds what the description asks for.  **Required permissions:** `app:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -14657,6 +14666,7 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartAppScaffoldResponse",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -14692,7 +14702,7 @@ class AppsApi:
     ) -> ApiResponse[StartAppScaffoldResponse]:
         """Start an app scaffold
 
-        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build.  **Required permissions:** `app:manage`
+        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build of the template and a first development task that builds what the description asks for.  **Required permissions:** `app:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -14731,6 +14741,7 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartAppScaffoldResponse",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -14766,7 +14777,7 @@ class AppsApi:
     ) -> RESTResponseType:
         """Start an app scaffold
 
-        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build.  **Required permissions:** `app:manage`
+        Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build of the template and a first development task that builds what the description asks for.  **Required permissions:** `app:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -14805,6 +14816,7 @@ class AppsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "StartAppScaffoldResponse",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",

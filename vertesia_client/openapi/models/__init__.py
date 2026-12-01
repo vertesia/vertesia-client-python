@@ -161,6 +161,7 @@ from vertesia_client.openapi.models.app_repo_refs import AppRepoRefs
 from vertesia_client.openapi.models.app_repo_tree import AppRepoTree
 from vertesia_client.openapi.models.app_repo_tree_entry import AppRepoTreeEntry
 from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask
+from vertesia_client.openapi.models.app_scaffold_development_task_request import AppScaffoldDevelopmentTaskRequest
 from vertesia_client.openapi.models.app_scaffold_module import AppScaffoldModule
 from vertesia_client.openapi.models.app_scaffold_progress import AppScaffoldProgress
 from vertesia_client.openapi.models.app_scaffold_progress_status import AppScaffoldProgressStatus

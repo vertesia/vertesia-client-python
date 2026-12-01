@@ -5817,6 +5817,28 @@
         "additionalProperties": false,
         "description": "The first development task of a scaffolded app, started from its description."
       },
+      "AppScaffoldDevelopmentTaskRequest": {
+        "type": "object",
+        "properties": {
+          "environment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Execution environment id of the development task. Defaults to the project's agent default, as Studio and the CLI choose it."
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Model id of the development task. Defaults to the project's agent default model, or to the default model of the environment given."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the development task builds, as its request. Defaults to the description of the app. The App Builder sees the description of the app either way, so a prompt adds to it."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Starts the first development task of the app once its source is pushed, from the app description, and builds a version when that task completes."
+      },
       "AppScaffoldModule": {
         "type": "string",
         "enum": [
@@ -40295,17 +40317,17 @@
           "prompt": {
             "type": "string",
             "minLength": 1,
-            "description": "Development request passed to the App Builder parent."
+            "description": "Development request passed to the App Builder parent. It also sees the description of the app."
           },
           "environment": {
             "type": "string",
             "minLength": 1,
-            "description": "Execution environment id for the App Builder run."
+            "description": "Execution environment id for the App Builder run. Defaults to the project's agent default, as Studio and the CLI choose it."
           },
           "model": {
             "type": "string",
             "minLength": 1,
-            "description": "Model id for the App Builder run."
+            "description": "Model id for the App Builder run. Defaults to the project's agent default model, or to the default model of the environment given."
           },
           "build_version": {
             "type": "boolean",
@@ -40317,9 +40339,7 @@
           }
         },
         "required": [
-          "prompt",
-          "environment",
-          "model"
+          "prompt"
         ],
         "additionalProperties": false
       },
@@ -40358,7 +40378,7 @@
             "items": {
               "type": "string"
             },
-            "description": "App permissions declared in generated source. Defaults to sign-in only."
+            "description": "The permissions the new app is allowed (its OAuth scopes), held by its app record. Defaults to sign-in only (openid, profile, offline_access), plus content:read when the app is built from a description or a development task and the caller may allow it: only a Studio session of a user who holds content:read can. The response says which scopes the app got. Existing apps keep theirs."
           },
           "appgen_package_spec": {
             "type": "string",
@@ -40368,6 +40388,10 @@
           "create_version": {
             "type": "boolean",
             "description": "Start an initial app version build after the source has been pushed. Defaults to true."
+          },
+          "development_task": {
+            "$ref": "#/components/schemas/AppScaffoldDevelopmentTaskRequest",
+            "description": "Start the first development task once the source is pushed, building what the description asks for. Omit to only scaffold the template."
           },
           "source_mode": {
             "$ref": "#/components/schemas/AppScaffoldSourceMode",
@@ -66301,7 +66325,7 @@
           "Apps"
         ],
         "summary": "Get an app development task",
-        "description": "Returns the agent/* Git branch and the latest matching App Builder parent run, when started.\n\n**Required permissions:** `account:member`",
+        "description": "Returns the agent/* Git branch, the latest matching App Builder parent run, when started, and whether the work of that run is done (`task_outcome`).\n\n**Required permissions:** `account:member`",
         "security": [
           {
             "bearerAuth": []
@@ -66404,7 +66428,7 @@
           "Apps"
         ],
         "summary": "Start an app development task run",
-        "description": "Starts the policy-controlled App Builder parent on an existing agent/* task branch. The server fixes the interaction, orchestration skill, implementation denylist, lifecycle data, and run tags.\n\n**Required permissions:** `app:manage`",
+        "description": "Starts the App Builder agent on an existing agent/* task branch. The server fixes the agent, its starting skill, the tools it may not use, the task data and the run tags; the environment and model default to the project's agent defaults.\n\n**Required permissions:** `app:manage`",
         "security": [
           {
             "bearerAuth": []
@@ -66435,7 +66459,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The started App Builder parent run.",
+            "description": "The started App Builder agent run.",
             "content": {
               "application/json": {
                 "schema": {
@@ -66443,6 +66467,12 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "The caller is not a person: an API key or a service account cannot start a development task, since its App Builder acts for the person who started it."
+          },
+          "409": {
+            "description": "A run of this development task is still working on its branch, or another start of it is under way."
           },
           "500": {
             "description": "Internal server error.",
@@ -66458,6 +66488,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The runs of this development task could not be read, so nothing was started. Try again."
           },
           "4XX": {
             "description": "Client error.",
@@ -68287,7 +68320,7 @@
           "Apps"
         ],
         "summary": "Start an app scaffold",
-        "description": "Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build.\n\n**Required permissions:** `app:manage`",
+        "description": "Starts a Temporal workflow that creates a source-backed Vertesia app, prepares the selected source repository, and optionally starts an initial version build of the template and a first development task that builds what the description asks for.\n\n**Required permissions:** `app:manage`",
         "security": [
           {
             "bearerAuth": []
@@ -68309,6 +68342,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "A development task was requested with neither a description nor a prompt, or for a scaffold that binds an existing repository."
           },
           "409": {
             "description": "The app name is not available: another app in the region already uses it."

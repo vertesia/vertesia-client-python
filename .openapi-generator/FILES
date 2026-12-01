@@ -204,6 +204,7 @@ vertesia_client/openapi/models/app_repo_refs.py
 vertesia_client/openapi/models/app_repo_tree.py
 vertesia_client/openapi/models/app_repo_tree_entry.py
 vertesia_client/openapi/models/app_scaffold_development_task.py
+vertesia_client/openapi/models/app_scaffold_development_task_request.py
 vertesia_client/openapi/models/app_scaffold_module.py
 vertesia_client/openapi/models/app_scaffold_progress.py
 vertesia_client/openapi/models/app_scaffold_progress_status.py
