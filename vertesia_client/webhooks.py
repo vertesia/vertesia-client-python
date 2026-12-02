@@ -1,0 +1,453 @@
+"""Verify the signatures of webhook requests sent by Vertesia.
+
+Every webhook Vertesia sends, event-subscription deliveries and workflow notifications
+(``notify_endpoints``) alike, carries a public-key signature (``v1a``): ECDSA P-256 with SHA-256 by
+the key of the region's token server (STS), whose public keys are published at
+``https://sts.<region domain>/.well-known/jwks.json``. A receiver needs no secret to check it: use a
+:class:`WebhookVerifier` with a :class:`WebhookJwksProvider`, which caches the key set and fetches it
+again when a request names a key it does not know. The public-key scheme needs the ``cryptography``
+package: ``pip install "vertesia-client[webhooks]"``.
+
+Event subscriptions with signing enabled additionally carry an HMAC-SHA256 signature (``v1``), keyed by
+the per-subscription signing secret: check it with :func:`verify_webhook_hmac_signature`.
+
+Always pass the raw request body bytes, exactly as received: a body that was parsed and serialized
+again does not verify.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import hashlib
+import hmac
+import json
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
+from http.client import HTTPException
+from typing import Any
+
+from vertesia_client._user_agent import USER_AGENT
+
+__all__ = [
+    "DEFAULT_TOLERANCE_SECONDS",
+    "HEADER_ACCOUNT_ID",
+    "HEADER_DELIVERY_ID",
+    "HEADER_HMAC_SIGNATURE",
+    "HEADER_HMAC_TIMESTAMP",
+    "HEADER_KEY_ID",
+    "HEADER_PROJECT_ID",
+    "HEADER_SIGNATURE",
+    "HEADER_TIMESTAMP",
+    "HMAC_SIGNATURE_VERSION",
+    "KEY_SIGNATURE_VERSION",
+    "WebhookJwksError",
+    "WebhookJwksProvider",
+    "WebhookVerification",
+    "WebhookVerifier",
+    "webhook_signing_input",
+    "verify_webhook_hmac_signature",
+    "verify_webhook_key_signature",
+]
+
+HEADER_SIGNATURE = "X-Vertesia-Webhook-Signature"
+"""``v1a=<base64url signature>``"""
+HEADER_KEY_ID = "X-Vertesia-Webhook-Key-Id"
+"""The ``kid`` of the STS key that signed, as listed in the STS JWKS."""
+HEADER_TIMESTAMP = "X-Vertesia-Webhook-Timestamp"
+"""Unix time in seconds when the request was signed."""
+HEADER_DELIVERY_ID = "X-Vertesia-Delivery-Id"
+"""Stable across the retries of one delivery: deduplicate on it."""
+HEADER_ACCOUNT_ID = "X-Vertesia-Account-Id"
+HEADER_PROJECT_ID = "X-Vertesia-Project-Id"
+
+HEADER_HMAC_SIGNATURE = "X-Vertesia-Signature"
+"""``v1=<hex HMAC-SHA256>``, on deliveries of signed event subscriptions."""
+HEADER_HMAC_TIMESTAMP = "X-Vertesia-Timestamp"
+"""Unix time in seconds when the delivery started."""
+
+KEY_SIGNATURE_VERSION = "v1a"
+HMAC_SIGNATURE_VERSION = "v1"
+DEFAULT_TOLERANCE_SECONDS = 900
+"""Accepted difference between a signature timestamp and the receiver clock."""
+
+DEFAULT_JWKS_CACHE_TTL_SECONDS = 3600.0
+DEFAULT_JWKS_MIN_REFRESH_INTERVAL_SECONDS = 30.0
+_MAX_JWKS_BYTES = 1 << 20
+
+_TIMESTAMP = re.compile(r"[0-9]{1,12}")
+_HEX = re.compile(r"(?:[0-9a-fA-F]{2})+")
+
+HeadersInput = Mapping[str, Any] | Iterable[tuple[str, Any]]
+"""Anything with ``items()`` (a dict, the request headers of Flask, Django, Starlette or ``http.client``), or an
+iterable of ``(name, value)`` pairs. A value may be a list: its first item is read."""
+
+
+@dataclass(frozen=True)
+class WebhookVerification:
+    """The outcome of a verification.
+
+    When ``valid`` is false, only ``reason`` is set: ``missing_header``, ``unsupported_version``,
+    ``invalid_timestamp``, ``timestamp_out_of_tolerance``, ``unknown_key``, ``project_mismatch``,
+    ``account_mismatch`` or ``invalid_signature``. An HMAC verification sets ``delivery_id`` and
+    ``timestamp`` only, since the HMAC scheme signs no account or project.
+    """
+
+    valid: bool
+    reason: str | None = None
+    delivery_id: str | None = None
+    account_id: str | None = None
+    project_id: str | None = None
+    key_id: str | None = None
+    timestamp: int | None = None
+    """The signed Unix time in seconds."""
+
+
+def _invalid(reason: str) -> WebhookVerification:
+    return WebhookVerification(valid=False, reason=reason)
+
+
+class WebhookJwksError(Exception):
+    """The STS key set could not be fetched or parsed. Answer with a 5xx status so that Vertesia retries."""
+
+
+def webhook_signing_input(timestamp: int, delivery_id: str, account_id: str, project_id: str, body: bytes) -> bytes:
+    """The exact bytes the public-key scheme signs.
+
+    ``v1a.<timestamp>.<delivery id>.<account id>.<project id>.<lower-case hex SHA-256 of the body>``
+    """
+    digest = hashlib.sha256(body).hexdigest()
+    return ".".join([KEY_SIGNATURE_VERSION, str(timestamp), delivery_id, account_id, project_id, digest]).encode()
+
+
+def verify_webhook_key_signature(
+    body: bytes | str,
+    headers: HeadersInput,
+    jwks: Mapping[str, Any],
+    *,
+    expected_project_id: str | None = None,
+    expected_account_id: str | None = None,
+    now: float | None = None,
+    tolerance_seconds: int = DEFAULT_TOLERANCE_SECONDS,
+) -> WebhookVerification:
+    """Verify the public-key signature of a webhook request against a key set (the parsed STS JWKS).
+
+    ``expected_project_id`` rejects a request signed for another project; set it, since every Vertesia
+    project's webhooks are signed by the same regional key. A :class:`WebhookVerifier` also refetches
+    the key set when the request names an unknown key.
+    """
+    values = _read_headers(
+        headers,
+        HEADER_SIGNATURE,
+        HEADER_KEY_ID,
+        HEADER_TIMESTAMP,
+        HEADER_DELIVERY_ID,
+        HEADER_ACCOUNT_ID,
+        HEADER_PROJECT_ID,
+    )
+    signature_header, key_id, timestamp_header, delivery_id, account_id, project_id = values
+    if not all(values):
+        return _invalid("missing_header")
+
+    signature = _split_signature(signature_header, KEY_SIGNATURE_VERSION)
+    if signature is None:
+        return _invalid("unsupported_version")
+    timestamp, reason = _check_timestamp(timestamp_header, now, tolerance_seconds)
+    if reason is not None:
+        return _invalid(reason)
+    if expected_project_id is not None and expected_project_id != project_id:
+        return _invalid("project_mismatch")
+    if expected_account_id is not None and expected_account_id != account_id:
+        return _invalid("account_mismatch")
+
+    jwk = _find_key(jwks, key_id)
+    if jwk is None:
+        return _invalid("unknown_key")
+    data = webhook_signing_input(timestamp, delivery_id, account_id, project_id, _body_bytes(body))
+    if not _verify_es256(jwk, signature, data):
+        return _invalid("invalid_signature")
+    return WebhookVerification(
+        valid=True,
+        delivery_id=delivery_id,
+        account_id=account_id,
+        project_id=project_id,
+        key_id=key_id,
+        timestamp=timestamp,
+    )
+
+
+def verify_webhook_hmac_signature(
+    secret: str | bytes,
+    body: bytes | str,
+    headers: HeadersInput,
+    *,
+    now: float | None = None,
+    tolerance_seconds: int = DEFAULT_TOLERANCE_SECONDS,
+) -> WebhookVerification:
+    """Verify the HMAC signature of a delivery of a signed event subscription.
+
+    ``X-Vertesia-Signature`` is ``v1=`` and the hex HMAC-SHA256 of
+    ``<X-Vertesia-Timestamp>.<X-Vertesia-Delivery-Id>.<raw body>``, keyed by the subscription signing
+    secret exactly as Vertesia showed it (``whsec_`` prefix included).
+    """
+    values = _read_headers(headers, HEADER_HMAC_SIGNATURE, HEADER_HMAC_TIMESTAMP, HEADER_DELIVERY_ID)
+    signature_header, timestamp_header, delivery_id = values
+    if not all(values):
+        return _invalid("missing_header")
+    signature = _split_signature(signature_header, HMAC_SIGNATURE_VERSION)
+    if signature is None:
+        return _invalid("unsupported_version")
+    timestamp, reason = _check_timestamp(timestamp_header, now, tolerance_seconds)
+    if reason is not None:
+        return _invalid(reason)
+    if not _HEX.fullmatch(signature):
+        return _invalid("invalid_signature")
+    key = secret.encode() if isinstance(secret, str) else secret
+    mac = hmac.new(key, f"{timestamp_header}.{delivery_id}.".encode(), hashlib.sha256)
+    mac.update(_body_bytes(body))
+    if not hmac.compare_digest(bytes.fromhex(signature), mac.digest()):
+        return _invalid("invalid_signature")
+    return WebhookVerification(valid=True, delivery_id=delivery_id, timestamp=timestamp)
+
+
+JwksFetcher = Callable[[], bytes | str | Mapping[str, Any]]
+"""Returns a key set, as JSON or already parsed."""
+
+
+class WebhookJwksProvider:
+    """Fetches the STS key set and caches it.
+
+    It fetches the key set again when the cache expires, and on :meth:`refresh`, called when a request
+    names an unknown key (the STS rotates its keys), at most once per ``min_refresh_interval_seconds``.
+    When a scheduled fetch fails, it keeps serving the key set it has. It is thread-safe.
+    """
+
+    def __init__(
+        self,
+        jwks_url: str | None = None,
+        *,
+        fetch: JwksFetcher | None = None,
+        cache_ttl_seconds: float = DEFAULT_JWKS_CACHE_TTL_SECONDS,
+        min_refresh_interval_seconds: float = DEFAULT_JWKS_MIN_REFRESH_INTERVAL_SECONDS,
+        timeout_seconds: float = 10.0,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if fetch is None:
+            if not jwks_url:
+                raise ValueError("jwks_url or fetch is required")
+            fetch = _http_fetcher(jwks_url, timeout_seconds)
+        self._fetch = fetch
+        self._ttl = cache_ttl_seconds
+        self._min_refresh_interval = min_refresh_interval_seconds
+        self._clock = clock
+        self._lock = threading.Lock()
+        self._jwks: Mapping[str, Any] | None = None
+        self._fetched_at = 0.0
+
+    @classmethod
+    def for_sts(cls, sts_url: str, **kwargs: Any) -> WebhookJwksProvider:
+        """A provider of the key set of an STS, such as ``https://sts.us1.vertesia.io``."""
+        return cls(sts_url.rstrip("/") + "/.well-known/jwks.json", **kwargs)
+
+    def keys(self) -> Mapping[str, Any]:
+        """The cached key set, fetched when there is none or it expired."""
+        with self._lock:
+            if self._jwks is not None and self._clock() - self._fetched_at < self._ttl:
+                return self._jwks
+            try:
+                return self._load()
+            except WebhookJwksError:
+                if self._jwks is not None:
+                    return self._jwks
+                raise
+
+    def refresh(self) -> Mapping[str, Any]:
+        """Fetch the key set again, unless the last fetch is more recent than the minimum refresh interval."""
+        with self._lock:
+            if self._jwks is not None and self._clock() - self._fetched_at < self._min_refresh_interval:
+                return self._jwks
+            return self._load()
+
+    def _load(self) -> Mapping[str, Any]:
+        try:
+            fetched = self._fetch()
+        except WebhookJwksError:
+            raise
+        except Exception as error:
+            raise WebhookJwksError(f"Could not fetch the JWKS: {error}") from error
+        jwks = _parse_jwks(fetched)
+        self._jwks = jwks
+        self._fetched_at = self._clock()
+        return jwks
+
+
+class WebhookVerifier:
+    """Verifies the public-key signature of webhook requests.
+
+    ``keys`` is a :class:`WebhookJwksProvider`, or a fixed key set (the parsed JWKS) for tests.
+    """
+
+    def __init__(
+        self,
+        keys: WebhookJwksProvider | Mapping[str, Any],
+        *,
+        expected_project_id: str | None = None,
+        expected_account_id: str | None = None,
+        tolerance_seconds: int = DEFAULT_TOLERANCE_SECONDS,
+        clock: Callable[[], float] = time.time,
+    ) -> None:
+        self._keys = keys
+        self._expected_project_id = expected_project_id
+        self._expected_account_id = expected_account_id
+        self._tolerance_seconds = tolerance_seconds
+        self._clock = clock
+
+    def verify(self, body: bytes | str, headers: HeadersInput) -> WebhookVerification:
+        """Verify a request with its raw body.
+
+        When the request names a key the key set does not have, the key set is refreshed once and the
+        request verified again. Raises :class:`WebhookJwksError` when the key set cannot be obtained.
+        """
+        if not hasattr(headers, "items"):
+            headers = list(headers)
+        provider = self._keys if isinstance(self._keys, WebhookJwksProvider) else None
+        jwks = provider.keys() if provider else self._keys
+        result = self._verify(body, headers, jwks)
+        if result.reason != "unknown_key" or provider is None:
+            return result
+        return self._verify(body, headers, provider.refresh())
+
+    def _verify(self, body: bytes | str, headers: HeadersInput, jwks: Mapping[str, Any]) -> WebhookVerification:
+        return verify_webhook_key_signature(
+            body,
+            headers,
+            jwks,
+            expected_project_id=self._expected_project_id,
+            expected_account_id=self._expected_account_id,
+            now=self._clock(),
+            tolerance_seconds=self._tolerance_seconds,
+        )
+
+
+def _http_fetcher(jwks_url: str, timeout_seconds: float) -> JwksFetcher:
+    def fetch() -> bytes:
+        request = urllib.request.Request(jwks_url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+                if response.status != 200:
+                    raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {response.status}")
+                return response.read(_MAX_JWKS_BYTES)
+        except urllib.error.HTTPError as error:
+            error.close()
+            raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {error.code}") from error
+        except (urllib.error.URLError, HTTPException, OSError) as error:
+            raise WebhookJwksError(f"Could not fetch the JWKS: {error}") from error
+
+    return fetch
+
+
+def _parse_jwks(value: bytes | str | Mapping[str, Any]) -> Mapping[str, Any]:
+    if isinstance(value, bytes | str):
+        try:
+            value = json.loads(value)
+        except ValueError as error:
+            raise WebhookJwksError("The JWKS is not valid JSON") from error
+    if not isinstance(value, Mapping) or not isinstance(value.get("keys"), list):
+        raise WebhookJwksError("The JWKS has no keys list")
+    return value
+
+
+def _read_headers(headers: HeadersInput, *names: str) -> list[str | None]:
+    """Read headers case-insensitively; the first value of a name wins. An empty value counts as missing."""
+    wanted = {name.lower(): index for index, name in enumerate(names)}
+    found: list[str | None] = [None] * len(names)
+    items = headers.items() if hasattr(headers, "items") else headers
+    for name, value in items:
+        index = wanted.get(str(name).lower())
+        if index is None or found[index] is not None:
+            continue
+        if isinstance(value, list | tuple):
+            value = value[0] if value else None
+        if isinstance(value, bytes):
+            value = value.decode("latin-1")
+        found[index] = value or None
+    return found
+
+
+def _split_signature(value: str, version: str) -> str | None:
+    tag, separator, signature = value.partition("=")
+    signature = signature.strip()
+    if not separator or tag.strip() != version or not signature:
+        return None
+    return signature
+
+
+def _check_timestamp(value: str, now: float | None, tolerance_seconds: int) -> tuple[int, str | None]:
+    if not _TIMESTAMP.fullmatch(value):
+        return 0, "invalid_timestamp"
+    timestamp = int(value)
+    current = int(time.time() if now is None else now)
+    if abs(current - timestamp) > tolerance_seconds:
+        return 0, "timestamp_out_of_tolerance"
+    return timestamp, None
+
+
+def _body_bytes(body: bytes | str) -> bytes:
+    return body.encode() if isinstance(body, str) else bytes(body)
+
+
+def _find_key(jwks: Mapping[str, Any], key_id: str) -> Mapping[str, Any] | None:
+    for key in jwks.get("keys") or []:
+        if (
+            isinstance(key, Mapping)
+            and key.get("kid") == key_id
+            and key.get("kty") == "EC"
+            and key.get("crv") == "P-256"
+        ):
+            return key
+    return None
+
+
+def _base64url(value: str) -> bytes:
+    value = value.rstrip("=")
+    return base64.b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True)
+
+
+def _verify_es256(jwk: Mapping[str, Any], signature: str, data: bytes) -> bool:
+    try:
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+    except ImportError as error:  # pragma: no cover - depends on the installed extras
+        raise ImportError(
+            "Verifying Vertesia webhook signatures needs the cryptography package: "
+            'pip install "vertesia-client[webhooks]"'
+        ) from error
+
+    try:
+        x = _base64url(str(jwk.get("x", "")))
+        y = _base64url(str(jwk.get("y", "")))
+        raw = _base64url(signature)
+    except (binascii.Error, ValueError):
+        return False
+    # ES256 signatures are the 64-byte r || s form of JWS, never ASN.1 DER.
+    if len(x) > 32 or len(y) > 32 or len(raw) != 64:
+        return False
+    try:
+        public_key = ec.EllipticCurvePublicNumbers(
+            int.from_bytes(x, "big"), int.from_bytes(y, "big"), ec.SECP256R1()
+        ).public_key()
+    except ValueError:
+        return False
+    der = encode_dss_signature(int.from_bytes(raw[:32], "big"), int.from_bytes(raw[32:], "big"))
+    try:
+        public_key.verify(der, data, ec.ECDSA(hashes.SHA256()))
+    except (InvalidSignature, ValueError):
+        return False
+    return True
