@@ -211,6 +211,16 @@ class WebhookVerifierTest(unittest.TestCase):
             provider.keys()
         self.assertEqual(state["fetches"], 4)
 
+    def test_each_failure_raises_a_fresh_exception(self) -> None:
+        provider = WebhookJwksProvider(fetch=lambda: b"not json", clock=_Clock(0))
+        errors = []
+        for _ in range(2):
+            with self.assertRaises(WebhookJwksError) as raised:
+                provider.refresh()
+            errors.append(raised.exception)
+        self.assertIsNot(errors[0], errors[1])
+        self.assertEqual(str(errors[0]), str(errors[1]))
+
     def test_rate_limits_failed_fetches(self) -> None:
         clock = _Clock(0)
         fetches: list[int] = []
@@ -265,12 +275,13 @@ class WebhookVerifierTest(unittest.TestCase):
 
         provider = WebhookJwksProvider(fetch=fetch, clock=clock)
         provider.keys()
-        clock.now = 30
+        # The cache expired: readers get the expired key set without waiting for the fetch in flight.
+        clock.now = 3600
         thread = threading.Thread(target=provider.refresh)
         thread.start()
         try:
             self.assertTrue(entered.wait(5))
-            # While the refresh waits on the STS, the cached key set is served at once.
+            # While the refresh waits on the STS, the expired key set is served at once.
             for _ in range(100):
                 self.assertEqual(provider.keys()["keys"][0]["kid"], "sts:1")
         finally:
@@ -364,6 +375,21 @@ class HmacSignatureTest(unittest.TestCase):
         for secret in ("", b""):
             with self.assertRaises(ValueError):
                 verify_webhook_hmac_signature(secret, vector["body"], vector["headers"], now=vector["now"])
+
+    def test_secret_type(self) -> None:
+        vector = VECTORS["hmac_signature"][0]
+        with self.assertRaises(TypeError):
+            verify_webhook_hmac_signature(5, vector["body"], vector["headers"], now=vector["now"])  # type: ignore[arg-type]
+
+    def test_non_finite_clock_fails_closed(self) -> None:
+        vector = VECTORS["hmac_signature"][0]
+        for now in (float("nan"), float("inf")):
+            result = verify_webhook_hmac_signature(vector["secret"], vector["body"], vector["headers"], now=now)
+            self.assertEqual(result.reason, "timestamp_out_of_tolerance")
+        result = verify_webhook_hmac_signature(
+            vector["secret"], vector["body"], vector["headers"], now=vector["now"], tolerance_seconds=float("nan")
+        )  # type: ignore[arg-type]
+        self.assertEqual(result.reason, "timestamp_out_of_tolerance")
 
     def test_first_header_wins_even_empty(self) -> None:
         vector = VECTORS["hmac_signature"][0]

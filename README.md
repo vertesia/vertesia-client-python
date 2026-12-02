@@ -285,6 +285,9 @@ verifier = WebhookVerifier(
 
 
 # Flask, for example; any framework works with the raw body and the request headers.
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # cap unauthenticated bodies before reading them
+
+
 @app.post("/vertesia/webhook")
 def vertesia_webhook():
     try:
