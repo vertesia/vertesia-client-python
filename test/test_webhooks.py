@@ -196,11 +196,123 @@ class WebhookVerifierTest(unittest.TestCase):
         state["fail"] = True
         self.assertEqual(provider.keys()["keys"][0]["kid"], "sts:1")
         self.assertEqual(state["fetches"], 2)
+        # A refresh right after the failed fetch reports its error without fetching again.
         with self.assertRaises(WebhookJwksError):
             provider.refresh()
-
+        self.assertEqual(state["fetches"], 2)
+        clock.now += 30
         with self.assertRaises(WebhookJwksError):
-            WebhookJwksProvider(fetch=lambda: b'{"not":"a jwks"}').keys()
+            provider.refresh()
+        self.assertEqual(state["fetches"], 3)
+
+        # Past the maximum staleness, the key set is no longer used.
+        clock.now += 86400
+        with self.assertRaises(WebhookJwksError):
+            provider.keys()
+        self.assertEqual(state["fetches"], 4)
+
+    def test_rate_limits_failed_fetches(self) -> None:
+        clock = _Clock(0)
+        fetches: list[int] = []
+
+        def fetch() -> bytes:
+            fetches.append(1)
+            return b'{"not":"a jwks"}'
+
+        provider = WebhookJwksProvider(fetch=fetch, clock=clock)
+        for _ in range(3):
+            with self.assertRaises(WebhookJwksError):
+                provider.keys()
+            with self.assertRaises(WebhookJwksError):
+                provider.refresh()
+        self.assertEqual(len(fetches), 1)
+        clock.now = 30
+        with self.assertRaises(WebhookJwksError):
+            provider.keys()
+        self.assertEqual(len(fetches), 2)
+
+    def test_checks_headers_before_fetching(self) -> None:
+        fetches: list[int] = []
+
+        def fetch() -> bytes:
+            fetches.append(1)
+            raise OSError("unavailable")
+
+        provider = WebhookJwksProvider(fetch=fetch)
+        signer = _Signer("sts:1")
+        now = int(time.time())
+        verifier = WebhookVerifier(provider, expected_project_id="project-1")
+        self.assertEqual(verifier.verify(b"{}", {}).reason, "missing_header")
+        other = WebhookVerifier(provider, expected_project_id="project-2")
+        self.assertEqual(other.verify(b"{}", signer.sign(b"{}", now)).reason, "project_mismatch")
+        self.assertEqual(fetches, [])
+        # A well-formed request needs the key set: its fetch error is raised.
+        with self.assertRaises(WebhookJwksError):
+            verifier.verify(b"{}", signer.sign(b"{}", now))
+
+    def test_serves_the_cache_during_a_refresh(self) -> None:
+        signer = _Signer("sts:1")
+        clock = _Clock(0)
+        entered, release = threading.Event(), threading.Event()
+        calls: list[int] = []
+
+        def fetch() -> dict:
+            calls.append(1)
+            if len(calls) > 1:
+                entered.set()
+                release.wait(5)
+            return {"keys": [signer.jwk()]}
+
+        provider = WebhookJwksProvider(fetch=fetch, clock=clock)
+        provider.keys()
+        clock.now = 30
+        thread = threading.Thread(target=provider.refresh)
+        thread.start()
+        try:
+            self.assertTrue(entered.wait(5))
+            # While the refresh waits on the STS, the cached key set is served at once.
+            for _ in range(100):
+                self.assertEqual(provider.keys()["keys"][0]["kid"], "sts:1")
+        finally:
+            release.set()
+            thread.join(5)
+        self.assertEqual(len(calls), 2)
+
+    def test_key_set_is_read_only(self) -> None:
+        signer = _Signer("sts:1")
+        published = {"keys": [signer.jwk()]}
+        provider = WebhookJwksProvider(fetch=lambda: published)
+        keys = provider.keys()
+        published["keys"][0]["kid"] = "changed"
+        self.assertEqual(keys["keys"][0]["kid"], "sts:1")
+        with self.assertRaises(TypeError):
+            keys["keys"][0]["kid"] = "changed"  # type: ignore[index]
+
+    def test_requires_https(self) -> None:
+        with self.assertRaises(ValueError):
+            WebhookJwksProvider.for_sts("http://sts.example.com")
+        for url in ("https://sts.us1.vertesia.io", "http://127.0.0.1:8080", "http://[::1]:8080", "http://localhost"):
+            WebhookJwksProvider(url)
+
+        class Redirect(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:  # noqa: N802 - http.server API
+                self.send_response(302)
+                self.send_header("Location", "http://sts.example.com/.well-known/jwks.json")
+                self.end_headers()
+
+            def log_message(self, *args: object) -> None:
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Redirect)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            provider = WebhookJwksProvider.for_sts(f"http://127.0.0.1:{server.server_address[1]}")
+            with self.assertRaisesRegex(WebhookJwksError, "redirected"):
+                provider.keys()
+        finally:
+            server.shutdown()
+            server.server_close()
 
     def test_fetches_the_sts_jwks_over_http(self) -> None:
         signer = _Signer("sts:1")
@@ -246,6 +358,18 @@ class HmacSignatureTest(unittest.TestCase):
             verify_webhook_hmac_signature("s", body, {}, now=NOW),
             WebhookVerification(valid=False, reason="missing_header"),
         )
+
+    def test_empty_secret(self) -> None:
+        vector = VECTORS["hmac_signature"][0]
+        for secret in ("", b""):
+            with self.assertRaises(ValueError):
+                verify_webhook_hmac_signature(secret, vector["body"], vector["headers"], now=vector["now"])
+
+    def test_first_header_wins_even_empty(self) -> None:
+        vector = VECTORS["hmac_signature"][0]
+        headers = [("X-Vertesia-Delivery-Id", ""), *vector["headers"].items()]
+        result = verify_webhook_hmac_signature(vector["secret"], vector["body"], headers, now=vector["now"])
+        self.assertEqual(result.reason, "missing_header")
 
 
 if __name__ == "__main__":

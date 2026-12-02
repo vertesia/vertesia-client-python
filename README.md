@@ -271,6 +271,10 @@ no secret. The public-key check uses the `cryptography` package:
 pip install "vertesia-client[webhooks]"
 ```
 
+Requests sent before your region signs webhooks carry no signature headers and fail with
+`missing_header`: check that your deliveries carry `X-Vertesia-Webhook-Signature` before you turn
+the check on.
+
 ```python
 from vertesia_client.webhooks import WebhookJwksError, WebhookJwksProvider, WebhookVerifier
 
@@ -301,7 +305,9 @@ def vertesia_webhook():
   came from Vertesia.
 - Timestamps more than 15 minutes from your clock are rejected; pass `tolerance_seconds` to change that.
 - `WebhookJwksProvider` caches the key set for an hour and fetches it again when a request names a
-  key it does not know (the STS rotates its keys), at most once every 30 seconds. Use the STS of
+  key it does not know (the STS rotates its keys), at most once every 30 seconds, failed attempts included. While the STS cannot be reached it keeps using
+  the last key set for up to 24 hours. It reads the key set over HTTPS only (or plain HTTP to a
+  loopback address). Use the STS of
   your region, such as `https://sts.us1.vertesia.io`. Pass `fetch=` to supply the key set yourself,
   or give `WebhookVerifier` a parsed key set directly in tests.
 

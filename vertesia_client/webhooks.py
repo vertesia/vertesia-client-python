@@ -21,15 +21,18 @@ import base64
 import binascii
 import hashlib
 import hmac
+import ipaddress
 import json
 import re
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from http.client import HTTPException
+from types import MappingProxyType
 from typing import Any
 
 from vertesia_client._user_agent import USER_AGENT
@@ -78,10 +81,14 @@ DEFAULT_TOLERANCE_SECONDS = 900
 
 DEFAULT_JWKS_CACHE_TTL_SECONDS = 3600.0
 DEFAULT_JWKS_MIN_REFRESH_INTERVAL_SECONDS = 30.0
+"""The least time between two fetch attempts, failed or not."""
+DEFAULT_JWKS_MAX_STALE_SECONDS = 86400.0
+"""How long after its last successful fetch a key set is still used while new fetches fail."""
 _MAX_JWKS_BYTES = 1 << 20
 
 _TIMESTAMP = re.compile(r"[0-9]{1,12}")
 _HEX = re.compile(r"(?:[0-9a-fA-F]{2})+")
+_NO_KEYS: Mapping[str, Any] = MappingProxyType({"keys": ()})
 
 HeadersInput = Mapping[str, Any] | Iterable[tuple[str, Any]]
 """Anything with ``items()`` (a dict, the request headers of Flask, Django, Starlette or ``http.client``), or an
@@ -193,8 +200,12 @@ def verify_webhook_hmac_signature(
 
     ``X-Vertesia-Signature`` is ``v1=`` and the hex HMAC-SHA256 of
     ``<X-Vertesia-Timestamp>.<X-Vertesia-Delivery-Id>.<raw body>``, keyed by the subscription signing
-    secret exactly as Vertesia showed it (``whsec_`` prefix included).
+    secret exactly as Vertesia showed it (``whsec_`` prefix included). Raises :class:`ValueError` when
+    the secret is empty.
     """
+    key = secret.encode() if isinstance(secret, str) else bytes(secret)
+    if not key:
+        raise ValueError("The webhook signing secret is empty")
     values = _read_headers(headers, HEADER_HMAC_SIGNATURE, HEADER_HMAC_TIMESTAMP, HEADER_DELIVERY_ID)
     signature_header, timestamp_header, delivery_id = values
     if not all(values):
@@ -205,9 +216,9 @@ def verify_webhook_hmac_signature(
     timestamp, reason = _check_timestamp(timestamp_header, now, tolerance_seconds)
     if reason is not None:
         return _invalid(reason)
-    if not _HEX.fullmatch(signature):
+    # A delivery id never holds a dot, and one would make the boundary between it and the body ambiguous.
+    if not _HEX.fullmatch(signature) or "." in delivery_id:
         return _invalid("invalid_signature")
-    key = secret.encode() if isinstance(secret, str) else secret
     mac = hmac.new(key, f"{timestamp_header}.{delivery_id}.".encode(), hashlib.sha256)
     mac.update(_body_bytes(body))
     if not hmac.compare_digest(bytes.fromhex(signature), mac.digest()):
@@ -223,8 +234,11 @@ class WebhookJwksProvider:
     """Fetches the STS key set and caches it.
 
     It fetches the key set again when the cache expires, and on :meth:`refresh`, called when a request
-    names an unknown key (the STS rotates its keys), at most once per ``min_refresh_interval_seconds``.
-    When a scheduled fetch fails, it keeps serving the key set it has. It is thread-safe.
+    names an unknown key (the STS rotates its keys), at most once per ``min_refresh_interval_seconds``,
+    failed attempts included. When a scheduled fetch fails, it keeps serving the key set it has for up to
+    ``max_stale_seconds`` after its last successful fetch. Reading a cached key set never waits for a
+    fetch in progress. The built-in fetch reads the key set over HTTPS only, or plain HTTP to a loopback
+    address. It is thread-safe, and the key sets it returns are read-only.
     """
 
     def __init__(
@@ -234,20 +248,29 @@ class WebhookJwksProvider:
         fetch: JwksFetcher | None = None,
         cache_ttl_seconds: float = DEFAULT_JWKS_CACHE_TTL_SECONDS,
         min_refresh_interval_seconds: float = DEFAULT_JWKS_MIN_REFRESH_INTERVAL_SECONDS,
+        max_stale_seconds: float = DEFAULT_JWKS_MAX_STALE_SECONDS,
         timeout_seconds: float = 10.0,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         if fetch is None:
             if not jwks_url:
                 raise ValueError("jwks_url or fetch is required")
+            if not _trusted_url(jwks_url):
+                raise ValueError(f"The JWKS URL must use HTTPS: {jwks_url}")
             fetch = _http_fetcher(jwks_url, timeout_seconds)
         self._fetch = fetch
         self._ttl = cache_ttl_seconds
         self._min_refresh_interval = min_refresh_interval_seconds
+        self._max_stale = max(max_stale_seconds, cache_ttl_seconds)
         self._clock = clock
         self._lock = threading.Lock()
+        """Guards the state below; never held during a fetch."""
+        self._fetch_lock = threading.Lock()
+        """Serializes fetches."""
         self._jwks: Mapping[str, Any] | None = None
         self._fetched_at = 0.0
+        self._attempted_at: float | None = None
+        self._fetch_error: WebhookJwksError | None = None
 
     @classmethod
     def for_sts(cls, sts_url: str, **kwargs: Any) -> WebhookJwksProvider:
@@ -256,22 +279,75 @@ class WebhookJwksProvider:
 
     def keys(self) -> Mapping[str, Any]:
         """The cached key set, fetched when there is none or it expired."""
-        with self._lock:
-            if self._jwks is not None and self._clock() - self._fetched_at < self._ttl:
-                return self._jwks
-            try:
-                return self._load()
-            except WebhookJwksError:
-                if self._jwks is not None:
-                    return self._jwks
-                raise
+        return self._get(refresh=False)
 
     def refresh(self) -> Mapping[str, Any]:
-        """Fetch the key set again, unless the last fetch is more recent than the minimum refresh interval."""
+        """Fetch the key set again, unless the last attempt is more recent than the minimum refresh interval.
+
+        Raises :class:`WebhookJwksError` when that attempt failed.
+        """
+        return self._get(refresh=True)
+
+    def _get(self, *, refresh: bool) -> Mapping[str, Any]:
+        cached = self._cached(refresh)
+        if cached is not None:
+            return cached
+        if not self._fetch_lock.acquire(blocking=False):
+            if not refresh:
+                # While another caller fetches, serve the expired key set rather than wait.
+                with self._lock:
+                    if self._is_usable():
+                        return self._jwks  # type: ignore[return-value]
+            self._fetch_lock.acquire()
+        try:
+            # Another caller may have fetched while this one waited.
+            cached = self._cached(refresh)
+            if cached is not None:
+                return cached
+            with self._lock:
+                now = self._clock()
+                if self._attempted_at is not None and now - self._attempted_at < self._min_refresh_interval:
+                    # No new attempt yet. A refresh reports the error of the last one, so that the receiver
+                    # answers with a 5xx and Vertesia retries.
+                    if refresh and self._fetch_error is not None:
+                        raise self._fetch_error
+                    if refresh and self._jwks is not None:
+                        return self._jwks
+                    return self._usable()
+                self._attempted_at = now
+            try:
+                jwks = self._load()
+            except WebhookJwksError as error:
+                with self._lock:
+                    self._fetch_error = error
+                    if refresh or not self._is_usable():
+                        raise
+                    return self._jwks  # type: ignore[return-value]
+            with self._lock:
+                self._jwks = jwks
+                self._fetched_at = self._clock()
+                self._fetch_error = None
+            return jwks
+        finally:
+            self._fetch_lock.release()
+
+    def _cached(self, refresh: bool) -> Mapping[str, Any] | None:
+        """The key set when it can be used without fetching: younger than the cache TTL, or, for a refresh,
+        than the minimum refresh interval."""
         with self._lock:
-            if self._jwks is not None and self._clock() - self._fetched_at < self._min_refresh_interval:
+            limit = self._min_refresh_interval if refresh else self._ttl
+            if self._jwks is not None and self._clock() - self._fetched_at < limit:
                 return self._jwks
-            return self._load()
+            return None
+
+    def _is_usable(self) -> bool:
+        return self._jwks is not None and self._clock() - self._fetched_at < self._max_stale
+
+    def _usable(self) -> Mapping[str, Any]:
+        """The key set while it is younger than the maximum staleness, else the error of the last fetch."""
+        if self._is_usable():
+            return self._jwks  # type: ignore[return-value]
+        raise self._fetch_error or WebhookJwksError("No JWKS available")
 
     def _load(self) -> Mapping[str, Any]:
         try:
@@ -280,10 +356,7 @@ class WebhookJwksProvider:
             raise
         except Exception as error:
             raise WebhookJwksError(f"Could not fetch the JWKS: {error}") from error
-        jwks = _parse_jwks(fetched)
-        self._jwks = jwks
-        self._fetched_at = self._clock()
-        return jwks
+        return _parse_jwks(fetched)
 
 
 class WebhookVerifier:
@@ -316,9 +389,15 @@ class WebhookVerifier:
         if not hasattr(headers, "items"):
             headers = list(headers)
         provider = self._keys if isinstance(self._keys, WebhookJwksProvider) else None
-        jwks = provider.keys() if provider else self._keys
+        if provider is None:
+            return self._verify(body, headers, self._keys)
+        # Reject what fails without a key first, so that such requests never make the provider fetch.
+        result = self._verify(body, headers, _NO_KEYS)
+        if result.reason != "unknown_key":
+            return result
+        jwks = provider.keys()
         result = self._verify(body, headers, jwks)
-        if result.reason != "unknown_key" or provider is None:
+        if result.reason != "unknown_key":
             return result
         return self._verify(body, headers, provider.refresh())
 
@@ -334,14 +413,43 @@ class WebhookVerifier:
         )
 
 
+def _trusted_url(url: str) -> bool:
+    """Whether a key set may be read from ``url``: over HTTPS, or plain HTTP to a loopback address for tests."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme == "https":
+        return True
+    if parsed.scheme != "http" or not parsed.hostname:
+        return False
+    if parsed.hostname == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(parsed.hostname).is_loopback
+    except ValueError:
+        return False
+
+
+class _TrustedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuses a redirect that would read the key set over an unauthenticated connection."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        if not _trusted_url(newurl):
+            raise WebhookJwksError(f"The JWKS was redirected to a URL that does not use HTTPS: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _http_fetcher(jwks_url: str, timeout_seconds: float) -> JwksFetcher:
+    opener = urllib.request.build_opener(_TrustedRedirectHandler)
+
     def fetch() -> bytes:
         request = urllib.request.Request(jwks_url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
+            with opener.open(request, timeout=timeout_seconds) as response:
                 if response.status != 200:
                     raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {response.status}")
-                return response.read(_MAX_JWKS_BYTES)
+                data = response.read(_MAX_JWKS_BYTES + 1)
+                if len(data) > _MAX_JWKS_BYTES:
+                    raise WebhookJwksError("The JWKS is too large")
+                return data
         except urllib.error.HTTPError as error:
             error.close()
             raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {error.code}") from error
@@ -359,18 +467,22 @@ def _parse_jwks(value: bytes | str | Mapping[str, Any]) -> Mapping[str, Any]:
             raise WebhookJwksError("The JWKS is not valid JSON") from error
     if not isinstance(value, Mapping) or not isinstance(value.get("keys"), list):
         raise WebhookJwksError("The JWKS has no keys list")
-    return value
+    # A read-only copy: neither the fetcher nor a caller can change the key set the provider trusts.
+    keys = tuple(MappingProxyType(dict(key)) for key in value["keys"] if isinstance(key, Mapping))
+    return MappingProxyType({"keys": keys})
 
 
 def _read_headers(headers: HeadersInput, *names: str) -> list[str | None]:
     """Read headers case-insensitively; the first value of a name wins. An empty value counts as missing."""
     wanted = {name.lower(): index for index, name in enumerate(names)}
     found: list[str | None] = [None] * len(names)
+    seen = [False] * len(names)
     items = headers.items() if hasattr(headers, "items") else headers
     for name, value in items:
         index = wanted.get(str(name).lower())
-        if index is None or found[index] is not None:
+        if index is None or seen[index]:
             continue
+        seen[index] = True
         if isinstance(value, list | tuple):
             value = value[0] if value else None
         if isinstance(value, bytes):
@@ -391,7 +503,7 @@ def _check_timestamp(value: str, now: float | None, tolerance_seconds: int) -> t
     if not _TIMESTAMP.fullmatch(value):
         return 0, "invalid_timestamp"
     timestamp = int(value)
-    current = int(time.time() if now is None else now)
+    current = int(time.time()) if now is None else now
     if abs(current - timestamp) > tolerance_seconds:
         return 0, "timestamp_out_of_tolerance"
     return timestamp, None
