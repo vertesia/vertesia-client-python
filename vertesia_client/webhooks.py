@@ -258,13 +258,12 @@ class WebhookJwksProvider:
         if fetch is None:
             if not jwks_url:
                 raise ValueError("jwks_url or fetch is required")
-            if not _trusted_url(jwks_url):
+            if not _trusted_url(jwks_url, allow_loopback_http=True):
                 raise ValueError("The JWKS URL must use HTTPS")
             fetch = _http_fetcher(jwks_url, timeout_seconds)
         self._fetch = fetch
         self._ttl = cache_ttl_seconds
-        # A refresh never returns a key set older than the cache TTL, hence than the maximum staleness.
-        self._min_refresh_interval = min(min_refresh_interval_seconds, cache_ttl_seconds)
+        self._min_refresh_interval = min_refresh_interval_seconds
         self._max_stale = max(max_stale_seconds, cache_ttl_seconds)
         self._clock = clock
         self._lock = threading.Lock()
@@ -317,8 +316,6 @@ class WebhookJwksProvider:
                     # answers with a 5xx and Vertesia retries.
                     if refresh and self._fetch_error is not None:
                         raise WebhookJwksError(self._fetch_error)
-                    if refresh and self._jwks is not None:
-                        return self._jwks
                     return self._usable()
                 self._attempted_at = now
             try:
@@ -339,12 +336,17 @@ class WebhookJwksProvider:
 
     def _cached(self, refresh: bool) -> Mapping[str, Any] | None:
         """The key set when it can be used without fetching: younger than the cache TTL, or, for a refresh,
-        than the minimum refresh interval."""
+        fetched successfully less than the minimum refresh interval ago (and younger than the maximum
+        staleness)."""
         with self._lock:
-            limit = self._min_refresh_interval if refresh else self._ttl
-            if self._jwks is not None and self._clock() - self._fetched_at < limit:
-                return self._jwks
-            return None
+            if self._jwks is None:
+                return None
+            age = self._clock() - self._fetched_at
+            if refresh:
+                fresh = self._fetch_error is None and age < self._min_refresh_interval and age < self._max_stale
+            else:
+                fresh = age < self._ttl
+            return self._jwks if fresh else None
 
     def _is_usable(self) -> bool:
         return self._jwks is not None and self._clock() - self._fetched_at < self._max_stale
@@ -421,12 +423,13 @@ class WebhookVerifier:
         )
 
 
-def _trusted_url(url: str) -> bool:
-    """Whether a key set may be read from ``url``: over HTTPS, or plain HTTP to a loopback address for tests."""
+def _trusted_url(url: str, *, allow_loopback_http: bool) -> bool:
+    """Whether a key set may be read from ``url``: over HTTPS, or, when the configured URL itself is plain HTTP
+    to a loopback address (local tests), over plain HTTP to a loopback address."""
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme == "https":
         return True
-    if parsed.scheme != "http" or not parsed.hostname:
+    if parsed.scheme != "http" or not parsed.hostname or not allow_loopback_http:
         return False
     if parsed.hostname == "localhost":
         return True
@@ -439,25 +442,43 @@ def _trusted_url(url: str) -> bool:
 class _TrustedRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Refuses a redirect that would read the key set over an unauthenticated connection."""
 
+    def __init__(self, allow_loopback_http: bool) -> None:
+        super().__init__()
+        self._allow_loopback_http = allow_loopback_http
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
-        if not _trusted_url(newurl):
+        if not _trusted_url(newurl, allow_loopback_http=self._allow_loopback_http):
             raise WebhookJwksError("The JWKS was redirected to a URL that does not use HTTPS")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _http_fetcher(jwks_url: str, timeout_seconds: float) -> JwksFetcher:
-    opener = urllib.request.build_opener(_TrustedRedirectHandler)
+    allow_loopback_http = urllib.parse.urlsplit(jwks_url).scheme == "http"
+    opener = urllib.request.build_opener(_TrustedRedirectHandler(allow_loopback_http))
+    headers = {
+        "Accept": "application/json",
+        # A refresh is for a key the last key set did not have: never a cached copy.
+        "Cache-Control": "no-cache",
+        "User-Agent": USER_AGENT,
+    }
 
     def fetch() -> bytes:
-        request = urllib.request.Request(jwks_url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
+        # The socket timeout bounds each read; the deadline bounds the whole fetch, so that a response
+        # that trickles in cannot hold the fetch lock.
+        deadline = time.monotonic() + timeout_seconds
+        request = urllib.request.Request(jwks_url, headers=headers)
         try:
             with opener.open(request, timeout=timeout_seconds) as response:
                 if response.status != 200:
                     raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {response.status}")
-                data = response.read(_MAX_JWKS_BYTES + 1)
-                if len(data) > _MAX_JWKS_BYTES:
-                    raise WebhookJwksError("The JWKS is too large")
-                return data
+                data = bytearray()
+                while chunk := response.read1(65536):
+                    data += chunk
+                    if len(data) > _MAX_JWKS_BYTES:
+                        raise WebhookJwksError("The JWKS is too large")
+                    if time.monotonic() > deadline:
+                        raise WebhookJwksError("Could not fetch the JWKS: timed out")
+                return bytes(data)
         except urllib.error.HTTPError as error:
             error.close()
             raise WebhookJwksError(f"Could not fetch the JWKS: HTTP {error.code}") from error

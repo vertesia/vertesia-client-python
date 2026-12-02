@@ -30,6 +30,7 @@ from vertesia_client.webhooks import (
     WebhookJwksProvider,
     WebhookVerification,
     WebhookVerifier,
+    _trusted_url,  # noqa: PLC2701 - tested directly
     verify_webhook_hmac_signature,
     verify_webhook_key_signature,
     webhook_signing_input,
@@ -221,6 +222,22 @@ class WebhookVerifierTest(unittest.TestCase):
         self.assertIsNot(errors[0], errors[1])
         self.assertEqual(str(errors[0]), str(errors[1]))
 
+    def test_short_ttl_keeps_the_rate_limit(self) -> None:
+        signer = _Signer("sts:1")
+        clock = _Clock(0)
+        fetches: list[int] = []
+
+        def fetch() -> dict:
+            fetches.append(1)
+            return {"keys": [signer.jwk()]}
+
+        provider = WebhookJwksProvider(fetch=fetch, cache_ttl_seconds=0, clock=clock)
+        for _ in range(3):
+            clock.now += 1
+            provider.keys()
+            provider.refresh()
+        self.assertEqual(len(fetches), 1)
+
     def test_rate_limits_failed_fetches(self) -> None:
         clock = _Clock(0)
         fetches: list[int] = []
@@ -304,6 +321,8 @@ class WebhookVerifierTest(unittest.TestCase):
             WebhookJwksProvider.for_sts("http://sts.example.com")
         for url in ("https://sts.us1.vertesia.io", "http://127.0.0.1:8080", "http://[::1]:8080", "http://localhost"):
             WebhookJwksProvider(url)
+        # An HTTPS URL never redirects to plain HTTP, even to a loopback address.
+        self.assertFalse(_trusted_url("http://127.0.0.1/jwks", allow_loopback_http=False))
 
         class Redirect(BaseHTTPRequestHandler):
             def do_GET(self) -> None:  # noqa: N802 - http.server API
