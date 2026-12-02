@@ -400,10 +400,15 @@ class WebhookVerifier:
         provider = self._keys if isinstance(self._keys, WebhookJwksProvider) else None
         if provider is None:
             return self._verify(body, headers, self._keys, now)
-        # Reject what fails without a key first, so that such requests never make the provider fetch.
+        # Reject what fails without a key first, so that such requests never make the provider fetch: the
+        # headers, timestamp and tenant, then the shape of the signature, which verify_webhook_key_signature
+        # decodes only once it has the key (the reasons follow the TypeScript order).
         result = self._verify(body, headers, _NO_KEYS, now)
         if result.reason != "unknown_key":
             return result
+        (signature_header,) = _read_headers(headers, HEADER_SIGNATURE)
+        if not _well_formed_signature(_split_signature(signature_header or "", KEY_SIGNATURE_VERSION) or ""):
+            return _invalid("invalid_signature")
         result = self._verify(body, headers, provider.keys(), now)
         if result.reason != "unknown_key":
             return result
@@ -565,6 +570,14 @@ def _find_key(jwks: Mapping[str, Any], key_id: str) -> Mapping[str, Any] | None:
 def _base64url(value: str) -> bytes:
     value = value.rstrip("=")
     return base64.b64decode(value + "=" * (-len(value) % 4), altchars=b"-_", validate=True)
+
+
+def _well_formed_signature(signature: str) -> bool:
+    """Whether ``signature`` is the base64url of 64 bytes, the ``r || s`` form of ES256."""
+    try:
+        return len(_base64url(signature)) == 64
+    except (binascii.Error, ValueError):
+        return False
 
 
 def _verify_es256(jwk: Mapping[str, Any], signature: str, data: bytes) -> bool:

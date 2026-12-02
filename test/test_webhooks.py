@@ -277,6 +277,21 @@ class WebhookVerifierTest(unittest.TestCase):
         with self.assertRaises(WebhookJwksError):
             verifier.verify(b"{}", signer.sign(b"{}", now))
 
+    def test_rejects_malformed_signatures_before_fetching(self) -> None:
+        fetches: list[int] = []
+
+        def fetch() -> bytes:
+            fetches.append(1)
+            raise OSError("unavailable")
+
+        verifier = WebhookVerifier(WebhookJwksProvider(fetch=fetch), expected_project_id="project-1")
+        signer = _Signer("sts:1")
+        now = int(time.time())
+        for signature in ("v1a=***", "v1a=" + _b64url(bytes(63))):
+            headers = {**signer.sign(b"{}", now), HEADER_SIGNATURE: signature}
+            self.assertEqual(verifier.verify(b"{}", headers).reason, "invalid_signature")
+        self.assertEqual(fetches, [])
+
     def test_serves_the_cache_during_a_refresh(self) -> None:
         signer = _Signer("sts:1")
         clock = _Clock(0)
