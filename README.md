@@ -260,6 +260,81 @@ Catch `FederationExchangeError` to inspect `status_code` and `error_code`, for e
 remote descriptions and unknown error text remain redacted. The one-shot function takes arguments
 in the same order as the Go/Java facades: options, federation policy, subject assertion.
 
+## Verify webhooks from Vertesia
+
+Every webhook Vertesia sends, event-subscription deliveries and workflow notifications
+(`notify_endpoints`) alike, is signed with the key of the region's token server (STS).
+`vertesia_client.webhooks` verifies that signature with the public keys the STS publishes; it needs
+no secret. The public-key check uses the `cryptography` package:
+
+```sh
+pip install "vertesia-client[webhooks]"
+```
+
+Requests sent before your region signs webhooks carry no signature headers and fail with
+`missing_header`: check that your deliveries carry `X-Vertesia-Webhook-Signature` before you turn
+the check on.
+
+```python
+from vertesia_client.webhooks import WebhookJwksError, WebhookJwksProvider, WebhookVerifier
+
+verifier = WebhookVerifier(
+    WebhookJwksProvider.for_sts("https://sts.us1.vertesia.io"),
+    expected_project_id="your-project-id",
+)
+
+
+# Flask, for example; any framework works with the raw body and the request headers.
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # cap unauthenticated bodies before reading them
+
+
+@app.post("/vertesia/webhook")
+def vertesia_webhook():
+    try:
+        result = verifier.verify(request.get_data(), request.headers)
+    except WebhookJwksError:  # the key set could not be fetched: let Vertesia retry
+        return "", 503
+    if not result.valid:  # result.reason: missing_header, project_mismatch, invalid_signature...
+        return "", 401
+    # result.delivery_id is stable across retries: deduplicate on it.
+    event = request.get_json()
+    return "", 204
+```
+
+- Pass the raw body bytes (`request.get_data()`, `await request.body()`, `request.body`). JSON that
+  was parsed and serialized again does not verify.
+- Set `expected_project_id` (and `expected_account_id` if you like): every Vertesia project's
+  webhooks are signed by the same regional key, so a valid signature alone only proves the request
+  came from Vertesia.
+- Timestamps more than 15 minutes from your clock are rejected; pass `tolerance_seconds` to change that.
+- `WebhookJwksProvider` caches the key set for an hour and fetches it again when a request names a
+  key it does not know (the STS rotates its keys), at most once every 30 seconds, failed attempts included. While the STS cannot be reached it keeps using
+  the last key set for up to 24 hours. It reads the key set over HTTPS only (or plain HTTP to a
+  loopback address). Use the STS of
+  your region, such as `https://sts.us1.vertesia.io`. Pass `fetch=` to supply the key set yourself,
+  or give `WebhookVerifier` a parsed key set directly in tests.
+
+The signature is ES256 (the 64-byte `r || s` form, base64url) over
+`v1a.<X-Vertesia-Webhook-Timestamp>.<X-Vertesia-Delivery-Id>.<X-Vertesia-Account-Id>.<X-Vertesia-Project-Id>.<hex SHA-256 of the body>`,
+by the JWKS key named by `X-Vertesia-Webhook-Key-Id`. `verify_webhook_key_signature` checks one
+request against a key set you already hold.
+
+### HMAC signature of signed event subscriptions
+
+An event subscription with signing enabled also carries `X-Vertesia-Signature: v1=<hex>`, the
+HMAC-SHA256 of `<X-Vertesia-Timestamp>.<X-Vertesia-Delivery-Id>.<raw body>` keyed by the subscription
+signing secret, exactly as Vertesia showed it (`whsec_` prefix included). It needs only the standard
+library:
+
+```python
+from vertesia_client.webhooks import verify_webhook_hmac_signature
+
+result = verify_webhook_hmac_signature(secret, request.get_data(), request.headers)
+```
+
+`test/test_webhooks.py` checks both schemes against the test vectors shared by the Vertesia SDKs
+(`test/webhook-signature-vectors.json`, generated in `vertesia/composableai`).
+
 ## Release
 
 The Release workflow accepts a synchronized spec version such as `v1.6.0` from
