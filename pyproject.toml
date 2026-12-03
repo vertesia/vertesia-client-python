@@ -20,13 +20,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Verifying the public-key signature of webhooks from Vertesia (vertesia_client.webhooks).
-webhooks = [
-    "cryptography>=42",
-]
 dev = [
     "build",
-    "cryptography>=42",
     "ruff",
     "twine",
 ]
