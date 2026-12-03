@@ -70,10 +70,11 @@ class AppManifest(BaseModel):
     id: StrictStr
     account: Optional[StrictStr] = Field(default=None, description="The owning account. Undefined for apps imported from a master region.")
     created_by: Optional[StrictStr] = Field(default=None, description="Who created the app, as a principal reference such as `user:<id>` or `apikey:<id>`. When an agent created it on a user's behalf, this is that user. Set by the server when the app is created and never changed: it is not part of a create or update request, and a request that sends it is rejected. Absent for apps whose creator was not recorded, and for apps the caller's account does not own.")
+    updated_by: Optional[StrictStr] = Field(default=None, description="Who last changed the app record (its manifest, a promotion or a deployment alias), as a principal reference such as `user:<id>` or `apikey:<id>`. Set by the server: it is not part of a create or update request. Absent when no change was attributed, and for apps the caller's account does not own.")
     created_at: StrictStr
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["parameters", "oauth_scopes", "oauth_client", "edit_revision", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "deployment_aliases", "source", "tags", "access_control", "id", "account", "created_by", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["parameters", "oauth_scopes", "oauth_client", "edit_revision", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "deployment_aliases", "source", "tags", "access_control", "id", "account", "created_by", "updated_by", "created_at", "updated_at"]
 
     @field_validator('visibility')
     def visibility_validate_enum(cls, value):
@@ -230,6 +231,7 @@ class AppManifest(BaseModel):
             "id": obj.get("id"),
             "account": obj.get("account"),
             "created_by": obj.get("created_by"),
+            "updated_by": obj.get("updated_by"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
         })

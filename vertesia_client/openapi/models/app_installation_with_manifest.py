@@ -52,12 +52,14 @@ class AppInstallationWithManifest(BaseModel):
     oauth_bindings: Optional[List[AppInstallationOAuthBinding]] = Field(default=None, description="OAuth bindings created at install time via oauth_config provisioning. Maps collection identity (id or name) → OAuth provider ObjectId. Used by the runtime to resolve the correct OAuth provider without relying on manifest names.")
     provider_bindings: Optional[List[AppInstallationProviderBinding]] = Field(default=None, description="OAuth bindings created at install time via oauth_providers provisioning. Maps provider key → OAuth provider ObjectId. Multiple collections sharing the same provider all resolve to the same OAuth provider.")
     access_control: Optional[AppAccessControl] = Field(default=None, description="Per-installation override of the manifest's access_control policy. When set, takes precedence over the manifest value. When undefined, the manifest value (or 'all' default) applies.")
+    created_by: Optional[StrictStr] = Field(default=None, description="Who installed the app, as a principal reference such as `user:<id>` or `apikey:<id>`. Set by the server. Absent for installations created before it was recorded.")
+    updated_by: Optional[StrictStr] = Field(default=None, description="Who last changed the installation, as a principal reference. Set by the server. Absent when no change was attributed.")
     created_at: StrictStr
     updated_at: StrictStr
     manifest: AppManifest
     oauth_collection_ids: Optional[List[StrictStr]] = Field(default=None, description="Computed by the server: ids of MCP tool collections for this installation that require OAuth. Accounts for all three signals: manifest auth:'oauth', manifest oauth_app, and oauth_bindings. Populated by the GET /installations/all endpoint.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "project", "instance_key", "display_name", "installation_version", "namespace_overrides", "reserved_namespaces", "namespace_conflicts", "deployment_alias", "mcp_configuration", "oauth_approval", "oauth_client_id", "settings", "tool_allowlist", "tools_requiring_approval", "oauth_bindings", "provider_bindings", "access_control", "created_at", "updated_at", "manifest", "oauth_collection_ids"]
+    __properties: ClassVar[List[str]] = ["id", "project", "instance_key", "display_name", "installation_version", "namespace_overrides", "reserved_namespaces", "namespace_conflicts", "deployment_alias", "mcp_configuration", "oauth_approval", "oauth_client_id", "settings", "tool_allowlist", "tools_requiring_approval", "oauth_bindings", "provider_bindings", "access_control", "created_by", "updated_by", "created_at", "updated_at", "manifest", "oauth_collection_ids"]
 
     @field_validator('installation_version')
     def installation_version_validate_enum(cls, value):
@@ -169,6 +171,8 @@ class AppInstallationWithManifest(BaseModel):
             "oauth_bindings": [AppInstallationOAuthBinding.from_dict(_item) for _item in obj["oauth_bindings"]] if obj.get("oauth_bindings") is not None else None,
             "provider_bindings": [AppInstallationProviderBinding.from_dict(_item) for _item in obj["provider_bindings"]] if obj.get("provider_bindings") is not None else None,
             "access_control": obj.get("access_control"),
+            "created_by": obj.get("created_by"),
+            "updated_by": obj.get("updated_by"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
             "manifest": AppManifest.from_dict(obj["manifest"]) if obj.get("manifest") is not None else None,
