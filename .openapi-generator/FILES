@@ -490,6 +490,7 @@ vertesia_client/openapi/models/create_snapshot_payload.py
 vertesia_client/openapi/models/create_table_payload.py
 vertesia_client/openapi/models/create_tables_payload.py
 vertesia_client/openapi/models/create_task_payload.py
+vertesia_client/openapi/models/create_tool_secret.py
 vertesia_client/openapi/models/create_upload_session_payload.py
 vertesia_client/openapi/models/create_user_group_payload.py
 vertesia_client/openapi/models/create_user_payload.py
@@ -1243,6 +1244,9 @@ vertesia_client/openapi/models/tool_inspection.py
 vertesia_client/openapi/models/tool_reference.py
 vertesia_client/openapi/models/tool_result.py
 vertesia_client/openapi/models/tool_result_meta.py
+vertesia_client/openapi/models/tool_secret_approval_target.py
+vertesia_client/openapi/models/tool_secret_approval_targets_response.py
+vertesia_client/openapi/models/tool_secret_details.py
 vertesia_client/openapi/models/tool_source.py
 vertesia_client/openapi/models/tool_token_usage.py
 vertesia_client/openapi/models/tool_usage.py
@@ -1292,6 +1296,7 @@ vertesia_client/openapi/models/update_project_payload.py
 vertesia_client/openapi/models/update_schema_payload.py
 vertesia_client/openapi/models/update_secret_request.py
 vertesia_client/openapi/models/update_task_payload.py
+vertesia_client/openapi/models/update_tool_secret.py
 vertesia_client/openapi/models/update_user_group_payload.py
 vertesia_client/openapi/models/update_user_payload.py
 vertesia_client/openapi/models/update_view_experience_request.py
