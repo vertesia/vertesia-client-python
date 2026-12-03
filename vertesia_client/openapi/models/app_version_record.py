@@ -61,14 +61,15 @@ class AppVersionRecord(BaseModel):
     source_file_count: Optional[Union[StrictFloat, StrictInt]] = None
     screenshot_artifact: Optional[StrictStr] = None
     checks: Optional[List[StrictStr]] = None
-    created_by: Optional[StrictStr] = None
+    created_by: Optional[StrictStr] = Field(default=None, description="Who recorded the version, as a principal reference. For a build an agent ran on a user's behalf, that user. Older versions may hold the build agent's token ref instead, which names that user after its fourth `:`.")
+    updated_by: Optional[StrictStr] = Field(default=None, description="Who last changed the version record (a promotion, for example), as a principal reference. Absent when no change was attributed.")
     created_at: StrictStr
     updated_at: StrictStr
     built_at: Optional[StrictStr] = None
     checked_at: Optional[StrictStr] = None
     expires_at: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "account", "project", "app", "app_id", "app_name", "version_id", "kind", "state", "promoted", "aliases", "target", "agent_run_id", "development_task_id", "build_workflow_id", "build_workflow_run_id", "sandbox_id", "title", "description", "storage", "source_commit", "urls", "manifest", "files", "file_count", "source_file_count", "screenshot_artifact", "checks", "created_by", "created_at", "updated_at", "built_at", "checked_at", "expires_at"]
+    __properties: ClassVar[List[str]] = ["id", "account", "project", "app", "app_id", "app_name", "version_id", "kind", "state", "promoted", "aliases", "target", "agent_run_id", "development_task_id", "build_workflow_id", "build_workflow_run_id", "sandbox_id", "title", "description", "storage", "source_commit", "urls", "manifest", "files", "file_count", "source_file_count", "screenshot_artifact", "checks", "created_by", "updated_by", "created_at", "updated_at", "built_at", "checked_at", "expires_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -168,6 +169,7 @@ class AppVersionRecord(BaseModel):
             "screenshot_artifact": obj.get("screenshot_artifact"),
             "checks": obj.get("checks"),
             "created_by": obj.get("created_by"),
+            "updated_by": obj.get("updated_by"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
             "built_at": obj.get("built_at"),
