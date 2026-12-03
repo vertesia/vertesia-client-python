@@ -275,16 +275,27 @@ pip install standardwebhooks
 ```python
 import os
 
-from standardwebhooks.webhooks import Webhook
+from flask import Flask, request
+from standardwebhooks.webhooks import Webhook, WebhookVerificationError
 
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # cap unauthenticated bodies before reading them
 wh = Webhook(os.environ["VERTESIA_WEBHOOK_SECRET"])  # whsec_...
 
-challenge = request.headers.get("webhook-challenge")
-if challenge:
-    # Endpoint verification, not a webhook: answer the challenge and ignore the body.
-    return "", 204, {"webhook-challenge-response": wh.endpoint_verification_response(challenge)}
-# Raises WebhookVerificationError when the signature or the timestamp is not valid.
-payload = wh.verify(request.get_data(), dict(request.headers))
+
+# Flask, for example; any framework works with the raw body and the request headers.
+@app.post("/vertesia/webhook")
+def vertesia_webhook():
+    challenge = request.headers.get("webhook-challenge")
+    if challenge:
+        # Endpoint verification, not a webhook: answer the challenge and ignore the body.
+        return "", 204, {"webhook-challenge-response": wh.endpoint_verification_response(challenge)}
+    try:
+        payload = wh.verify(request.get_data(), dict(request.headers))
+    except WebhookVerificationError:  # the signature or the timestamp is not valid
+        return "", 401
+    # Handle payload.
+    return "", 204
 ```
 
 Pass the raw request body exactly as received. The `webhook-id` header stays the same across retries, so deduplicate
