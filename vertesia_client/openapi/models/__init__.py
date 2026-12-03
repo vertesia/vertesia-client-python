@@ -447,6 +447,7 @@ from vertesia_client.openapi.models.create_snapshot_payload import CreateSnapsho
 from vertesia_client.openapi.models.create_table_payload import CreateTablePayload
 from vertesia_client.openapi.models.create_tables_payload import CreateTablesPayload
 from vertesia_client.openapi.models.create_task_payload import CreateTaskPayload
+from vertesia_client.openapi.models.create_tool_secret import CreateToolSecret
 from vertesia_client.openapi.models.create_upload_session_payload import CreateUploadSessionPayload
 from vertesia_client.openapi.models.create_user_group_payload import CreateUserGroupPayload
 from vertesia_client.openapi.models.create_user_payload import CreateUserPayload
@@ -1200,6 +1201,9 @@ from vertesia_client.openapi.models.tool_inspection import ToolInspection
 from vertesia_client.openapi.models.tool_reference import ToolReference
 from vertesia_client.openapi.models.tool_result import ToolResult
 from vertesia_client.openapi.models.tool_result_meta import ToolResultMeta
+from vertesia_client.openapi.models.tool_secret_approval_target import ToolSecretApprovalTarget
+from vertesia_client.openapi.models.tool_secret_approval_targets_response import ToolSecretApprovalTargetsResponse
+from vertesia_client.openapi.models.tool_secret_details import ToolSecretDetails
 from vertesia_client.openapi.models.tool_source import ToolSource
 from vertesia_client.openapi.models.tool_token_usage import ToolTokenUsage
 from vertesia_client.openapi.models.tool_usage import ToolUsage
@@ -1249,6 +1253,7 @@ from vertesia_client.openapi.models.update_project_payload import UpdateProjectP
 from vertesia_client.openapi.models.update_schema_payload import UpdateSchemaPayload
 from vertesia_client.openapi.models.update_secret_request import UpdateSecretRequest
 from vertesia_client.openapi.models.update_task_payload import UpdateTaskPayload
+from vertesia_client.openapi.models.update_tool_secret import UpdateToolSecret
 from vertesia_client.openapi.models.update_user_group_payload import UpdateUserGroupPayload
 from vertesia_client.openapi.models.update_user_payload import UpdateUserPayload
 from vertesia_client.openapi.models.update_view_experience_request import UpdateViewExperienceRequest

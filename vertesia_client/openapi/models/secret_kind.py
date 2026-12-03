@@ -20,13 +20,14 @@ from typing_extensions import Self
 
 class SecretKind(str, Enum):
     """
-    SecretKind
+    website_credential: a login a browser-use agent fills into a page. tool_secret: an opaque value the platform delivers to the tools of the allowed apps when an agent calls them; nobody can read it back.
     """
 
     """
     allowed enum values
     """
     WEBSITE_CREDENTIAL = 'website_credential'
+    TOOL_SECRET = 'tool_secret'
 
     @classmethod
     def _missing_(cls, value: object) -> Self:

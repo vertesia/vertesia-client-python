@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, Optional
+from vertesia_client.openapi.models.create_tool_secret import CreateToolSecret
 from vertesia_client.openapi.models.secret_kind import SecretKind
 from vertesia_client.openapi.models.website_credential_metadata import WebsiteCredentialMetadata
 from vertesia_client.openapi.models.website_credential_secret_input import WebsiteCredentialSecretInput
@@ -31,9 +32,10 @@ class CreateSecretRequest(BaseModel):
     CreateSecretRequest
     """ # noqa: E501
     kind: SecretKind
-    metadata: WebsiteCredentialMetadata
+    metadata: Optional[WebsiteCredentialMetadata] = Field(default=None, description="Required for website_credential, refused for tool_secret.")
     secret: Optional[WebsiteCredentialSecretInput] = None
-    __properties: ClassVar[List[str]] = ["kind", "metadata", "secret"]
+    tool_secret: Optional[CreateToolSecret] = Field(default=None, description="Required for tool_secret, refused for website_credential.")
+    __properties: ClassVar[List[str]] = ["kind", "metadata", "secret", "tool_secret"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class CreateSecretRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of secret
         if self.secret:
             _dict['secret'] = self.secret.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of tool_secret
+        if self.tool_secret:
+            _dict['tool_secret'] = self.tool_secret.to_dict()
         return _dict
 
     @classmethod
@@ -94,7 +99,8 @@ class CreateSecretRequest(BaseModel):
         _obj = cls.model_validate({
             "kind": obj.get("kind"),
             "metadata": WebsiteCredentialMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
-            "secret": WebsiteCredentialSecretInput.from_dict(obj["secret"]) if obj.get("secret") is not None else None
+            "secret": WebsiteCredentialSecretInput.from_dict(obj["secret"]) if obj.get("secret") is not None else None,
+            "tool_secret": CreateToolSecret.from_dict(obj["tool_secret"]) if obj.get("tool_secret") is not None else None
         })
         return _obj
 
