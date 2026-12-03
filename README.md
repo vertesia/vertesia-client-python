@@ -269,7 +269,7 @@ subscription or the endpoint was created or its secret rotated. During a rotatio
 active secret, and either verifies.
 
 ```bash
-pip install standardwebhooks
+pip install "standardwebhooks>=1.3.0"  # 1.3.0 adds endpoint_verification_response
 ```
 
 ```python
