@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from vertesia_client.openapi.models.webhook_payload_mode import WebhookPayloadMode
 from vertesia_client.openapi.models.webhook_signing_mode import WebhookSigningMode
 from typing import Optional, Set
@@ -33,6 +35,9 @@ class WebhookEventDeliveryTarget(BaseModel):
     url: StrictStr
     has_secret: StrictBool = Field(description="Server-managed: whether a signing secret is stored. Set by the server, never by callers.")
     secret_label: Optional[StrictStr] = Field(default=None, description="Server-managed: label of the active signing secret.")
+    secret_generation: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Server-managed: the generation of the current signing secret, which signs every delivery.")
+    previous_secret_generation: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Server-managed: the generation a rotation replaced, which also signs until `previous_secret_until`.")
+    previous_secret_until: Optional[datetime] = Field(default=None, description="Server-managed: until when the previous secret also signs, after a rotation.")
     signing_mode: Optional[WebhookSigningMode] = None
     payload_mode: Optional[WebhookPayloadMode] = None
     headers: Optional[Dict[str, StrictStr]] = None
@@ -41,7 +46,7 @@ class WebhookEventDeliveryTarget(BaseModel):
     result_path: Optional[StrictStr] = None
     custom_data: Optional[Dict[str, Any]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "url", "has_secret", "secret_label", "signing_mode", "payload_mode", "headers", "encrypted_headers", "timeout_ms", "result_path", "custom_data"]
+    __properties: ClassVar[List[str]] = ["type", "url", "has_secret", "secret_label", "secret_generation", "previous_secret_generation", "previous_secret_until", "signing_mode", "payload_mode", "headers", "encrypted_headers", "timeout_ms", "result_path", "custom_data"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -117,6 +122,9 @@ class WebhookEventDeliveryTarget(BaseModel):
             "url": obj.get("url"),
             "has_secret": obj.get("has_secret"),
             "secret_label": obj.get("secret_label"),
+            "secret_generation": obj.get("secret_generation"),
+            "previous_secret_generation": obj.get("previous_secret_generation"),
+            "previous_secret_until": obj.get("previous_secret_until"),
             "signing_mode": obj.get("signing_mode"),
             "payload_mode": obj.get("payload_mode"),
             "headers": obj.get("headers"),

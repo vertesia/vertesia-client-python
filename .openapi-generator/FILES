@@ -25,6 +25,7 @@ vertesia_client/openapi/api/files_api.py
 vertesia_client/openapi/api/inference_profiles_api.py
 vertesia_client/openapi/api/interaction_runs_api.py
 vertesia_client/openapi/api/interactions_api.py
+vertesia_client/openapi/api/notification_signing_api.py
 vertesia_client/openapi/api/notifications_api.py
 vertesia_client/openapi/api/o_auth_api.py
 vertesia_client/openapi/api/o_auth_clients_api.py
@@ -876,6 +877,8 @@ vertesia_client/openapi/models/notification_occurrence_ack.py
 vertesia_client/openapi/models/notification_payload.py
 vertesia_client/openapi/models/notification_preferences.py
 vertesia_client/openapi/models/notification_ref.py
+vertesia_client/openapi/models/notification_signing.py
+vertesia_client/openapi/models/notification_signing_mutation_response.py
 vertesia_client/openapi/models/notification_update_result.py
 vertesia_client/openapi/models/nova_canvas_options.py
 vertesia_client/openapi/models/o_auth_auth_status.py

@@ -29,11 +29,14 @@ class WebhookEventDeliveryTargetInput(BaseModel):
     """
     WebhookEventDeliveryTargetInput
     """ # noqa: E501
-    rotate_signing_secret: Optional[StrictBool] = Field(default=None, description="Request rotation of the stored signing secret on update.")
+    rotate_signing_secret: Optional[StrictBool] = Field(default=None, description="Request a new signing secret on update. The previous one keeps signing beside it for a day, so the receiver can switch without missing a delivery. A subscription still signed in the earlier format (`X-Vertesia-Signature` header) moves to Standard Webhooks at once, with no overlap: have the receiver accept both formats before rotating.")
     type: StrictStr
     url: StrictStr
     has_secret: Optional[StrictBool] = Field(default=None, description="Server-managed: ignored on write, echoed back from a read.")
     secret_label: Optional[StrictStr] = Field(default=None, description="Server-managed: ignored on write, echoed back from a read.")
+    secret_generation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Server-managed: ignored on write.")
+    previous_secret_generation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Server-managed: ignored on write.")
+    previous_secret_until: Optional[StrictStr] = Field(default=None, description="Server-managed: ignored on write.")
     signing_mode: Optional[WebhookSigningMode] = None
     payload_mode: Optional[WebhookPayloadMode] = None
     headers: Optional[Dict[str, StrictStr]] = None
@@ -42,7 +45,7 @@ class WebhookEventDeliveryTargetInput(BaseModel):
     result_path: Optional[StrictStr] = None
     custom_data: Optional[Dict[str, Any]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["rotate_signing_secret", "type", "url", "has_secret", "secret_label", "signing_mode", "payload_mode", "headers", "encrypted_headers", "timeout_ms", "result_path", "custom_data"]
+    __properties: ClassVar[List[str]] = ["rotate_signing_secret", "type", "url", "has_secret", "secret_label", "secret_generation", "previous_secret_generation", "previous_secret_until", "signing_mode", "payload_mode", "headers", "encrypted_headers", "timeout_ms", "result_path", "custom_data"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -119,6 +122,9 @@ class WebhookEventDeliveryTargetInput(BaseModel):
             "url": obj.get("url"),
             "has_secret": obj.get("has_secret"),
             "secret_label": obj.get("secret_label"),
+            "secret_generation": obj.get("secret_generation"),
+            "previous_secret_generation": obj.get("previous_secret_generation"),
+            "previous_secret_until": obj.get("previous_secret_until"),
             "signing_mode": obj.get("signing_mode"),
             "payload_mode": obj.get("payload_mode"),
             "headers": obj.get("headers"),

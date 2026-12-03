@@ -42,6 +42,7 @@ __all__ = [
     "InferenceProfilesApi",
     "InteractionRunsApi",
     "InteractionsApi",
+    "NotificationSigningApi",
     "NotificationsApi",
     "OAuthApi",
     "OAuthClientsApi",
@@ -898,6 +899,8 @@ __all__ = [
     "NotificationPayload",
     "NotificationPreferences",
     "NotificationRef",
+    "NotificationSigning",
+    "NotificationSigningMutationResponse",
     "NotificationUpdateResult",
     "NovaCanvasOptions",
     "OAuthAuthStatus",
@@ -1487,6 +1490,7 @@ from vertesia_client.openapi.api.files_api import FilesApi as FilesApi
 from vertesia_client.openapi.api.inference_profiles_api import InferenceProfilesApi as InferenceProfilesApi
 from vertesia_client.openapi.api.interaction_runs_api import InteractionRunsApi as InteractionRunsApi
 from vertesia_client.openapi.api.interactions_api import InteractionsApi as InteractionsApi
+from vertesia_client.openapi.api.notification_signing_api import NotificationSigningApi as NotificationSigningApi
 from vertesia_client.openapi.api.notifications_api import NotificationsApi as NotificationsApi
 from vertesia_client.openapi.api.o_auth_api import OAuthApi as OAuthApi
 from vertesia_client.openapi.api.o_auth_clients_api import OAuthClientsApi as OAuthClientsApi
@@ -2347,6 +2351,8 @@ from vertesia_client.openapi.models.notification_occurrence_ack import Notificat
 from vertesia_client.openapi.models.notification_payload import NotificationPayload as NotificationPayload
 from vertesia_client.openapi.models.notification_preferences import NotificationPreferences as NotificationPreferences
 from vertesia_client.openapi.models.notification_ref import NotificationRef as NotificationRef
+from vertesia_client.openapi.models.notification_signing import NotificationSigning as NotificationSigning
+from vertesia_client.openapi.models.notification_signing_mutation_response import NotificationSigningMutationResponse as NotificationSigningMutationResponse
 from vertesia_client.openapi.models.notification_update_result import NotificationUpdateResult as NotificationUpdateResult
 from vertesia_client.openapi.models.nova_canvas_options import NovaCanvasOptions as NovaCanvasOptions
 from vertesia_client.openapi.models.o_auth_auth_status import OAuthAuthStatus as OAuthAuthStatus

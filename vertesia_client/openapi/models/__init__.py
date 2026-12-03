@@ -833,6 +833,8 @@ from vertesia_client.openapi.models.notification_occurrence_ack import Notificat
 from vertesia_client.openapi.models.notification_payload import NotificationPayload
 from vertesia_client.openapi.models.notification_preferences import NotificationPreferences
 from vertesia_client.openapi.models.notification_ref import NotificationRef
+from vertesia_client.openapi.models.notification_signing import NotificationSigning
+from vertesia_client.openapi.models.notification_signing_mutation_response import NotificationSigningMutationResponse
 from vertesia_client.openapi.models.notification_update_result import NotificationUpdateResult
 from vertesia_client.openapi.models.nova_canvas_options import NovaCanvasOptions
 from vertesia_client.openapi.models.o_auth_auth_status import OAuthAuthStatus
