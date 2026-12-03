@@ -263,17 +263,17 @@ in the same order as the Go/Java facades: options, federation policy, subject as
 ## Verify webhooks from Vertesia
 
 Vertesia signs webhooks with [Standard Webhooks](https://www.standardwebhooks.com): the deliveries of event
-subscriptions with signing enabled, and workflow notifications (`notify_endpoints`) sent to a registered notification
-endpoint. Verify them with the Standard Webhooks library and the `whsec_` secret Vertesia returned when the
-subscription or the endpoint was created or its secret rotated. During a rotation a request carries one signature per
-active secret, and either verifies.
+subscriptions with signing enabled, and the workflow notifications (`notify_endpoints`) of a project that signs its
+notifications. Verify them with the Standard Webhooks library and the `whsec_` secret Vertesia returned when the
+subscription was created or the secret rotated; a project's notifications all share the project's notification
+secret. During a rotation a request carries one signature per active secret, and either verifies.
 
 An event subscription signed before Vertesia adopted Standard Webhooks keeps its earlier `X-Vertesia-Signature`
 header until its secret is rotated, and that first rotation switches formats at once, with no overlap: deploy a
 receiver that accepts either format before rotating.
 
 ```bash
-pip install "standardwebhooks>=1.3.0"  # 1.3.0 adds endpoint_verification_response
+pip install standardwebhooks
 ```
 
 ```python
@@ -290,10 +290,6 @@ wh = Webhook(os.environ["VERTESIA_WEBHOOK_SECRET"])  # whsec_...
 # Flask, for example; any framework works with the raw body and the request headers.
 @app.post("/vertesia/webhook")
 def vertesia_webhook():
-    challenge = request.headers.get("webhook-challenge")
-    if challenge:
-        # Endpoint verification, not a webhook: answer the challenge and ignore the body.
-        return "", 204, {"webhook-challenge-response": wh.endpoint_verification_response(challenge)}
     try:
         payload = wh.verify(request.get_data(), dict(request.headers))
     except WebhookVerificationError:  # the signature or the timestamp is not valid
@@ -303,8 +299,7 @@ def vertesia_webhook():
 ```
 
 Pass the raw request body exactly as received. The `webhook-id` header stays the same across retries, so deduplicate
-on it. To check a notification endpoint, Vertesia sends a signed request with a `webhook-challenge` header; answer it
-as above, then nothing else is needed.
+on it.
 
 ## Release
 
