@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration
+from vertesia_client.openapi.models.agent_tool_approval_mode import AgentToolApprovalMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +35,8 @@ class StartAppDevelopmentTaskRequest(BaseModel):
     model: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Model id for the App Builder run. Defaults to the project's agent default model, or to the default model of the environment given.")
     build_version: Optional[StrictBool] = Field(default=None, description="Create one immutable app version after validation. Defaults to false.")
     budget: Optional[AgentBudgetConfiguration] = Field(default=None, description="Token budget for the whole task, shared by the App Builder run and every step of its development process. Field-wise it overrides the project's `configuration.agent.budget`; `limit_tokens` <= 0 runs the task without a budget.")
-    __properties: ClassVar[List[str]] = ["prompt", "environment", "model", "build_version", "budget"]
+    tool_approval_mode: Optional[AgentToolApprovalMode] = Field(default=None, description="How the App Builder run approves side-effecting tool actions. Defaults to the platform default for interactive runs; it can be changed while the run is open.")
+    __properties: ClassVar[List[str]] = ["prompt", "environment", "model", "build_version", "budget", "tool_approval_mode"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,7 +96,8 @@ class StartAppDevelopmentTaskRequest(BaseModel):
             "environment": obj.get("environment"),
             "model": obj.get("model"),
             "build_version": obj.get("build_version"),
-            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None
+            "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None,
+            "tool_approval_mode": obj.get("tool_approval_mode")
         })
         return _obj
 
