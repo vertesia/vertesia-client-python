@@ -317,6 +317,7 @@ __all__ = [
     "BedrockPalmyraOptions",
     "BeginSharePointOrganizationLinkPayload",
     "BillingMethod",
+    "BindIamUserFederationIdentityPayload",
     "BoxContentSource",
     "BranchDefinition",
     "BranchJoinPolicy",
@@ -750,6 +751,7 @@ __all__ = [
     "HttpTimeoutOptions",
     "HumanTaskDefinition",
     "ICreateProjectPayload",
+    "IamFederationIdentity",
     "ImageResult",
     "ImagenMaskMode",
     "ImagenOptions",
@@ -1769,6 +1771,7 @@ from vertesia_client.openapi.models.bedrock_nova_options import BedrockNovaOptio
 from vertesia_client.openapi.models.bedrock_palmyra_options import BedrockPalmyraOptions as BedrockPalmyraOptions
 from vertesia_client.openapi.models.begin_share_point_organization_link_payload import BeginSharePointOrganizationLinkPayload as BeginSharePointOrganizationLinkPayload
 from vertesia_client.openapi.models.billing_method import BillingMethod as BillingMethod
+from vertesia_client.openapi.models.bind_iam_user_federation_identity_payload import BindIamUserFederationIdentityPayload as BindIamUserFederationIdentityPayload
 from vertesia_client.openapi.models.box_content_source import BoxContentSource as BoxContentSource
 from vertesia_client.openapi.models.branch_definition import BranchDefinition as BranchDefinition
 from vertesia_client.openapi.models.branch_join_policy import BranchJoinPolicy as BranchJoinPolicy
@@ -2202,6 +2205,7 @@ from vertesia_client.openapi.models.held_mcp_reconnect import HeldMcpReconnect a
 from vertesia_client.openapi.models.http_timeout_options import HttpTimeoutOptions as HttpTimeoutOptions
 from vertesia_client.openapi.models.human_task_definition import HumanTaskDefinition as HumanTaskDefinition
 from vertesia_client.openapi.models.i_create_project_payload import ICreateProjectPayload as ICreateProjectPayload
+from vertesia_client.openapi.models.iam_federation_identity import IamFederationIdentity as IamFederationIdentity
 from vertesia_client.openapi.models.image_result import ImageResult as ImageResult
 from vertesia_client.openapi.models.imagen_mask_mode import ImagenMaskMode as ImagenMaskMode
 from vertesia_client.openapi.models.imagen_options import ImagenOptions as ImagenOptions
