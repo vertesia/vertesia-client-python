@@ -60,7 +60,7 @@ class OIDCFederationApi:
     ) -> OidcFederationConnection:
         """Create an OIDC federation connection
 
-        GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
+        Organization administrator sessions require `account:admin`. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -99,6 +99,7 @@ class OIDCFederationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OidcFederationConnection",
+            '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -133,7 +134,7 @@ class OIDCFederationApi:
     ) -> ApiResponse[OidcFederationConnection]:
         """Create an OIDC federation connection
 
-        GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
+        Organization administrator sessions require `account:admin`. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -172,6 +173,7 @@ class OIDCFederationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OidcFederationConnection",
+            '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -206,7 +208,7 @@ class OIDCFederationApi:
     ) -> RESTResponseType:
         """Create an OIDC federation connection
 
-        GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
+        Organization administrator sessions require `account:admin`. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.  **Required permissions:** `account:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -245,6 +247,7 @@ class OIDCFederationApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OidcFederationConnection",
+            '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
