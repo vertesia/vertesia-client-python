@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 class CreateDelegationGrantPayload(BaseModel):
     """
-    CreateDelegationGrantPayload
+    Deprecated: the platform creates a schedule’s grant when the schedule is saved. Removed in the next release.
     """ # noqa: E501
     schedule_id: Annotated[str, Field(strict=True)]
     subject: Annotated[str, Field(strict=True)]

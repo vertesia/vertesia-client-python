@@ -57,9 +57,9 @@ class DelegationGrantsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DelegationGrant:
-        """Authorize a scheduled user execution
+        """(Deprecated) Authorize a scheduled user execution
 
-        **Required permissions:** `schedule:delegate`
+        Deprecated: the platform creates a schedule’s grant when the schedule is saved, and this route answers 410. Removed in the next release.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -86,6 +86,7 @@ class DelegationGrantsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /iam/delegation-grants is deprecated.", DeprecationWarning)
 
         _param = self._create_delegation_grant_serialize(
             x_api_version=x_api_version,
@@ -98,6 +99,7 @@ class DelegationGrantsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DelegationGrant",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -130,9 +132,9 @@ class DelegationGrantsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DelegationGrant]:
-        """Authorize a scheduled user execution
+        """(Deprecated) Authorize a scheduled user execution
 
-        **Required permissions:** `schedule:delegate`
+        Deprecated: the platform creates a schedule’s grant when the schedule is saved, and this route answers 410. Removed in the next release.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -159,6 +161,7 @@ class DelegationGrantsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /iam/delegation-grants is deprecated.", DeprecationWarning)
 
         _param = self._create_delegation_grant_serialize(
             x_api_version=x_api_version,
@@ -171,6 +174,7 @@ class DelegationGrantsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DelegationGrant",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -203,9 +207,9 @@ class DelegationGrantsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Authorize a scheduled user execution
+        """(Deprecated) Authorize a scheduled user execution
 
-        **Required permissions:** `schedule:delegate`
+        Deprecated: the platform creates a schedule’s grant when the schedule is saved, and this route answers 410. Removed in the next release.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -232,6 +236,7 @@ class DelegationGrantsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /iam/delegation-grants is deprecated.", DeprecationWarning)
 
         _param = self._create_delegation_grant_serialize(
             x_api_version=x_api_version,
@@ -244,6 +249,7 @@ class DelegationGrantsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DelegationGrant",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -313,6 +319,7 @@ class DelegationGrantsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
+            'OAuth2', 
             'bearerAuth'
         ]
 

@@ -13352,6 +13352,8 @@ components:
         - policy_hash
         - expires_at
       additionalProperties: false
+      description: "Deprecated: the platform creates a schedule’s grant when the
+        schedule is saved. Removed in the next release."
     CreateEmailRouteRequest:
       type: object
       properties:
@@ -48415,9 +48417,13 @@ paths:
       tags:
         - Delegation Grants
       summary: Authorize a scheduled user execution
-      description: "**Required permissions:** `schedule:delegate`"
+      description: "Deprecated: the platform creates a schedule’s grant when the
+        schedule is saved, and this route answers 410. Removed in the next
+        release."
+      deprecated: true
       security:
         - bearerAuth: []
+        - OAuth2: []
       parameters: []
       responses:
         "200":
@@ -48426,6 +48432,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DelegationGrant"
+        "410":
+          description: "Always: a schedule’s grant is created with the schedule."
         "500":
           description: Internal server error.
           content:
@@ -48446,8 +48454,7 @@ paths:
                 error: Bad Request
                 status: 400
                 message: Request validation failed.
-      x-vertesia-permissions:
-        - schedule:delegate
+      x-vertesia-permissions: []
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/iam/delegation-grants.ts
         className: DelegationGrantsResource
