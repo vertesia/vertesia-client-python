@@ -9510,6 +9510,34 @@
         "type": "string",
         "format": "binary"
       },
+      "BindIamUserFederationIdentityPayload": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "description": "ID of an OIDC federation connection in the current account."
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "description": "Exact, case-sensitive value of the connection's claim in the signed IDP token, up to 1024 UTF-16 code units."
+          },
+          "previous_external_id": {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "description": "Exact current value when correcting a binding. Requires an organization administrator session."
+          }
+        },
+        "required": [
+          "connection_id",
+          "external_id"
+        ],
+        "additionalProperties": false,
+        "description": "Binds an IAM federation identity or corrects it when the previous value still matches."
+      },
       "BoxContentSource": {
         "type": "object",
         "properties": {
@@ -17628,6 +17656,9 @@
               "pattern": "^[0-9a-fA-F]{24}$"
             },
             "description": "IDs of groups of the current account to add the user to."
+          },
+          "federation_identity": {
+            "$ref": "#/components/schemas/IamFederationIdentity"
           }
         },
         "required": [
@@ -25328,6 +25359,28 @@
           "namespace"
         ],
         "additionalProperties": false
+      },
+      "IamFederationIdentity": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "description": "ID of an OIDC federation connection in the current account."
+          },
+          "external_id": {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "description": "Exact, case-sensitive value of the connection's claim in the signed IDP token, up to 1024 UTF-16 code units."
+          }
+        },
+        "required": [
+          "connection_id",
+          "external_id"
+        ],
+        "additionalProperties": false,
+        "description": "A connection-scoped identity for an IAM-provisioned user."
       },
       "ImageResult": {
         "type": "object",
@@ -64855,7 +64908,7 @@
           "Users"
         ],
         "summary": "Add a user to the current account",
-        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`",
+        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set a federation identity when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`",
         "security": [
           {
             "bearerAuth": []
@@ -64891,8 +64944,11 @@
           "403": {
             "description": "The address is reserved, or belongs to a user another account provisioned."
           },
+          "404": {
+            "description": "The federation connection was not found in the current account."
+          },
           "409": {
-            "description": "Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user."
+            "description": "Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts."
           },
           "500": {
             "description": "Internal server error.",
@@ -65292,6 +65348,123 @@
           "file": "../../apps/studio-server/src/api/iam/users.ts",
           "className": "UserResource",
           "methodName": "doDelete"
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/iam/users/{userId}/federation-identity": {
+      "put": {
+        "operationId": "BindIamUserFederationIdentity",
+        "tags": [
+          "Users"
+        ],
+        "summary": "Bind a federation identity to an IAM-provisioned user",
+        "description": "Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator or an account provisioning token can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.\n\n**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user with the federation identity bound.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The federation identity is malformed or oversized."
+          },
+          "403": {
+            "description": "The caller cannot bind federation identities."
+          },
+          "404": {
+            "description": "The federation connection or eligible IAM user was not found in the current account."
+          },
+          "409": {
+            "description": "The binding conflicts with an existing identity or the previous value does not match."
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/iam/users.ts",
+          "className": "UserResource",
+          "methodName": "bindFederationIdentity"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindIamUserFederationIdentityPayload"
+              }
+            }
+          }
         }
       },
       "parameters": [

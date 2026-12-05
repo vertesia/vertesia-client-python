@@ -294,6 +294,7 @@ vertesia_client/openapi/models/bedrock_nova_options.py
 vertesia_client/openapi/models/bedrock_palmyra_options.py
 vertesia_client/openapi/models/begin_share_point_organization_link_payload.py
 vertesia_client/openapi/models/billing_method.py
+vertesia_client/openapi/models/bind_iam_user_federation_identity_payload.py
 vertesia_client/openapi/models/box_content_source.py
 vertesia_client/openapi/models/branch_definition.py
 vertesia_client/openapi/models/branch_join_policy.py
@@ -727,6 +728,7 @@ vertesia_client/openapi/models/held_mcp_reconnect.py
 vertesia_client/openapi/models/http_timeout_options.py
 vertesia_client/openapi/models/human_task_definition.py
 vertesia_client/openapi/models/i_create_project_payload.py
+vertesia_client/openapi/models/iam_federation_identity.py
 vertesia_client/openapi/models/image_result.py
 vertesia_client/openapi/models/imagen_mask_mode.py
 vertesia_client/openapi/models/imagen_options.py

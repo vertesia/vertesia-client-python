@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr, field_validator
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.bind_iam_user_federation_identity_payload import BindIamUserFederationIdentityPayload
 from vertesia_client.openapi.models.create_user_payload import CreateUserPayload
 from vertesia_client.openapi.models.delete_by_id_result import DeleteByIdResult
 from vertesia_client.openapi.models.principal_identity import PrincipalIdentity
@@ -42,6 +43,329 @@ class UsersApi:
 
 
     @validate_call
+    def bind_iam_user_federation_identity(
+        self,
+        user_id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> User:
+        """Bind a federation identity to an IAM-provisioned user
+
+        Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator or an account provisioning token can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.  **Required permissions:** `account:admin`
+
+        :param user_id: (required)
+        :type user_id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param bind_iam_user_federation_identity_payload: (required)
+        :type bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bind_iam_user_federation_identity_serialize(
+            user_id=user_id,
+            x_api_version=x_api_version,
+            bind_iam_user_federation_identity_payload=bind_iam_user_federation_identity_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "User",
+            '400': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def bind_iam_user_federation_identity_with_http_info(
+        self,
+        user_id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[User]:
+        """Bind a federation identity to an IAM-provisioned user
+
+        Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator or an account provisioning token can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.  **Required permissions:** `account:admin`
+
+        :param user_id: (required)
+        :type user_id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param bind_iam_user_federation_identity_payload: (required)
+        :type bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bind_iam_user_federation_identity_serialize(
+            user_id=user_id,
+            x_api_version=x_api_version,
+            bind_iam_user_federation_identity_payload=bind_iam_user_federation_identity_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "User",
+            '400': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def bind_iam_user_federation_identity_without_preload_content(
+        self,
+        user_id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Bind a federation identity to an IAM-provisioned user
+
+        Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator or an account provisioning token can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.  **Required permissions:** `account:admin`
+
+        :param user_id: (required)
+        :type user_id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param bind_iam_user_federation_identity_payload: (required)
+        :type bind_iam_user_federation_identity_payload: BindIamUserFederationIdentityPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bind_iam_user_federation_identity_serialize(
+            user_id=user_id,
+            x_api_version=x_api_version,
+            bind_iam_user_federation_identity_payload=bind_iam_user_federation_identity_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "User",
+            '400': None,
+            '403': None,
+            '404': None,
+            '409': None,
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _bind_iam_user_federation_identity_serialize(
+        self,
+        user_id,
+        x_api_version,
+        bind_iam_user_federation_identity_payload,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if user_id is not None:
+            _path_params['userId'] = user_id
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+        if bind_iam_user_federation_identity_payload is not None:
+            _body_params = bind_iam_user_federation_identity_payload
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/iam/users/{userId}/federation-identity',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def create_user(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
@@ -61,7 +385,7 @@ class UsersApi:
     ) -> User:
         """Add a user to the current account
 
-        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key.  **Required permissions:** Any of `account:admin`, `account:user:manage`
+        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set a federation identity when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.  **Required permissions:** Any of `account:admin`, `account:user:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -102,6 +426,7 @@ class UsersApi:
             '200': "User",
             '201': "User",
             '403': None,
+            '404': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -137,7 +462,7 @@ class UsersApi:
     ) -> ApiResponse[User]:
         """Add a user to the current account
 
-        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key.  **Required permissions:** Any of `account:admin`, `account:user:manage`
+        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set a federation identity when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.  **Required permissions:** Any of `account:admin`, `account:user:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -178,6 +503,7 @@ class UsersApi:
             '200': "User",
             '201': "User",
             '403': None,
+            '404': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -213,7 +539,7 @@ class UsersApi:
     ) -> RESTResponseType:
         """Add a user to the current account
 
-        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key.  **Required permissions:** Any of `account:admin`, `account:user:manage`
+        Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set a federation identity when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.  **Required permissions:** Any of `account:admin`, `account:user:manage`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -254,6 +580,7 @@ class UsersApi:
             '200': "User",
             '201': "User",
             '403': None,
+            '404': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",

@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.iam_federation_identity import IamFederationIdentity
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,8 +37,9 @@ class CreateUserPayload(BaseModel):
     compartments: Optional[List[StrictStr]] = Field(default=None, description="Compartments the user belongs to — restricts access to documents in matching compartments")
     email: StrictStr = Field(description="The address the user signs in with. Matched case-insensitively against existing users, so repeating a request returns the same user.")
     groups: Optional[List[Annotated[str, Field(strict=True)]]] = Field(default=None, description="IDs of groups of the current account to add the user to.")
+    federation_identity: Optional[IamFederationIdentity] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups"]
+    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups", "federation_identity"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class CreateUserPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of federation_identity
+        if self.federation_identity:
+            _dict['federation_identity'] = self.federation_identity.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -104,7 +109,8 @@ class CreateUserPayload(BaseModel):
             "clearance": obj.get("clearance"),
             "compartments": obj.get("compartments"),
             "email": obj.get("email"),
-            "groups": obj.get("groups")
+            "groups": obj.get("groups"),
+            "federation_identity": IamFederationIdentity.from_dict(obj["federation_identity"]) if obj.get("federation_identity") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

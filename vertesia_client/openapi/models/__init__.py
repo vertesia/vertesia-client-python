@@ -251,6 +251,7 @@ from vertesia_client.openapi.models.bedrock_nova_options import BedrockNovaOptio
 from vertesia_client.openapi.models.bedrock_palmyra_options import BedrockPalmyraOptions
 from vertesia_client.openapi.models.begin_share_point_organization_link_payload import BeginSharePointOrganizationLinkPayload
 from vertesia_client.openapi.models.billing_method import BillingMethod
+from vertesia_client.openapi.models.bind_iam_user_federation_identity_payload import BindIamUserFederationIdentityPayload
 from vertesia_client.openapi.models.box_content_source import BoxContentSource
 from vertesia_client.openapi.models.branch_definition import BranchDefinition
 from vertesia_client.openapi.models.branch_join_policy import BranchJoinPolicy
@@ -684,6 +685,7 @@ from vertesia_client.openapi.models.held_mcp_reconnect import HeldMcpReconnect
 from vertesia_client.openapi.models.http_timeout_options import HttpTimeoutOptions
 from vertesia_client.openapi.models.human_task_definition import HumanTaskDefinition
 from vertesia_client.openapi.models.i_create_project_payload import ICreateProjectPayload
+from vertesia_client.openapi.models.iam_federation_identity import IamFederationIdentity
 from vertesia_client.openapi.models.image_result import ImageResult
 from vertesia_client.openapi.models.imagen_mask_mode import ImagenMaskMode
 from vertesia_client.openapi.models.imagen_options import ImagenOptions
