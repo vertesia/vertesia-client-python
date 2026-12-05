@@ -72606,7 +72606,7 @@
           "OIDC Federation"
         ],
         "summary": "Create an OIDC federation connection",
-        "description": "GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.\n\n**Required permissions:** `account:admin`",
+        "description": "Organization administrator sessions require `account:admin`. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.\n\n**Required permissions:** `account:admin`",
         "security": [
           {
             "bearerAuth": []
@@ -72628,6 +72628,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "The connection created by the provisioning request was modified or deleted."
           },
           "500": {
             "description": "Internal server error.",
