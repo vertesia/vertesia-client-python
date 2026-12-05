@@ -38,7 +38,8 @@ class ServiceAccountTokenRequest(BaseModel):
     roles: Optional[List[SystemRoles]] = None
     name: Optional[StrictStr] = None
     email: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["type", "audience", "algorithm", "account_id", "project_id", "roles", "name", "email"]
+    expires_at: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Latest expiry of the token, in seconds since the epoch. The token expires at this time or at the end of the default service account token lifetime, whichever comes first.")
+    __properties: ClassVar[List[str]] = ["type", "audience", "algorithm", "account_id", "project_id", "roles", "name", "email", "expires_at"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -105,7 +106,8 @@ class ServiceAccountTokenRequest(BaseModel):
             "project_id": obj.get("project_id"),
             "roles": obj.get("roles"),
             "name": obj.get("name"),
-            "email": obj.get("email")
+            "email": obj.get("email"),
+            "expires_at": obj.get("expires_at")
         })
         return _obj
 
