@@ -35,7 +35,8 @@ class TaskSource(BaseModel):
     request_key: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Stable key of the agent request this task answers (`<run_id>:<tool_use_id>`). Unique in the project: creating a task whose source repeats an existing request key returns that task instead of creating a second one.")
     request_id: Optional[StrictStr] = Field(default=None, description="Tool-use id of the agent request (the REQUEST_INPUT message) this task answers.")
     approval_key: Optional[StrictStr] = Field(default=None, description="For a tool approval task, the approval key (`tool_name:target`) the decision applies to.")
-    __properties: ClassVar[List[str]] = ["type", "run_id", "node", "ask_id", "request_key", "request_id", "approval_key"]
+    a2a_agent: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="For a task asking the person running a process to connect their account to a remote A2A agent: the namespace of that agent. Completing the task tells the process to try the agent again.")
+    __properties: ClassVar[List[str]] = ["type", "run_id", "node", "ask_id", "request_key", "request_id", "approval_key", "a2a_agent"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -99,7 +100,8 @@ class TaskSource(BaseModel):
             "ask_id": obj.get("ask_id"),
             "request_key": obj.get("request_key"),
             "request_id": obj.get("request_id"),
-            "approval_key": obj.get("approval_key")
+            "approval_key": obj.get("approval_key"),
+            "a2a_agent": obj.get("a2a_agent")
         })
         return _obj
 

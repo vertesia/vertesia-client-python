@@ -1515,6 +1515,7 @@ class TasksApi:
         assignee: Optional[StrictStr] = None,
         run_id: Optional[StrictStr] = None,
         source_type: Optional[StrictStr] = None,
+        request_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=512)]], Field(description="Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.")] = None,
         limit: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         offset: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         _request_timeout: Union[
@@ -1532,7 +1533,7 @@ class TasksApi:
     ) -> List[Task]:
         """List tasks
 
-        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, and source type.
+        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, source type, and request key.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1544,6 +1545,8 @@ class TasksApi:
         :type run_id: str
         :param source_type:
         :type source_type: str
+        :param request_key: Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.
+        :type request_key: str
         :param limit:
         :type limit: float
         :param offset:
@@ -1576,6 +1579,7 @@ class TasksApi:
             assignee=assignee,
             run_id=run_id,
             source_type=source_type,
+            request_key=request_key,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -1608,6 +1612,7 @@ class TasksApi:
         assignee: Optional[StrictStr] = None,
         run_id: Optional[StrictStr] = None,
         source_type: Optional[StrictStr] = None,
+        request_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=512)]], Field(description="Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.")] = None,
         limit: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         offset: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         _request_timeout: Union[
@@ -1625,7 +1630,7 @@ class TasksApi:
     ) -> ApiResponse[List[Task]]:
         """List tasks
 
-        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, and source type.
+        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, source type, and request key.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1637,6 +1642,8 @@ class TasksApi:
         :type run_id: str
         :param source_type:
         :type source_type: str
+        :param request_key: Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.
+        :type request_key: str
         :param limit:
         :type limit: float
         :param offset:
@@ -1669,6 +1676,7 @@ class TasksApi:
             assignee=assignee,
             run_id=run_id,
             source_type=source_type,
+            request_key=request_key,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -1701,6 +1709,7 @@ class TasksApi:
         assignee: Optional[StrictStr] = None,
         run_id: Optional[StrictStr] = None,
         source_type: Optional[StrictStr] = None,
+        request_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=512)]], Field(description="Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.")] = None,
         limit: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         offset: Optional[Union[Annotated[float, Field(multiple_of=1, le=9007199254740991, strict=True, ge=0)], Annotated[int, Field(le=2147483647, strict=True, ge=0)]]] = None,
         _request_timeout: Union[
@@ -1718,7 +1727,7 @@ class TasksApi:
     ) -> RESTResponseType:
         """List tasks
 
-        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, and source type.
+        Lists durable tasks visible to the current principal, with optional filters for status, assignee, run id, source type, and request key.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1730,6 +1739,8 @@ class TasksApi:
         :type run_id: str
         :param source_type:
         :type source_type: str
+        :param request_key: Only the task created for this `source.request_key`. A request key is unique in the project, so this finds at most one task, whatever closes meanwhile, without paging.
+        :type request_key: str
         :param limit:
         :type limit: float
         :param offset:
@@ -1762,6 +1773,7 @@ class TasksApi:
             assignee=assignee,
             run_id=run_id,
             source_type=source_type,
+            request_key=request_key,
             limit=limit,
             offset=offset,
             _request_auth=_request_auth,
@@ -1789,6 +1801,7 @@ class TasksApi:
         assignee,
         run_id,
         source_type,
+        request_key,
         limit,
         offset,
         _request_auth,
@@ -1829,6 +1842,10 @@ class TasksApi:
         if source_type is not None:
             
             _query_params.append(('source_type', source_type))
+            
+        if request_key is not None:
+            
+            _query_params.append(('request_key', request_key))
             
         if limit is not None:
             

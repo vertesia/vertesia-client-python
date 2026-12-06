@@ -51,6 +51,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,12 +67,14 @@ class OAuthProvidersApi:
     ) -> OAuthProviderAuthorizeResponse:
         """Initiate OAuth provider authorization
 
-        Starts the OAuth 2.0 authorization flow for the current user.
+        Starts the OAuth 2.0 authorization flow for the current user. With `resource`, the grant is made for that RFC 8707 resource and kept apart from the provider's other grants.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -97,6 +100,7 @@ class OAuthProvidersApi:
         _param = self._authorize_o_auth_provider_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -124,6 +128,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -139,12 +144,14 @@ class OAuthProvidersApi:
     ) -> ApiResponse[OAuthProviderAuthorizeResponse]:
         """Initiate OAuth provider authorization
 
-        Starts the OAuth 2.0 authorization flow for the current user.
+        Starts the OAuth 2.0 authorization flow for the current user. With `resource`, the grant is made for that RFC 8707 resource and kept apart from the provider's other grants.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -170,6 +177,7 @@ class OAuthProvidersApi:
         _param = self._authorize_o_auth_provider_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -197,6 +205,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -212,12 +221,14 @@ class OAuthProvidersApi:
     ) -> RESTResponseType:
         """Initiate OAuth provider authorization
 
-        Starts the OAuth 2.0 authorization flow for the current user.
+        Starts the OAuth 2.0 authorization flow for the current user. With `resource`, the grant is made for that RFC 8707 resource and kept apart from the provider's other grants.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -243,6 +254,7 @@ class OAuthProvidersApi:
         _param = self._authorize_o_auth_provider_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -265,6 +277,7 @@ class OAuthProvidersApi:
         self,
         id,
         x_api_version,
+        resource,
         _request_auth,
         _content_type,
         _headers,
@@ -289,6 +302,10 @@ class OAuthProvidersApi:
         if id is not None:
             _path_params['id'] = id
         # process the query parameters
+        if resource is not None:
+            
+            _query_params.append(('resource', resource))
+            
         # process the header parameters
         if x_api_version is not None:
             self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
@@ -1211,7 +1228,7 @@ class OAuthProvidersApi:
     ) -> SuccessResponse:
         """Disconnect an OAuth provider
 
-        Revokes and deletes stored tokens for an OAuth provider.
+        Revokes and deletes stored tokens for an OAuth provider: the project token of a client credentials provider, the user's grant bound to no resource otherwise.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
@@ -1284,7 +1301,7 @@ class OAuthProvidersApi:
     ) -> ApiResponse[SuccessResponse]:
         """Disconnect an OAuth provider
 
-        Revokes and deletes stored tokens for an OAuth provider.
+        Revokes and deletes stored tokens for an OAuth provider: the project token of a client credentials provider, the user's grant bound to no resource otherwise.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
@@ -1357,7 +1374,7 @@ class OAuthProvidersApi:
     ) -> RESTResponseType:
         """Disconnect an OAuth provider
 
-        Revokes and deletes stored tokens for an OAuth provider.
+        Revokes and deletes stored tokens for an OAuth provider: the project token of a client credentials provider, the user's grant bound to no resource otherwise.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
@@ -1459,6 +1476,306 @@ class OAuthProvidersApi:
         return self.api_client.param_serialize(
             method='DELETE',
             resource_path='/oauth-providers/{id}/disconnect',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def disconnect_o_auth_provider_resource_grant(
+        self,
+        id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
+        resource: Annotated[StrictStr, Field(description="The RFC 8707 resource whose grant is removed, leaving the provider's other grants.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SuccessResponse:
+        """Disconnect the grant of an OAuth provider made for a resource
+
+        Revokes and deletes the user's grant made for `resource`, leaving the provider's other grants. Only for a per-user OAuth provider.
+
+        :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
+        :type id: str
+        :param resource: The RFC 8707 resource whose grant is removed, leaving the provider's other grants. (required)
+        :type resource: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_o_auth_provider_resource_grant_serialize(
+            id=id,
+            resource=resource,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuccessResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def disconnect_o_auth_provider_resource_grant_with_http_info(
+        self,
+        id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
+        resource: Annotated[StrictStr, Field(description="The RFC 8707 resource whose grant is removed, leaving the provider's other grants.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SuccessResponse]:
+        """Disconnect the grant of an OAuth provider made for a resource
+
+        Revokes and deletes the user's grant made for `resource`, leaving the provider's other grants. Only for a per-user OAuth provider.
+
+        :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
+        :type id: str
+        :param resource: The RFC 8707 resource whose grant is removed, leaving the provider's other grants. (required)
+        :type resource: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_o_auth_provider_resource_grant_serialize(
+            id=id,
+            resource=resource,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuccessResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def disconnect_o_auth_provider_resource_grant_without_preload_content(
+        self,
+        id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
+        resource: Annotated[StrictStr, Field(description="The RFC 8707 resource whose grant is removed, leaving the provider's other grants.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Disconnect the grant of an OAuth provider made for a resource
+
+        Revokes and deletes the user's grant made for `resource`, leaving the provider's other grants. Only for a per-user OAuth provider.
+
+        :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
+        :type id: str
+        :param resource: The RFC 8707 resource whose grant is removed, leaving the provider's other grants. (required)
+        :type resource: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_o_auth_provider_resource_grant_serialize(
+            id=id,
+            resource=resource,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SuccessResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _disconnect_o_auth_provider_resource_grant_serialize(
+        self,
+        id,
+        resource,
+        x_api_version,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if resource is not None:
+            
+            _query_params.append(('resource', resource))
+            
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/oauth-providers/{id}/resource-grant',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2058,6 +2375,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2073,12 +2391,14 @@ class OAuthProvidersApi:
     ) -> OAuthProviderAuthStatus:
         """Get OAuth provider status
 
-        Returns authentication status for the provider in the current project or user context.
+        Returns authentication status for the provider in the current project or user context. With `resource`, the status of the user's grant made for that resource.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2104,6 +2424,7 @@ class OAuthProvidersApi:
         _param = self._get_o_auth_provider_status_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2131,6 +2452,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2146,12 +2468,14 @@ class OAuthProvidersApi:
     ) -> ApiResponse[OAuthProviderAuthStatus]:
         """Get OAuth provider status
 
-        Returns authentication status for the provider in the current project or user context.
+        Returns authentication status for the provider in the current project or user context. With `resource`, the status of the user's grant made for that resource.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2177,6 +2501,7 @@ class OAuthProvidersApi:
         _param = self._get_o_auth_provider_status_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2204,6 +2529,7 @@ class OAuthProvidersApi:
         self,
         id: Annotated[str, Field(strict=True, description="The OAuth provider ID, as 24 hexadecimal characters.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        resource: Annotated[Optional[StrictStr], Field(description="The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2219,12 +2545,14 @@ class OAuthProvidersApi:
     ) -> RESTResponseType:
         """Get OAuth provider status
 
-        Returns authentication status for the provider in the current project or user context.
+        Returns authentication status for the provider in the current project or user context. With `resource`, the status of the user's grant made for that resource.
 
         :param id: The OAuth provider ID, as 24 hexadecimal characters. (required)
         :type id: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param resource: The RFC 8707 resource of the grant, such as the endpoint of a remote agent that only accepts tokens issued for it. A grant made for a resource is kept apart from the provider's other grants: authorizing makes it, and the status and disconnect of the same resource read and remove it. Without it, the provider's shared grant.
+        :type resource: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2250,6 +2578,7 @@ class OAuthProvidersApi:
         _param = self._get_o_auth_provider_status_serialize(
             id=id,
             x_api_version=x_api_version,
+            resource=resource,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2272,6 +2601,7 @@ class OAuthProvidersApi:
         self,
         id,
         x_api_version,
+        resource,
         _request_auth,
         _content_type,
         _headers,
@@ -2296,6 +2626,10 @@ class OAuthProvidersApi:
         if id is not None:
             _path_params['id'] = id
         # process the query parameters
+        if resource is not None:
+            
+            _query_params.append(('resource', resource))
+            
         # process the header parameters
         if x_api_version is not None:
             self.api_client._set_header(_header_params, 'x-api-version', x_api_version)

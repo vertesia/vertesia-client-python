@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,8 @@ class OAuthProviderAuthorizeResponse(BaseModel):
     authorization_url: Optional[StrictStr] = None
     state: Optional[StrictStr] = None
     connected: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["authorization_url", "state", "connected"]
+    resource: Optional[StrictStr] = Field(default=None, description="The RFC 8707 resource the grant is made for, echoed when one was requested. A server that does not bind grants to a resource omits it: a client that asked for one must then not start the flow.")
+    __properties: ClassVar[List[str]] = ["authorization_url", "state", "connected", "resource"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,7 +86,8 @@ class OAuthProviderAuthorizeResponse(BaseModel):
         _obj = cls.model_validate({
             "authorization_url": obj.get("authorization_url"),
             "state": obj.get("state"),
-            "connected": obj.get("connected")
+            "connected": obj.get("connected"),
+            "resource": obj.get("resource")
         })
         return _obj
 

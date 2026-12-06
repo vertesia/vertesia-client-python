@@ -79,6 +79,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "A2AAgentCardSummary",
+    "A2AAgentSkillSummary",
+    "A2AConnection",
+    "A2AConnectionStatus",
+    "A2AInputRequiredPolicy",
+    "A2ANodeConfig",
+    "A2AToolCollectionObject",
     "ACECreatePayload",
     "ACEUpdatePayload",
     "AIModel",
@@ -248,6 +255,7 @@ __all__ = [
     "AppVersionTarget",
     "AppVersionUrls",
     "AppWidgetInfo",
+    "ApproveA2AConnectionPayload",
     "ApproveSharePointLibraryPayload",
     "ApproveSharePointLibraryPayloadAnyOf",
     "ApproveSharePointLibraryPayloadAnyOf1",
@@ -707,6 +715,7 @@ __all__ = [
     "ExtractionReport",
     "ExtractionValidationError",
     "FacetSpec",
+    "FetchA2AAgentCardPayload",
     "FileBucketResponse",
     "FileListResponse",
     "FileMetadataResponse",
@@ -1533,6 +1542,13 @@ from vertesia_client.openapi.exceptions import ApiAttributeError as ApiAttribute
 from vertesia_client.openapi.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from vertesia_client.openapi.models.a2_a_agent_card_summary import A2AAgentCardSummary as A2AAgentCardSummary
+from vertesia_client.openapi.models.a2_a_agent_skill_summary import A2AAgentSkillSummary as A2AAgentSkillSummary
+from vertesia_client.openapi.models.a2_a_connection import A2AConnection as A2AConnection
+from vertesia_client.openapi.models.a2_a_connection_status import A2AConnectionStatus as A2AConnectionStatus
+from vertesia_client.openapi.models.a2_a_input_required_policy import A2AInputRequiredPolicy as A2AInputRequiredPolicy
+from vertesia_client.openapi.models.a2_a_node_config import A2ANodeConfig as A2ANodeConfig
+from vertesia_client.openapi.models.a2_a_tool_collection_object import A2AToolCollectionObject as A2AToolCollectionObject
 from vertesia_client.openapi.models.ace_create_payload import ACECreatePayload as ACECreatePayload
 from vertesia_client.openapi.models.ace_update_payload import ACEUpdatePayload as ACEUpdatePayload
 from vertesia_client.openapi.models.ai_model import AIModel as AIModel
@@ -1702,6 +1718,7 @@ from vertesia_client.openapi.models.app_version_storage import AppVersionStorage
 from vertesia_client.openapi.models.app_version_target import AppVersionTarget as AppVersionTarget
 from vertesia_client.openapi.models.app_version_urls import AppVersionUrls as AppVersionUrls
 from vertesia_client.openapi.models.app_widget_info import AppWidgetInfo as AppWidgetInfo
+from vertesia_client.openapi.models.approve_a2_a_connection_payload import ApproveA2AConnectionPayload as ApproveA2AConnectionPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload import ApproveSharePointLibraryPayload as ApproveSharePointLibraryPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of import ApproveSharePointLibraryPayloadAnyOf as ApproveSharePointLibraryPayloadAnyOf
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of1 import ApproveSharePointLibraryPayloadAnyOf1 as ApproveSharePointLibraryPayloadAnyOf1
@@ -2161,6 +2178,7 @@ from vertesia_client.openapi.models.extraction_repair import ExtractionRepair as
 from vertesia_client.openapi.models.extraction_report import ExtractionReport as ExtractionReport
 from vertesia_client.openapi.models.extraction_validation_error import ExtractionValidationError as ExtractionValidationError
 from vertesia_client.openapi.models.facet_spec import FacetSpec as FacetSpec
+from vertesia_client.openapi.models.fetch_a2_a_agent_card_payload import FetchA2AAgentCardPayload as FetchA2AAgentCardPayload
 from vertesia_client.openapi.models.file_bucket_response import FileBucketResponse as FileBucketResponse
 from vertesia_client.openapi.models.file_list_response import FileListResponse as FileListResponse
 from vertesia_client.openapi.models.file_metadata_response import FileMetadataResponse as FileMetadataResponse

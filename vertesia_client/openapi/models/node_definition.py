@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.a2_a_node_config import A2ANodeConfig
 from vertesia_client.openapi.models.branch_join_policy import BranchJoinPolicy
 from vertesia_client.openapi.models.human_task_definition import HumanTaskDefinition
 from vertesia_client.openapi.models.json_schema import JSONSchema
@@ -42,7 +43,7 @@ class NodeDefinition(BaseModel):
     type: ProcessNodeType
     tool: Optional[StrictStr] = None
     script: Optional[StrictStr] = Field(default=None, description="Named entry in process resources.scripts for script nodes.")
-    timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Script execution timeout in seconds. Defaults to 300 and is capped at 600.")
+    timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Timeout in seconds. Script nodes: execution timeout, default 300, capped at 600. `a2a` nodes: one deadline across waiting on the remote agent and on people, default 3600, capped at 604800.")
     interaction: Optional[StrictStr] = None
     process: Optional[StrictStr] = None
     process_definition: Optional[ProcessDefinitionBody] = None
@@ -70,6 +71,7 @@ class NodeDefinition(BaseModel):
     model: Optional[StrictStr] = Field(default=None, description="Model id for this node, in `environment`. A model without an environment is accepted only in definitions saved before environments were required; saving one is rejected.")
     model_options: Optional[ModelOptions] = Field(default=None, description="Model options for this node's `environment` and `model`.")
     task: Optional[HumanTaskDefinition] = None
+    a2a: Optional[A2ANodeConfig] = None
     foreach: Optional[StrictStr] = None
     var_as: Optional[StrictStr] = Field(default=None, alias="as")
     item_id: Optional[StrictStr] = None
@@ -81,7 +83,7 @@ class NodeDefinition(BaseModel):
     branches: Optional[List[NodeDefinitionBranchesInner]] = None
     metadata: Optional[Dict[str, Any]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "tool", "script", "timeout", "interaction", "process", "process_definition", "process_version", "run_type", "returns", "result_schema", "prompt", "input", "inherit_context", "config", "title", "description", "human_description", "writes", "skippable", "max_retries", "transitions", "tools", "initial_skills", "excluded_tools", "agent_policy", "inference_profile", "environment", "model", "model_options", "task", "foreach", "as", "item_id", "node", "max_concurrency", "collect", "failure_policy", "join", "branches", "metadata"]
+    __properties: ClassVar[List[str]] = ["type", "tool", "script", "timeout", "interaction", "process", "process_definition", "process_version", "run_type", "returns", "result_schema", "prompt", "input", "inherit_context", "config", "title", "description", "human_description", "writes", "skippable", "max_retries", "transitions", "tools", "initial_skills", "excluded_tools", "agent_policy", "inference_profile", "environment", "model", "model_options", "task", "a2a", "foreach", "as", "item_id", "node", "max_concurrency", "collect", "failure_policy", "join", "branches", "metadata"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -148,6 +150,9 @@ class NodeDefinition(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of task
         if self.task:
             _dict['task'] = self.task.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of a2a
+        if self.a2a:
+            _dict['a2a'] = self.a2a.to_dict()
         # override the default output from pydantic by calling `to_dict()` of node
         if self.node:
             _dict['node'] = self.node.to_dict()
@@ -218,6 +223,7 @@ class NodeDefinition(BaseModel):
             "model": obj.get("model"),
             "model_options": ModelOptions.from_dict(obj["model_options"]) if obj.get("model_options") is not None else None,
             "task": HumanTaskDefinition.from_dict(obj["task"]) if obj.get("task") is not None else None,
+            "a2a": A2ANodeConfig.from_dict(obj["a2a"]) if obj.get("a2a") is not None else None,
             "foreach": obj.get("foreach"),
             "as": obj.get("as"),
             "item_id": obj.get("item_id"),

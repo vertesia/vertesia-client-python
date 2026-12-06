@@ -32,6 +32,7 @@ class ProcessNodeType(str, Enum):
     SCRIPT = 'script'
     PROCESS = 'process'
     HUMAN_TASK = 'human_task'
+    A2A = 'a2a'
     FOREACH = 'foreach'
     BRANCH = 'branch'
     CONDITION = 'condition'

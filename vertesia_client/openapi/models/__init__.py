@@ -13,6 +13,13 @@
 """  # noqa: E501
 
 # import models into model package
+from vertesia_client.openapi.models.a2_a_agent_card_summary import A2AAgentCardSummary
+from vertesia_client.openapi.models.a2_a_agent_skill_summary import A2AAgentSkillSummary
+from vertesia_client.openapi.models.a2_a_connection import A2AConnection
+from vertesia_client.openapi.models.a2_a_connection_status import A2AConnectionStatus
+from vertesia_client.openapi.models.a2_a_input_required_policy import A2AInputRequiredPolicy
+from vertesia_client.openapi.models.a2_a_node_config import A2ANodeConfig
+from vertesia_client.openapi.models.a2_a_tool_collection_object import A2AToolCollectionObject
 from vertesia_client.openapi.models.ace_create_payload import ACECreatePayload
 from vertesia_client.openapi.models.ace_update_payload import ACEUpdatePayload
 from vertesia_client.openapi.models.ai_model import AIModel
@@ -182,6 +189,7 @@ from vertesia_client.openapi.models.app_version_storage import AppVersionStorage
 from vertesia_client.openapi.models.app_version_target import AppVersionTarget
 from vertesia_client.openapi.models.app_version_urls import AppVersionUrls
 from vertesia_client.openapi.models.app_widget_info import AppWidgetInfo
+from vertesia_client.openapi.models.approve_a2_a_connection_payload import ApproveA2AConnectionPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload import ApproveSharePointLibraryPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of import ApproveSharePointLibraryPayloadAnyOf
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of1 import ApproveSharePointLibraryPayloadAnyOf1
@@ -641,6 +649,7 @@ from vertesia_client.openapi.models.extraction_repair import ExtractionRepair
 from vertesia_client.openapi.models.extraction_report import ExtractionReport
 from vertesia_client.openapi.models.extraction_validation_error import ExtractionValidationError
 from vertesia_client.openapi.models.facet_spec import FacetSpec
+from vertesia_client.openapi.models.fetch_a2_a_agent_card_payload import FetchA2AAgentCardPayload
 from vertesia_client.openapi.models.file_bucket_response import FileBucketResponse
 from vertesia_client.openapi.models.file_list_response import FileListResponse
 from vertesia_client.openapi.models.file_metadata_response import FileMetadataResponse

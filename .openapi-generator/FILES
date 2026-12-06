@@ -57,6 +57,13 @@ vertesia_client/openapi/api_response.py
 vertesia_client/openapi/configuration.py
 vertesia_client/openapi/exceptions.py
 vertesia_client/openapi/models/__init__.py
+vertesia_client/openapi/models/a2_a_agent_card_summary.py
+vertesia_client/openapi/models/a2_a_agent_skill_summary.py
+vertesia_client/openapi/models/a2_a_connection.py
+vertesia_client/openapi/models/a2_a_connection_status.py
+vertesia_client/openapi/models/a2_a_input_required_policy.py
+vertesia_client/openapi/models/a2_a_node_config.py
+vertesia_client/openapi/models/a2_a_tool_collection_object.py
 vertesia_client/openapi/models/abac_scope.py
 vertesia_client/openapi/models/abort_upload_session_payload.py
 vertesia_client/openapi/models/abort_upload_session_response.py
@@ -226,6 +233,7 @@ vertesia_client/openapi/models/app_version_storage.py
 vertesia_client/openapi/models/app_version_target.py
 vertesia_client/openapi/models/app_version_urls.py
 vertesia_client/openapi/models/app_widget_info.py
+vertesia_client/openapi/models/approve_a2_a_connection_payload.py
 vertesia_client/openapi/models/approve_share_point_library_payload.py
 vertesia_client/openapi/models/approve_share_point_library_payload_any_of.py
 vertesia_client/openapi/models/approve_share_point_library_payload_any_of1.py
@@ -685,6 +693,7 @@ vertesia_client/openapi/models/extraction_repair.py
 vertesia_client/openapi/models/extraction_report.py
 vertesia_client/openapi/models/extraction_validation_error.py
 vertesia_client/openapi/models/facet_spec.py
+vertesia_client/openapi/models/fetch_a2_a_agent_card_payload.py
 vertesia_client/openapi/models/file_bucket_response.py
 vertesia_client/openapi/models/file_list_response.py
 vertesia_client/openapi/models/file_metadata_response.py

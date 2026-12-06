@@ -19,13 +19,14 @@ from pydantic import field_serializer
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
+from vertesia_client.openapi.models.a2_a_tool_collection_object import A2AToolCollectionObject
 from vertesia_client.openapi.models.mcp_tool_collection_object import MCPToolCollectionObject
 from vertesia_client.openapi.models.vertesia_sdk_tool_collection_object import VertesiaSDKToolCollectionObject
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-TOOLCOLLECTIONOBJECT_ONE_OF_SCHEMAS = ["MCPToolCollectionObject", "VertesiaSDKToolCollectionObject"]
+TOOLCOLLECTIONOBJECT_ONE_OF_SCHEMAS = ["A2AToolCollectionObject", "MCPToolCollectionObject", "VertesiaSDKToolCollectionObject"]
 
 class ToolCollectionObject(BaseModel):
     """
@@ -35,8 +36,10 @@ class ToolCollectionObject(BaseModel):
     oneof_schema_1_validator: Optional[MCPToolCollectionObject] = None
     # data type: VertesiaSDKToolCollectionObject
     oneof_schema_2_validator: Optional[VertesiaSDKToolCollectionObject] = None
-    actual_instance: Optional[Union[MCPToolCollectionObject, VertesiaSDKToolCollectionObject]] = None
-    one_of_schemas: Set[str] = { "MCPToolCollectionObject", "VertesiaSDKToolCollectionObject" }
+    # data type: A2AToolCollectionObject
+    oneof_schema_3_validator: Optional[A2AToolCollectionObject] = None
+    actual_instance: Optional[Union[A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject]] = None
+    one_of_schemas: Set[str] = { "A2AToolCollectionObject", "MCPToolCollectionObject", "VertesiaSDKToolCollectionObject" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -72,12 +75,17 @@ class ToolCollectionObject(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `VertesiaSDKToolCollectionObject`")
         else:
             match += 1
+        # validate data type: A2AToolCollectionObject
+        if not isinstance(v, A2AToolCollectionObject):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `A2AToolCollectionObject`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in ToolCollectionObject with oneOf schemas: MCPToolCollectionObject, VertesiaSDKToolCollectionObject. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in ToolCollectionObject with oneOf schemas: A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in ToolCollectionObject with oneOf schemas: MCPToolCollectionObject, VertesiaSDKToolCollectionObject. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in ToolCollectionObject with oneOf schemas: A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -131,7 +139,7 @@ class ToolCollectionObject(BaseModel):
         """Returns the object represented by the json string, dispatched on `type`"""
         data = json.loads(json_str)
         tag = data.get('type') if isinstance(data, dict) else None
-        branches = {'mcp': MCPToolCollectionObject, 'vertesia_sdk': VertesiaSDKToolCollectionObject}
+        branches = {'mcp': MCPToolCollectionObject, 'vertesia_sdk': VertesiaSDKToolCollectionObject, 'a2a': A2AToolCollectionObject}
         if isinstance(tag, str) and tag in branches:
             instance = cls.model_construct()
             instance.actual_instance = branches[tag].from_json(json_str)
@@ -151,7 +159,7 @@ class ToolCollectionObject(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], MCPToolCollectionObject, VertesiaSDKToolCollectionObject]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], A2AToolCollectionObject, MCPToolCollectionObject, VertesiaSDKToolCollectionObject]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

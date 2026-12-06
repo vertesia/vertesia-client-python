@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +32,8 @@ class OAuthProviderAuthStatus(BaseModel):
     authenticated: StrictBool
     expires_at: Optional[StrictStr] = None
     scope: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["oauth_provider_id", "oauth_provider_name", "authenticated", "expires_at", "scope"]
+    resource: Optional[StrictStr] = Field(default=None, description="The RFC 8707 resource the grant was bound to when it was made, if any.")
+    __properties: ClassVar[List[str]] = ["oauth_provider_id", "oauth_provider_name", "authenticated", "expires_at", "scope", "resource"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,7 +90,8 @@ class OAuthProviderAuthStatus(BaseModel):
             "oauth_provider_name": obj.get("oauth_provider_name"),
             "authenticated": obj.get("authenticated"),
             "expires_at": obj.get("expires_at"),
-            "scope": obj.get("scope")
+            "scope": obj.get("scope"),
+            "resource": obj.get("resource")
         })
         return _obj
 
