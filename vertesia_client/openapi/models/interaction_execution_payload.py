@@ -41,10 +41,11 @@ class InteractionExecutionPayload(BaseModel):
     tags: Optional[List[StrictStr]] = None
     conversation: Optional[Any] = Field(default=None, description="The conversation state to be used in the execution if any. If the `true` is passed then the conversation will be returned in the result. The true value must be used for the first execution that starts the conversation. If conversation is falsy then no conversation is returned back. For regular executions the conversation is not returned back to save memory.")
     tool_definitions: Optional[List[ToolDefinition]] = Field(default=None, description="The tools to be used in the execution")
+    standby_tool_definitions: Optional[List[ToolDefinition]] = Field(default=None, description="Tools that may be offered in a later turn of the conversation, for example the tools a skill unlocks. They cannot be called until a later request lists them in the tools. Declaring them in advance keeps the prompt cache of Claude on Amazon Bedrock, Vertex AI and Microsoft Foundry when one is offered; other models ignore them, and so does every request of a conversation after the one that first declares its tools.")
     workflow: Optional[ExecutionRunWorkflow] = Field(default=None, description="The workflow related to this Interaction Run.")
     prompts: Optional[List[InCodePrompt]] = Field(default=None, description="Only used by ad-hoc interactions which defines the prompt in the execution payload itself These are temporary interactions using \"tmp:\" suffix.")
     async_completion: Optional[AsyncCompletionOptions] = Field(default=None, description="Options for async completion and/or streaming LLM response chunks to Redis. Used by agent workflows for async activity completion and real-time streaming.", alias="asyncCompletion")
-    __properties: ClassVar[List[str]] = ["data", "config", "result_schema", "stream", "do_validate", "tags", "conversation", "tool_definitions", "workflow", "prompts", "asyncCompletion"]
+    __properties: ClassVar[List[str]] = ["data", "config", "result_schema", "stream", "do_validate", "tags", "conversation", "tool_definitions", "standby_tool_definitions", "workflow", "prompts", "asyncCompletion"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +98,12 @@ class InteractionExecutionPayload(BaseModel):
             for _item_tool_definitions in self.tool_definitions:
                 _items.append(_item_tool_definitions.to_dict() if _item_tool_definitions is not None else None)
             _dict['tool_definitions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in standby_tool_definitions (list)
+        _items = []
+        if self.standby_tool_definitions:
+            for _item_standby_tool_definitions in self.standby_tool_definitions:
+                _items.append(_item_standby_tool_definitions.to_dict() if _item_standby_tool_definitions is not None else None)
+            _dict['standby_tool_definitions'] = _items
         # override the default output from pydantic by calling `to_dict()` of workflow
         if self.workflow:
             _dict['workflow'] = self.workflow.to_dict()
@@ -144,6 +151,7 @@ class InteractionExecutionPayload(BaseModel):
             "tags": obj.get("tags"),
             "conversation": obj.get("conversation"),
             "tool_definitions": [ToolDefinition.from_dict(_item) for _item in obj["tool_definitions"]] if obj.get("tool_definitions") is not None else None,
+            "standby_tool_definitions": [ToolDefinition.from_dict(_item) for _item in obj["standby_tool_definitions"]] if obj.get("standby_tool_definitions") is not None else None,
             "workflow": ExecutionRunWorkflow.from_dict(obj["workflow"]) if obj.get("workflow") is not None else None,
             "prompts": [InCodePrompt.from_dict(_item) for _item in obj["prompts"]] if obj.get("prompts") is not None else None,
             "asyncCompletion": AsyncCompletionOptions.from_dict(obj["asyncCompletion"]) if obj.get("asyncCompletion") is not None else None
