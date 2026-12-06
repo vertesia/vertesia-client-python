@@ -145,6 +145,7 @@ vertesia_client/openapi/models/alter_table_operation.py
 vertesia_client/openapi/models/alter_table_payload.py
 vertesia_client/openapi/models/alter_table_rename_column_operation.py
 vertesia_client/openapi/models/analytics_axis.py
+vertesia_client/openapi/models/answer_citation.py
 vertesia_client/openapi/models/answer_process_task_payload.py
 vertesia_client/openapi/models/anthropic_claude_options.py
 vertesia_client/openapi/models/api_key.py
@@ -223,6 +224,7 @@ vertesia_client/openapi/models/app_source_config.py
 vertesia_client/openapi/models/app_tool_collection.py
 vertesia_client/openapi/models/app_ui_config.py
 vertesia_client/openapi/models/app_ui_nav_item.py
+vertesia_client/openapi/models/app_vanity_name_record.py
 vertesia_client/openapi/models/app_version_git_ref_type.py
 vertesia_client/openapi/models/app_version_git_source.py
 vertesia_client/openapi/models/app_version_kind.py
@@ -332,6 +334,7 @@ vertesia_client/openapi/models/catalog_search_interaction_ref.py
 vertesia_client/openapi/models/catalog_search_result.py
 vertesia_client/openapi/models/catalog_tag_count.py
 vertesia_client/openapi/models/child_workflow_task.py
+vertesia_client/openapi/models/citation_request.py
 vertesia_client/openapi/models/collection.py
 vertesia_client/openapi/models/collection_children_update_payload.py
 vertesia_client/openapi/models/collection_children_update_result.py
@@ -442,6 +445,7 @@ vertesia_client/openapi/models/content_type_intake_policy_identification.py
 vertesia_client/openapi/models/content_type_intake_policy_locate.py
 vertesia_client/openapi/models/content_type_intake_policy_text_conversion.py
 vertesia_client/openapi/models/content_type_intake_policy_text_conversion_custom.py
+vertesia_client/openapi/models/content_type_intake_policy_text_layout.py
 vertesia_client/openapi/models/conversation_activity_state.py
 vertesia_client/openapi/models/conversation_file.py
 vertesia_client/openapi/models/conversation_state.py
@@ -564,6 +568,7 @@ vertesia_client/openapi/models/data_table_for_ai.py
 vertesia_client/openapi/models/data_table_semantic_type.py
 vertesia_client/openapi/models/data_table_summary.py
 vertesia_client/openapi/models/delegation_grant.py
+vertesia_client/openapi/models/delete_app_vanity_name_response.py
 vertesia_client/openapi/models/delete_app_version_response.py
 vertesia_client/openapi/models/delete_by_id_result.py
 vertesia_client/openapi/models/delete_content_object_export_response.py
@@ -655,6 +660,11 @@ vertesia_client/openapi/models/event_semantic_condition.py
 vertesia_client/openapi/models/event_subscription.py
 vertesia_client/openapi/models/event_subscription_filter.py
 vertesia_client/openapi/models/event_subscription_mutation_response.py
+vertesia_client/openapi/models/evidence_block.py
+vertesia_client/openapi/models/evidence_passage.py
+vertesia_client/openapi/models/evidence_precision.py
+vertesia_client/openapi/models/evidence_quote.py
+vertesia_client/openapi/models/evidence_unavailable_reason.py
 vertesia_client/openapi/models/exa_configuration.py
 vertesia_client/openapi/models/exa_configuration_input.py
 vertesia_client/openapi/models/exchange_app_github_authorization_request.py
@@ -1096,10 +1106,13 @@ vertesia_client/openapi/models/rendering_template_definition.py
 vertesia_client/openapi/models/rendering_template_definition_ref.py
 vertesia_client/openapi/models/resend_configuration.py
 vertesia_client/openapi/models/resend_configuration_input.py
+vertesia_client/openapi/models/resolve_citations_payload.py
+vertesia_client/openapi/models/resolve_citations_response.py
 vertesia_client/openapi/models/resolve_pending_ask_request.py
 vertesia_client/openapi/models/resolve_pending_ask_response.py
 vertesia_client/openapi/models/resolved_catalog_interaction.py
 vertesia_client/openapi/models/resolved_catalog_interaction_runtime.py
+vertesia_client/openapi/models/resolved_citation.py
 vertesia_client/openapi/models/resolved_environment_info.py
 vertesia_client/openapi/models/resolved_interaction_execution_info.py
 vertesia_client/openapi/models/resolved_runtime_config.py
@@ -1131,6 +1144,9 @@ vertesia_client/openapi/models/s3_multipart_upload_session.py
 vertesia_client/openapi/models/schema_ref.py
 vertesia_client/openapi/models/score_aggregation_types.py
 vertesia_client/openapi/models/search_agent_runs_response.py
+vertesia_client/openapi/models/search_evidence_payload.py
+vertesia_client/openapi/models/search_evidence_response.py
+vertesia_client/openapi/models/search_evidence_response_unavailable_inner.py
 vertesia_client/openapi/models/secret_kind.py
 vertesia_client/openapi/models/secret_record.py
 vertesia_client/openapi/models/semantic_column_type.py

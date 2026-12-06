@@ -167,6 +167,7 @@ __all__ = [
     "AlterTablePayload",
     "AlterTableRenameColumnOperation",
     "AnalyticsAxis",
+    "AnswerCitation",
     "AnswerProcessTaskPayload",
     "AnthropicClaudeOptions",
     "ApiKey",
@@ -245,6 +246,7 @@ __all__ = [
     "AppToolCollection",
     "AppUIConfig",
     "AppUINavItem",
+    "AppVanityNameRecord",
     "AppVersionGitRefType",
     "AppVersionGitSource",
     "AppVersionKind",
@@ -354,6 +356,7 @@ __all__ = [
     "CatalogSearchResult",
     "CatalogTagCount",
     "ChildWorkflowTask",
+    "CitationRequest",
     "Collection",
     "CollectionChildrenUpdatePayload",
     "CollectionChildrenUpdateResult",
@@ -464,6 +467,7 @@ __all__ = [
     "ContentTypeIntakePolicyLocate",
     "ContentTypeIntakePolicyTextConversion",
     "ContentTypeIntakePolicyTextConversionCustom",
+    "ContentTypeIntakePolicyTextLayout",
     "ConversationActivityState",
     "ConversationFile",
     "ConversationState",
@@ -597,6 +601,7 @@ __all__ = [
     "DataTableSemanticType",
     "DataTableSummary",
     "DelegationGrant",
+    "DeleteAppVanityNameResponse",
     "DeleteAppVersionResponse",
     "DeleteByIdResult",
     "DeleteContentObjectExportResponse",
@@ -677,6 +682,11 @@ __all__ = [
     "EventSubscription",
     "EventSubscriptionFilter",
     "EventSubscriptionMutationResponse",
+    "EvidenceBlock",
+    "EvidencePassage",
+    "EvidencePrecision",
+    "EvidenceQuote",
+    "EvidenceUnavailableReason",
     "ExaConfiguration",
     "ExaConfigurationInput",
     "ExchangeAppGithubAuthorizationRequest",
@@ -1118,10 +1128,13 @@ __all__ = [
     "RenderingTemplateDefinitionRef",
     "ResendConfiguration",
     "ResendConfigurationInput",
+    "ResolveCitationsPayload",
+    "ResolveCitationsResponse",
     "ResolvePendingAskRequest",
     "ResolvePendingAskResponse",
     "ResolvedCatalogInteraction",
     "ResolvedCatalogInteractionRuntime",
+    "ResolvedCitation",
     "ResolvedEnvironmentInfo",
     "ResolvedInteractionExecutionInfo",
     "ResolvedRuntimeConfig",
@@ -1153,6 +1166,9 @@ __all__ = [
     "SchemaRef",
     "ScoreAggregationTypes",
     "SearchAgentRunsResponse",
+    "SearchEvidencePayload",
+    "SearchEvidenceResponse",
+    "SearchEvidenceResponseUnavailableInner",
     "SecretKind",
     "SecretRecord",
     "SemanticColumnType",
@@ -1630,6 +1646,7 @@ from vertesia_client.openapi.models.alter_table_operation import AlterTableOpera
 from vertesia_client.openapi.models.alter_table_payload import AlterTablePayload as AlterTablePayload
 from vertesia_client.openapi.models.alter_table_rename_column_operation import AlterTableRenameColumnOperation as AlterTableRenameColumnOperation
 from vertesia_client.openapi.models.analytics_axis import AnalyticsAxis as AnalyticsAxis
+from vertesia_client.openapi.models.answer_citation import AnswerCitation as AnswerCitation
 from vertesia_client.openapi.models.answer_process_task_payload import AnswerProcessTaskPayload as AnswerProcessTaskPayload
 from vertesia_client.openapi.models.anthropic_claude_options import AnthropicClaudeOptions as AnthropicClaudeOptions
 from vertesia_client.openapi.models.api_key import ApiKey as ApiKey
@@ -1708,6 +1725,7 @@ from vertesia_client.openapi.models.app_source_config import AppSourceConfig as 
 from vertesia_client.openapi.models.app_tool_collection import AppToolCollection as AppToolCollection
 from vertesia_client.openapi.models.app_ui_config import AppUIConfig as AppUIConfig
 from vertesia_client.openapi.models.app_ui_nav_item import AppUINavItem as AppUINavItem
+from vertesia_client.openapi.models.app_vanity_name_record import AppVanityNameRecord as AppVanityNameRecord
 from vertesia_client.openapi.models.app_version_git_ref_type import AppVersionGitRefType as AppVersionGitRefType
 from vertesia_client.openapi.models.app_version_git_source import AppVersionGitSource as AppVersionGitSource
 from vertesia_client.openapi.models.app_version_kind import AppVersionKind as AppVersionKind
@@ -1817,6 +1835,7 @@ from vertesia_client.openapi.models.catalog_search_interaction_ref import Catalo
 from vertesia_client.openapi.models.catalog_search_result import CatalogSearchResult as CatalogSearchResult
 from vertesia_client.openapi.models.catalog_tag_count import CatalogTagCount as CatalogTagCount
 from vertesia_client.openapi.models.child_workflow_task import ChildWorkflowTask as ChildWorkflowTask
+from vertesia_client.openapi.models.citation_request import CitationRequest as CitationRequest
 from vertesia_client.openapi.models.collection import Collection as Collection
 from vertesia_client.openapi.models.collection_children_update_payload import CollectionChildrenUpdatePayload as CollectionChildrenUpdatePayload
 from vertesia_client.openapi.models.collection_children_update_result import CollectionChildrenUpdateResult as CollectionChildrenUpdateResult
@@ -1927,6 +1946,7 @@ from vertesia_client.openapi.models.content_type_intake_policy_identification im
 from vertesia_client.openapi.models.content_type_intake_policy_locate import ContentTypeIntakePolicyLocate as ContentTypeIntakePolicyLocate
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion import ContentTypeIntakePolicyTextConversion as ContentTypeIntakePolicyTextConversion
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion_custom import ContentTypeIntakePolicyTextConversionCustom as ContentTypeIntakePolicyTextConversionCustom
+from vertesia_client.openapi.models.content_type_intake_policy_text_layout import ContentTypeIntakePolicyTextLayout as ContentTypeIntakePolicyTextLayout
 from vertesia_client.openapi.models.conversation_activity_state import ConversationActivityState as ConversationActivityState
 from vertesia_client.openapi.models.conversation_file import ConversationFile as ConversationFile
 from vertesia_client.openapi.models.conversation_state import ConversationState as ConversationState
@@ -2060,6 +2080,7 @@ from vertesia_client.openapi.models.data_table_for_ai import DataTableForAI as D
 from vertesia_client.openapi.models.data_table_semantic_type import DataTableSemanticType as DataTableSemanticType
 from vertesia_client.openapi.models.data_table_summary import DataTableSummary as DataTableSummary
 from vertesia_client.openapi.models.delegation_grant import DelegationGrant as DelegationGrant
+from vertesia_client.openapi.models.delete_app_vanity_name_response import DeleteAppVanityNameResponse as DeleteAppVanityNameResponse
 from vertesia_client.openapi.models.delete_app_version_response import DeleteAppVersionResponse as DeleteAppVersionResponse
 from vertesia_client.openapi.models.delete_by_id_result import DeleteByIdResult as DeleteByIdResult
 from vertesia_client.openapi.models.delete_content_object_export_response import DeleteContentObjectExportResponse as DeleteContentObjectExportResponse
@@ -2140,6 +2161,11 @@ from vertesia_client.openapi.models.event_semantic_condition import EventSemanti
 from vertesia_client.openapi.models.event_subscription import EventSubscription as EventSubscription
 from vertesia_client.openapi.models.event_subscription_filter import EventSubscriptionFilter as EventSubscriptionFilter
 from vertesia_client.openapi.models.event_subscription_mutation_response import EventSubscriptionMutationResponse as EventSubscriptionMutationResponse
+from vertesia_client.openapi.models.evidence_block import EvidenceBlock as EvidenceBlock
+from vertesia_client.openapi.models.evidence_passage import EvidencePassage as EvidencePassage
+from vertesia_client.openapi.models.evidence_precision import EvidencePrecision as EvidencePrecision
+from vertesia_client.openapi.models.evidence_quote import EvidenceQuote as EvidenceQuote
+from vertesia_client.openapi.models.evidence_unavailable_reason import EvidenceUnavailableReason as EvidenceUnavailableReason
 from vertesia_client.openapi.models.exa_configuration import ExaConfiguration as ExaConfiguration
 from vertesia_client.openapi.models.exa_configuration_input import ExaConfigurationInput as ExaConfigurationInput
 from vertesia_client.openapi.models.exchange_app_github_authorization_request import ExchangeAppGithubAuthorizationRequest as ExchangeAppGithubAuthorizationRequest
@@ -2581,10 +2607,13 @@ from vertesia_client.openapi.models.rendering_template_definition import Renderi
 from vertesia_client.openapi.models.rendering_template_definition_ref import RenderingTemplateDefinitionRef as RenderingTemplateDefinitionRef
 from vertesia_client.openapi.models.resend_configuration import ResendConfiguration as ResendConfiguration
 from vertesia_client.openapi.models.resend_configuration_input import ResendConfigurationInput as ResendConfigurationInput
+from vertesia_client.openapi.models.resolve_citations_payload import ResolveCitationsPayload as ResolveCitationsPayload
+from vertesia_client.openapi.models.resolve_citations_response import ResolveCitationsResponse as ResolveCitationsResponse
 from vertesia_client.openapi.models.resolve_pending_ask_request import ResolvePendingAskRequest as ResolvePendingAskRequest
 from vertesia_client.openapi.models.resolve_pending_ask_response import ResolvePendingAskResponse as ResolvePendingAskResponse
 from vertesia_client.openapi.models.resolved_catalog_interaction import ResolvedCatalogInteraction as ResolvedCatalogInteraction
 from vertesia_client.openapi.models.resolved_catalog_interaction_runtime import ResolvedCatalogInteractionRuntime as ResolvedCatalogInteractionRuntime
+from vertesia_client.openapi.models.resolved_citation import ResolvedCitation as ResolvedCitation
 from vertesia_client.openapi.models.resolved_environment_info import ResolvedEnvironmentInfo as ResolvedEnvironmentInfo
 from vertesia_client.openapi.models.resolved_interaction_execution_info import ResolvedInteractionExecutionInfo as ResolvedInteractionExecutionInfo
 from vertesia_client.openapi.models.resolved_runtime_config import ResolvedRuntimeConfig as ResolvedRuntimeConfig
@@ -2616,6 +2645,9 @@ from vertesia_client.openapi.models.s3_multipart_upload_session import S3Multipa
 from vertesia_client.openapi.models.schema_ref import SchemaRef as SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes as ScoreAggregationTypes
 from vertesia_client.openapi.models.search_agent_runs_response import SearchAgentRunsResponse as SearchAgentRunsResponse
+from vertesia_client.openapi.models.search_evidence_payload import SearchEvidencePayload as SearchEvidencePayload
+from vertesia_client.openapi.models.search_evidence_response import SearchEvidenceResponse as SearchEvidenceResponse
+from vertesia_client.openapi.models.search_evidence_response_unavailable_inner import SearchEvidenceResponseUnavailableInner as SearchEvidenceResponseUnavailableInner
 from vertesia_client.openapi.models.secret_kind import SecretKind as SecretKind
 from vertesia_client.openapi.models.secret_record import SecretRecord as SecretRecord
 from vertesia_client.openapi.models.semantic_column_type import SemanticColumnType as SemanticColumnType
