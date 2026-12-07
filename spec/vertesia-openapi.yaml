@@ -14206,8 +14206,15 @@ components:
             type: string
             pattern: ^[0-9a-fA-F]{24}$
           description: IDs of groups of the current account to add the user to.
-        federation_identity:
-          $ref: "#/components/schemas/IamFederationIdentity"
+        federation_identities:
+          minItems: 1
+          maxItems: 16
+          type: array
+          items:
+            $ref: "#/components/schemas/IamFederationIdentity"
+          description: Federation identities to bind when the user is created, at most one
+            per connection. Repeating the request with identities already bound
+            to the user returns the user.
       required:
         - email
       additionalProperties: false
@@ -49507,8 +49514,9 @@ paths:
         Project roles are granted separately, through access control entries.
         Requires an account administrator, account provisioning token, or SCIM
         provisioning API key. An administrator session or account provisioning
-        token may also set a federation identity when creating the user. To bind
-        an existing IAM user, use BindIamUserFederationIdentity.
+        token may also set federation identities, at most one per connection,
+        when creating the user. To bind an existing IAM user, use
+        BindIamUserFederationIdentity.
 
 
         **Required permissions:** Any of `account:admin`, `account:user:manage`
@@ -49530,11 +49538,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+        "400":
+          description: Two federation identities name the same connection, or one is
+            malformed or oversized.
         "403":
           description: The address is reserved, or belongs to a user another account
             provisioned.
         "404":
-          description: The federation connection was not found in the current account.
+          description: A federation connection was not found in the current account.
         "409":
           description: Authorization attributes were given for a user who also belongs to
             another account, or the address matches more than one user, or the

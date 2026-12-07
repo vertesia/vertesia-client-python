@@ -37,9 +37,9 @@ class CreateUserPayload(BaseModel):
     compartments: Optional[List[StrictStr]] = Field(default=None, description="Compartments the user belongs to — restricts access to documents in matching compartments")
     email: StrictStr = Field(description="The address the user signs in with. Matched case-insensitively against existing users, so repeating a request returns the same user.")
     groups: Optional[List[Annotated[str, Field(strict=True)]]] = Field(default=None, description="IDs of groups of the current account to add the user to.")
-    federation_identity: Optional[IamFederationIdentity] = None
+    federation_identities: Optional[Annotated[List[IamFederationIdentity], Field()]] = Field(default=None, description="Federation identities to bind when the user is created, at most one per connection. Repeating the request with identities already bound to the user returns the user.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups", "federation_identity"]
+    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups", "federation_identities"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,9 +82,12 @@ class CreateUserPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of federation_identity
-        if self.federation_identity:
-            _dict['federation_identity'] = self.federation_identity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in federation_identities (list)
+        _items = []
+        if self.federation_identities:
+            for _item_federation_identities in self.federation_identities:
+                _items.append(_item_federation_identities.to_dict() if _item_federation_identities is not None else None)
+            _dict['federation_identities'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -110,7 +113,7 @@ class CreateUserPayload(BaseModel):
             "compartments": obj.get("compartments"),
             "email": obj.get("email"),
             "groups": obj.get("groups"),
-            "federation_identity": IamFederationIdentity.from_dict(obj["federation_identity"]) if obj.get("federation_identity") is not None else None
+            "federation_identities": [IamFederationIdentity.from_dict(_item) for _item in obj["federation_identities"]] if obj.get("federation_identities") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
