@@ -23,6 +23,7 @@ from vertesia_client.openapi.models.content_type_intake_policy_extraction import
 from vertesia_client.openapi.models.content_type_intake_policy_identification import ContentTypeIntakePolicyIdentification
 from vertesia_client.openapi.models.content_type_intake_policy_locate import ContentTypeIntakePolicyLocate
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion import ContentTypeIntakePolicyTextConversion
+from vertesia_client.openapi.models.content_type_intake_policy_text_layout import ContentTypeIntakePolicyTextLayout
 from vertesia_client.openapi.models.embedding_type_enabled_map import EmbeddingTypeEnabledMap
 from vertesia_client.openapi.models.intake_media_analysis_overrides import IntakeMediaAnalysisOverrides
 from typing import Optional, Set
@@ -38,13 +39,14 @@ class ContentTypeIntakePolicy(BaseModel):
     identification: Optional[ContentTypeIntakePolicyIdentification] = None
     locate: Optional[ContentTypeIntakePolicyLocate] = None
     text_conversion: Optional[ContentTypeIntakePolicyTextConversion] = None
+    text_layout: Optional[ContentTypeIntakePolicyTextLayout] = None
     extraction: Optional[ContentTypeIntakePolicyExtraction] = None
     rendering_template: Optional[StrictStr] = Field(default=None, description="Handlebars template used to materialize extracted properties into object text.")
     embeddings: Optional[EmbeddingTypeEnabledMap] = Field(default=None, description="Embedding generation switches. Omitted fields inherit type/project policy; project embedding availability remains a hard limit.")
     generate_toc: Optional[StrictBool] = Field(default=None, description="Whether intake should generate a table of contents for matching documents.")
     default_view: Optional[StrictStr] = Field(default=None, description="Preferred first view for objects of this type.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["media_analysis", "mode", "identification", "locate", "text_conversion", "extraction", "rendering_template", "embeddings", "generate_toc", "default_view"]
+    __properties: ClassVar[List[str]] = ["media_analysis", "mode", "identification", "locate", "text_conversion", "text_layout", "extraction", "rendering_template", "embeddings", "generate_toc", "default_view"]
 
     @field_validator('mode')
     def mode_validate_enum(cls, value):
@@ -115,6 +117,9 @@ class ContentTypeIntakePolicy(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of text_conversion
         if self.text_conversion:
             _dict['text_conversion'] = self.text_conversion.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of text_layout
+        if self.text_layout:
+            _dict['text_layout'] = self.text_layout.to_dict()
         # override the default output from pydantic by calling `to_dict()` of extraction
         if self.extraction:
             _dict['extraction'] = self.extraction.to_dict()
@@ -143,6 +148,7 @@ class ContentTypeIntakePolicy(BaseModel):
             "identification": ContentTypeIntakePolicyIdentification.from_dict(obj["identification"]) if obj.get("identification") is not None else None,
             "locate": ContentTypeIntakePolicyLocate.from_dict(obj["locate"]) if obj.get("locate") is not None else None,
             "text_conversion": ContentTypeIntakePolicyTextConversion.from_dict(obj["text_conversion"]) if obj.get("text_conversion") is not None else None,
+            "text_layout": ContentTypeIntakePolicyTextLayout.from_dict(obj["text_layout"]) if obj.get("text_layout") is not None else None,
             "extraction": ContentTypeIntakePolicyExtraction.from_dict(obj["extraction"]) if obj.get("extraction") is not None else None,
             "rendering_template": obj.get("rendering_template"),
             "embeddings": EmbeddingTypeEnabledMap.from_dict(obj["embeddings"]) if obj.get("embeddings") is not None else None,
