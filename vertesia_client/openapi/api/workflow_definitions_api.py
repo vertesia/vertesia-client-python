@@ -63,7 +63,7 @@ class WorkflowDefinitionsApi:
     ) -> DSLWorkflowDefinitionResponse:
         """(Deprecated) Create a workflow definition
 
-        Workflow definitions are deprecated. Creates a new DSL workflow definition or updates an existing one through the legacy upsert path.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be created or changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -103,6 +103,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -137,7 +138,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[DSLWorkflowDefinitionResponse]:
         """(Deprecated) Create a workflow definition
 
-        Workflow definitions are deprecated. Creates a new DSL workflow definition or updates an existing one through the legacy upsert path.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be created or changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -177,6 +178,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -211,7 +213,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """(Deprecated) Create a workflow definition
 
-        Workflow definitions are deprecated. Creates a new DSL workflow definition or updates an existing one through the legacy upsert path.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be created or changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -251,6 +253,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -1474,7 +1477,7 @@ class WorkflowDefinitionsApi:
     ) -> DSLWorkflowDefinitionResponse:
         """(Deprecated) Update a workflow definition
 
-        Workflow definitions are deprecated. Updates an existing DSL workflow definition.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param workflow_id: (required)
         :type workflow_id: str
@@ -1517,7 +1520,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
-            '409': None,
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -1553,7 +1556,7 @@ class WorkflowDefinitionsApi:
     ) -> ApiResponse[DSLWorkflowDefinitionResponse]:
         """(Deprecated) Update a workflow definition
 
-        Workflow definitions are deprecated. Updates an existing DSL workflow definition.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param workflow_id: (required)
         :type workflow_id: str
@@ -1596,7 +1599,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
-            '409': None,
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -1632,7 +1635,7 @@ class WorkflowDefinitionsApi:
     ) -> RESTResponseType:
         """(Deprecated) Update a workflow definition
 
-        Workflow definitions are deprecated. Updates an existing DSL workflow definition.  **Required permissions:** `workflow:admin`
+        Workflow definitions are deprecated and can no longer be changed: this operation always fails with 410 Gone.  **Required permissions:** `workflow:admin`
 
         :param workflow_id: (required)
         :type workflow_id: str
@@ -1675,7 +1678,7 @@ class WorkflowDefinitionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DSLWorkflowDefinitionResponse",
-            '409': None,
+            '410': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }

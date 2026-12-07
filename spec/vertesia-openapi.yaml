@@ -70672,8 +70672,8 @@ paths:
         - Workflow Definitions
       summary: Create a workflow definition
       description: >-
-        Workflow definitions are deprecated. Creates a new DSL workflow
-        definition or updates an existing one through the legacy upsert path.
+        Workflow definitions are deprecated and can no longer be created or
+        changed: this operation always fails with 410 Gone.
 
 
         **Required permissions:** `workflow:admin`
@@ -70690,6 +70690,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DSLWorkflowDefinitionResponse"
+        "410":
+          description: Workflow definitions are deprecated and can no longer be created or
+            changed.
         "500":
           description: Internal server error.
           content:
@@ -71899,8 +71902,8 @@ paths:
         - Workflow Definitions
       summary: Update a workflow definition
       description: >-
-        Workflow definitions are deprecated. Updates an existing DSL workflow
-        definition.
+        Workflow definitions are deprecated and can no longer be changed: this
+        operation always fails with 410 Gone.
 
 
         **Required permissions:** `workflow:admin`
@@ -71922,8 +71925,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DSLWorkflowDefinitionResponse"
-        "409":
-          description: The workflow definition was changed after the caller read it.
+        "410":
+          description: Workflow definitions are deprecated and can no longer be changed.
         "500":
           description: Internal server error.
           content:
