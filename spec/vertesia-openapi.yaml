@@ -17817,6 +17817,64 @@ components:
       required:
         - model_id
       additionalProperties: false
+    EnvironmentSpendLimitPayload:
+      type: object
+      properties:
+        monthly_limit_usd:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1000000
+          description: The most the environment may spend in a calendar month (UTC), in US
+            dollars.
+      required:
+        - monthly_limit_usd
+      additionalProperties: false
+      description: Set the account's monthly spend limit.
+    EnvironmentSpendLimitReason:
+      type: string
+      enum:
+        - monthly
+        - vertesia
+        - expired
+      description: "Which limit stops inference: `monthly`, the limit set by the
+        account; `vertesia`, the limit Vertesia set on a managed environment;
+        `expired`, the end date of that limit."
+    EnvironmentSpendStatus:
+      type: object
+      properties:
+        environment_id:
+          type: string
+        month:
+          type: string
+          description: The current calendar month, `YYYY-MM` (UTC).
+        month_spent_usd:
+          type: number
+          description: "Spend this month since a limit was first set: provider-reported
+            cost, else an estimate at list price."
+        monthly_limit_usd:
+          type: number
+          description: The monthly limit, when one is set.
+        vertesia_limit:
+          $ref: "#/components/schemas/EnvironmentVertesiaSpendLimit"
+        unpriced_calls:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Calls whose cost could not be measured, for example a call that
+            failed mid-generation.
+        limit_reached:
+          type: boolean
+          description: True when inference on the environment is refused.
+        reached_limit:
+          $ref: "#/components/schemas/EnvironmentSpendLimitReason"
+      required:
+        - environment_id
+        - month
+        - month_spent_usd
+        - unpriced_calls
+        - limit_reached
+      additionalProperties: false
+      description: Spend and limits of an environment.
     EnvironmentTokenRequest:
       type: object
       properties:
@@ -17848,6 +17906,24 @@ components:
         - project_id
         - type
       additionalProperties: false
+    EnvironmentVertesiaSpendLimit:
+      type: object
+      properties:
+        limit_usd:
+          type: number
+          description: The most Vertesia lets the environment spend, in US dollars.
+        spent_usd:
+          type: number
+          description: What the environment spent against that limit.
+        expires_at:
+          type: string
+          format: date-time
+          description: When inference stops whatever the spend.
+      required:
+        - limit_usd
+        - spent_usd
+      additionalProperties: false
+      description: A limit Vertesia set on a managed environment.
     ErrorResponse:
       type: object
       description: Standard JSON error response returned by the server error handler.
@@ -41845,6 +41921,209 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/ExecutionEnvironmentCreatePayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /environments/{envId}/spend:
+    get:
+      operationId: GetEnvironmentSpend
+      tags:
+        - Environments
+      summary: Get an environment's spend and spend limits
+      description: >-
+        Spend this month, counted from the moment a limit first applied to the
+        environment: each call's cost as the provider reported it, else its
+        estimate at list price. Calls with neither are counted in
+        `unpriced_calls`. Also returns the monthly limit set by the account and
+        any limit Vertesia set on a managed environment. Inference is refused
+        with HTTP 402 (`inference_spend_limit_reached`) once one is reached.
+
+
+        **Required permissions:** Any of `environment:admin`, `billing:read`,
+        `account:billing`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - environment:admin
+      parameters:
+        - name: envId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Spend and limits.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvironmentSpendStatus"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - environment:admin
+        - billing:read
+        - account:billing
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/environments.ts
+        className: EnvironmentResource
+        methodName: getSpend
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /environments/{envId}/spend-limit:
+    put:
+      operationId: SetEnvironmentSpendLimit
+      tags:
+        - Environments
+      summary: Set an environment's monthly spend limit
+      description: >-
+        Inference on the environment is refused with HTTP 402
+        (`inference_spend_limit_reached`) once its estimated spend in the
+        calendar month (UTC) reaches the limit. Spend is counted from the moment
+        a limit first applies. On a limited environment, models without a known
+        price and batch embedding jobs are refused, since their cost could not
+        be counted. Also allowed on a managed environment.
+
+
+        **Required permissions:** `environment:admin`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - environment:admin
+      parameters:
+        - name: envId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Spend and limits after the change.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvironmentSpendStatus"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - environment:admin
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/environments.ts
+        className: EnvironmentResource
+        methodName: setSpendLimit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnvironmentSpendLimitPayload"
+    delete:
+      operationId: RemoveEnvironmentSpendLimit
+      tags:
+        - Environments
+      summary: Remove an environment's monthly spend limit
+      description: |-
+        A limit Vertesia set on a managed environment stays.
+
+        **Required permissions:** `environment:admin`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - environment:admin
+      parameters:
+        - name: envId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Spend and limits after the change.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnvironmentSpendStatus"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - environment:admin
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/environments.ts
+        className: EnvironmentResource
+        methodName: removeSpendLimit
     parameters:
       - name: x-api-version
         in: header

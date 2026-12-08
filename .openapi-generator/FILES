@@ -626,7 +626,11 @@ vertesia_client/openapi/models/embeddings_status_response.py
 vertesia_client/openapi/models/embeddings_status_response_vector_index.py
 vertesia_client/openapi/models/embeddings_token_usage.py
 vertesia_client/openapi/models/enable_environment_model_payload.py
+vertesia_client/openapi/models/environment_spend_limit_payload.py
+vertesia_client/openapi/models/environment_spend_limit_reason.py
+vertesia_client/openapi/models/environment_spend_status.py
 vertesia_client/openapi/models/environment_token_request.py
+vertesia_client/openapi/models/environment_vertesia_spend_limit.py
 vertesia_client/openapi/models/error_response.py
 vertesia_client/openapi/models/evaluation_gate_reason.py
 vertesia_client/openapi/models/evaluation_outcome.py
