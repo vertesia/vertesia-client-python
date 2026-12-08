@@ -4651,7 +4651,7 @@ class InteractionsApi:
     ) -> CatalogSearchResult:
         """List app catalog agents
 
-        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents.  **Required permissions:** `interaction:read`
+        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -4744,7 +4744,7 @@ class InteractionsApi:
     ) -> ApiResponse[CatalogSearchResult]:
         """List app catalog agents
 
-        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents.  **Required permissions:** `interaction:read`
+        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -4837,7 +4837,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """List app catalog agents
 
-        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents.  **Required permissions:** `interaction:read`
+        Searches the agents provided by an app, which is asked for its interactions. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -5022,7 +5022,7 @@ class InteractionsApi:
     ) -> CatalogSearchResult:
         """List app catalog calls
 
-        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -5123,7 +5123,7 @@ class InteractionsApi:
     ) -> ApiResponse[CatalogSearchResult]:
         """List app catalog calls
 
-        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -5224,7 +5224,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """List app catalog calls
 
-        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the calls provided by an app, which is asked for its interactions. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param app_name: (required)
         :type app_name: str
@@ -6164,7 +6164,7 @@ class InteractionsApi:
     ) -> CatalogSearchResult:
         """List system catalog agents
 
-        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `a2a` option of an agent is the one its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
+        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -6253,7 +6253,7 @@ class InteractionsApi:
     ) -> ApiResponse[CatalogSearchResult]:
         """List system catalog agents
 
-        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `a2a` option of an agent is the one its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
+        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -6342,7 +6342,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """List system catalog agents
 
-        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `a2a` option of an agent is the one its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
+        Searches the system agents, which are defined in code by the platform. Agents are the interactions configured with `agent_runner_options.is_agent`. Returns the matching agents with their tag counts and total. `model` and `prompt` only match stored agents. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -6520,7 +6520,7 @@ class InteractionsApi:
     ) -> CatalogSearchResult:
         """List system catalog calls
 
-        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -6617,7 +6617,7 @@ class InteractionsApi:
     ) -> ApiResponse[CatalogSearchResult]:
         """List system catalog calls
 
-        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -6714,7 +6714,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """List system catalog calls
 
-        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls.  **Required permissions:** `interaction:read`
+        Searches the system calls, which are defined in code by the platform. Calls are the interactions that are not agents: basic, tool and skill calls. Returns the matching calls with their tag counts and total. `model` and `prompt` only match stored calls. The `inference_profile`, `agent_runner_options.budget` and `agent_runner_options.a2a` of an interaction are the ones its definition sets, overridden by the interaction configuration of the project.  **Required permissions:** `interaction:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
