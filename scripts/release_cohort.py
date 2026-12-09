@@ -42,6 +42,7 @@ def validate(tag, lang, ref):
     expected = os.environ.get("SOURCE_SHA") or source
     if not re.fullmatch(r"[0-9a-f]{40}", expected) or source != expected:
         raise ValueError("Checkout does not match the immutable source commit")
+    check_on_branch(source, ref, os.environ.get("GITHUB_SHA"))
     spec_version = json.loads(Path("spec/vertesia-openapi.json").read_text())["info"]["version"]
     if spec_version != tag[1:]:
         raise ValueError("Release tag must match the exact synchronized OpenAPI version")
@@ -64,6 +65,15 @@ def validate(tag, lang, ref):
             raise ValueError("pom.xml has the wrong source version")
     check_tag(tag, source)
     return {"tag": tag, "package_version": version, "source_sha": source}
+
+
+def check_on_branch(source, ref, dispatched=None):
+    # The workflow is dispatched on a branch, so the source it builds and publishes must already be on that branch:
+    # a commit from any other branch would publish unreviewed code. In Actions, compare with the revision the
+    # workflow was dispatched at (GITHUB_SHA), which can't move, rather than the branch tip fetched later.
+    target = dispatched or f"refs/remotes/origin/{ref}"
+    if run("git", "merge-base", "--is-ancestor", source, target, check=False).returncode != 0:
+        raise ValueError(f"Source commit {source} is not on {ref}")
 
 
 def check_tag(tag, source):

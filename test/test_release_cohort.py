@@ -52,6 +52,35 @@ class ReleaseCohortTest(unittest.TestCase):
             "1.6.0-alpha.20261021.123456Z",
         )
 
+    def test_release_workflow_runs_its_own_release_script(self):
+        # The source being released must not supply the script that decides whether and where it is released.
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "release.yaml").read_text()
+        calls = [
+            line
+            for line in workflow.splitlines()
+            if "python" in line and "release_cohort.py" in line and "unittest" not in line
+        ]
+        self.assertTrue(calls)
+        for line in calls:
+            self.assertIn('"$RELEASE_TOOLS/release_cohort.py"', line)
+
+    def test_source_must_be_on_the_dispatched_branch(self):
+        module.run("git", "update-ref", "refs/remotes/origin/main", self.source)
+        module.check_on_branch(self.source, "main")
+        module.run("git", "checkout", "-qb", "unreviewed")
+        Path("source.txt").write_text("changed")
+        module.run("git", "commit", "-qam", "Unreviewed")
+        unreviewed = module.run("git", "rev-parse", "HEAD").stdout.strip()
+        with self.assertRaisesRegex(ValueError, "is not on main"):
+            module.check_on_branch(unreviewed, "main")
+        with self.assertRaisesRegex(ValueError, "is not on release/1.7"):
+            module.check_on_branch(self.source, "release/1.7")
+        # The branch moving on after dispatch doesn't admit a commit that wasn't on the dispatched revision.
+        module.run("git", "update-ref", "refs/remotes/origin/main", unreviewed)
+        module.check_on_branch(self.source, "main", dispatched=self.source)
+        with self.assertRaisesRegex(ValueError, "is not on main"):
+            module.check_on_branch(unreviewed, "main", dispatched=self.source)
+
     def test_existing_tag_can_be_resumed_but_never_repointed(self):
         self.assertFalse(module.check_tag("v1.6.0", self.source))
         module.run("git", "tag", "v1.6.0")
