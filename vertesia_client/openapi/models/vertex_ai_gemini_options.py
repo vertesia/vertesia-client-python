@@ -52,11 +52,15 @@ class VertexAIGeminiOptions(BaseModel):
     transcription_vocabulary: Optional[List[StrictStr]] = None
     image_aspect_ratio: Optional[StrictStr] = None
     image_size: Optional[StrictStr] = None
+    image_width: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Custom output width in pixels. Set together with image_height.")
+    image_height: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Custom output height in pixels. Set together with image_width.")
+    image_background: Optional[StrictStr] = None
+    image_task: Optional[StrictStr] = None
     person_generation: Optional[StrictStr] = None
     prominent_people: Optional[StrictStr] = None
     output_mime_type: Optional[StrictStr] = None
     output_compression_quality: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["_option_id", "max_tokens", "temperature", "top_p", "top_k", "stop_sequence", "presence_penalty", "frequency_penalty", "seed", "effort", "include_thoughts", "thinking_budget_tokens", "thinking_level", "service_tier", "flex", "speech_voice", "speech_language", "transcription_language_codes", "transcription_diarization", "transcription_word_timestamps", "transcription_vocabulary", "image_aspect_ratio", "image_size", "person_generation", "prominent_people", "output_mime_type", "output_compression_quality"]
+    __properties: ClassVar[List[str]] = ["_option_id", "max_tokens", "temperature", "top_p", "top_k", "stop_sequence", "presence_penalty", "frequency_penalty", "seed", "effort", "include_thoughts", "thinking_budget_tokens", "thinking_level", "service_tier", "flex", "speech_voice", "speech_language", "transcription_language_codes", "transcription_diarization", "transcription_word_timestamps", "transcription_vocabulary", "image_aspect_ratio", "image_size", "image_width", "image_height", "image_background", "image_task", "person_generation", "prominent_people", "output_mime_type", "output_compression_quality"]
 
     @field_validator('option_id')
     def option_id_validate_enum(cls, value):
@@ -83,6 +87,22 @@ class VertexAIGeminiOptions(BaseModel):
 
     @field_validator('image_size')
     def image_size_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
+
+    @field_validator('image_background')
+    def image_background_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
+
+    @field_validator('image_task')
+    def image_task_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
@@ -187,6 +207,10 @@ class VertexAIGeminiOptions(BaseModel):
             "transcription_vocabulary": obj.get("transcription_vocabulary"),
             "image_aspect_ratio": obj.get("image_aspect_ratio"),
             "image_size": obj.get("image_size"),
+            "image_width": obj.get("image_width"),
+            "image_height": obj.get("image_height"),
+            "image_background": obj.get("image_background"),
+            "image_task": obj.get("image_task"),
             "person_generation": obj.get("person_generation"),
             "prominent_people": obj.get("prominent_people"),
             "output_mime_type": obj.get("output_mime_type"),
