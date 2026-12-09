@@ -65371,7 +65371,7 @@
           "Users"
         ],
         "summary": "Add a user to the current account",
-        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator, account provisioning token, or SCIM provisioning API key. An administrator session or account provisioning token may also set federation identities, at most one per connection, when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`",
+        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key. An administrator session may also set federation identities, at most one per connection, when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`",
         "security": [
           {
             "bearerAuth": []
@@ -65839,7 +65839,7 @@
           "Users"
         ],
         "summary": "Bind a federation identity to an IAM-provisioned user",
-        "description": "Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator or an account provisioning token can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.\n\n**Required permissions:** `account:admin`",
+        "description": "Binds the signed IDP claim value for a federation connection to an IAM user provisioned by the current account. An organization administrator can bind it. An administrator session may set previous_external_id to correct a binding if its current value still matches. Repeating the same binding returns the user.\n\n**Required permissions:** `account:admin`",
         "security": [
           {
             "bearerAuth": []
@@ -73245,7 +73245,7 @@
           "OIDC Federation"
         ],
         "summary": "Create an OIDC federation connection",
-        "description": "Organization administrator sessions require `account:admin`. An account provisioning token can also create a connection in the account it was issued for. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.\n\n**Required permissions:** `account:admin`",
+        "description": "Organization administrator sessions require `account:admin`. Repeating the same provisioning policy returns the original connection. GitHub Actions, GitLab.com and Google issuers require a recognized immutable signed tenant or application binding in required_claims, such as repository_id, namespace_id or azp.\n\n**Required permissions:** `account:admin`",
         "security": [
           {
             "bearerAuth": []
