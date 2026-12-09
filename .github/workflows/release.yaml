@@ -50,12 +50,20 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Use the release script of this workflow's revision
+        # The source commit can be older than this workflow, or come from anyone who can dispatch it, so its own
+        # copy of the script must not decide whether and where it is released. The checkout holds every branch.
+        run: |
+          tools="$RUNNER_TEMP/release-tools/scripts"
+          mkdir -p "$tools"
+          git show "${GITHUB_SHA}:scripts/release_cohort.py" > "$tools/release_cohort.py"
+          echo "RELEASE_TOOLS=$tools" >> "$GITHUB_ENV"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
       - name: Validate synchronized source
-        run: python scripts/release_cohort.py validate --lang python
+        run: python "$RELEASE_TOOLS/release_cohort.py" validate --lang python
       - name: Install package
         run: python -m pip install -e ".[dev]"
       - name: Apply generation patches
@@ -66,7 +74,7 @@ jobs:
           python -m ruff format --check .
           python -m unittest discover -s test
       - name: Stamp unique artifact version
-        run: python scripts/release_cohort.py stamp --lang python
+        run: python "$RELEASE_TOOLS/release_cohort.py" stamp --lang python
       - name: Build distributions
         run: |
           python -m build
@@ -92,13 +100,21 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Use the release script of this workflow's revision
+        # The source commit can be older than this workflow, or come from anyone who can dispatch it, so its own
+        # copy of the script must not decide whether and where it is released. The checkout holds every branch.
+        run: |
+          tools="$RUNNER_TEMP/release-tools/scripts"
+          mkdir -p "$tools"
+          git show "${GITHUB_SHA}:scripts/release_cohort.py" > "$tools/release_cohort.py"
+          echo "RELEASE_TOOLS=$tools" >> "$GITHUB_ENV"
       - name: Check prior publication
         id: registry
-        run: python3 scripts/release_cohort.py registry --lang python
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" registry --lang python
       - name: Create immutable source tag
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/release_cohort.py tag --lang python
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" tag --lang python
 
   publish-pypi:
     name: Publish PyPI
@@ -134,6 +150,14 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Use the release script of this workflow's revision
+        # The source commit can be older than this workflow, or come from anyone who can dispatch it, so its own
+        # copy of the script must not decide whether and where it is released. The checkout holds every branch.
+        run: |
+          tools="$RUNNER_TEMP/release-tools/scripts"
+          mkdir -p "$tools"
+          git show "${GITHUB_SHA}:scripts/release_cohort.py" > "$tools/release_cohort.py"
+          echo "RELEASE_TOOLS=$tools" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: python-distributions
@@ -141,4 +165,4 @@ jobs:
       - name: Create or resume GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/release_cohort.py release --lang python
+        run: python3 "$RELEASE_TOOLS/release_cohort.py" release --lang python
