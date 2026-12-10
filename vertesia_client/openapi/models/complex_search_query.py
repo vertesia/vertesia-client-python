@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.dynamic_scaling_types import DynamicScalingTypes
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes
+from vertesia_client.openapi.models.search_diversity import SearchDiversity
 from vertesia_client.openapi.models.vector_search_query import VectorSearchQuery
 from typing import Optional, Set
 from typing_extensions import Self
@@ -52,8 +53,9 @@ class ComplexSearchQuery(BaseModel):
     dynamic_scaling: Optional[DynamicScalingTypes] = Field(default=None, description="dynamicScaling rescales the weights when a particular search type is not present in the results, per object. e.g. Weights of 5,3,2 will be treated as 0,3,2 if the first search type is not present in the results. Ignored when scoreAggregation is 'smart' Default is 'on'")
     score_aggregation: Optional[ScoreAggregationTypes] = Field(default=None, description="rrf: Reciprocal Rank Fusion rsf: Reciprocal Score Fusion smart: Our own algorithm (default and recommended)")
     match: Optional[Dict[str, Any]] = None
+    diversity: Optional[SearchDiversity] = Field(default=None, description="Diversify the results. Applies only with `vector`; ignored otherwise.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "status", "limit", "offset", "id", "ids", "createdFrom", "createdTo", "updatedFrom", "updatedTo", "location", "parent", "type", "types", "all_revisions", "from_root", "vector", "full_text", "weights", "dynamic_scaling", "score_aggregation", "match"]
+    __properties: ClassVar[List[str]] = ["name", "status", "limit", "offset", "id", "ids", "createdFrom", "createdTo", "updatedFrom", "updatedTo", "location", "parent", "type", "types", "all_revisions", "from_root", "vector", "full_text", "weights", "dynamic_scaling", "score_aggregation", "match", "diversity"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +101,9 @@ class ComplexSearchQuery(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of vector
         if self.vector:
             _dict['vector'] = self.vector.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of diversity
+        if self.diversity:
+            _dict['diversity'] = self.diversity.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -142,7 +147,8 @@ class ComplexSearchQuery(BaseModel):
             "weights": obj.get("weights"),
             "dynamic_scaling": obj.get("dynamic_scaling"),
             "score_aggregation": obj.get("score_aggregation"),
-            "match": obj.get("match")
+            "match": obj.get("match"),
+            "diversity": SearchDiversity.from_dict(obj["diversity"]) if obj.get("diversity") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

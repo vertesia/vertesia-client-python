@@ -50,6 +50,7 @@ class VertexAIGeminiOptions(BaseModel):
     transcription_diarization: Optional[StrictBool] = None
     transcription_word_timestamps: Optional[StrictBool] = None
     transcription_vocabulary: Optional[List[StrictStr]] = None
+    media_resolution: Optional[StrictStr] = Field(default=None, description="Resolution at which input images, video frames and PDF pages are read. Higher levels use more input tokens. ultra_high applies to images; other media are read at high.")
     image_aspect_ratio: Optional[StrictStr] = None
     image_size: Optional[StrictStr] = None
     image_width: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Custom output width in pixels. Set together with image_height.")
@@ -60,7 +61,7 @@ class VertexAIGeminiOptions(BaseModel):
     prominent_people: Optional[StrictStr] = None
     output_mime_type: Optional[StrictStr] = None
     output_compression_quality: Optional[Union[StrictFloat, StrictInt]] = None
-    __properties: ClassVar[List[str]] = ["_option_id", "max_tokens", "temperature", "top_p", "top_k", "stop_sequence", "presence_penalty", "frequency_penalty", "seed", "effort", "include_thoughts", "thinking_budget_tokens", "thinking_level", "service_tier", "flex", "speech_voice", "speech_language", "transcription_language_codes", "transcription_diarization", "transcription_word_timestamps", "transcription_vocabulary", "image_aspect_ratio", "image_size", "image_width", "image_height", "image_background", "image_task", "person_generation", "prominent_people", "output_mime_type", "output_compression_quality"]
+    __properties: ClassVar[List[str]] = ["_option_id", "max_tokens", "temperature", "top_p", "top_k", "stop_sequence", "presence_penalty", "frequency_penalty", "seed", "effort", "include_thoughts", "thinking_budget_tokens", "thinking_level", "service_tier", "flex", "speech_voice", "speech_language", "transcription_language_codes", "transcription_diarization", "transcription_word_timestamps", "transcription_vocabulary", "media_resolution", "image_aspect_ratio", "image_size", "image_width", "image_height", "image_background", "image_task", "person_generation", "prominent_people", "output_mime_type", "output_compression_quality"]
 
     @field_validator('option_id')
     def option_id_validate_enum(cls, value):
@@ -71,6 +72,14 @@ class VertexAIGeminiOptions(BaseModel):
 
     @field_validator('effort')
     def effort_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
+
+    @field_validator('media_resolution')
+    def media_resolution_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
@@ -205,6 +214,7 @@ class VertexAIGeminiOptions(BaseModel):
             "transcription_diarization": obj.get("transcription_diarization"),
             "transcription_word_timestamps": obj.get("transcription_word_timestamps"),
             "transcription_vocabulary": obj.get("transcription_vocabulary"),
+            "media_resolution": obj.get("media_resolution"),
             "image_aspect_ratio": obj.get("image_aspect_ratio"),
             "image_size": obj.get("image_size"),
             "image_width": obj.get("image_width"),

@@ -1171,6 +1171,7 @@ __all__ = [
     "SchemaRef",
     "ScoreAggregationTypes",
     "SearchAgentRunsResponse",
+    "SearchDiversity",
     "SearchEvidencePayload",
     "SearchEvidenceResponse",
     "SearchEvidenceResponseUnavailableInner",
@@ -2655,6 +2656,7 @@ from vertesia_client.openapi.models.s3_multipart_upload_session import S3Multipa
 from vertesia_client.openapi.models.schema_ref import SchemaRef as SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes as ScoreAggregationTypes
 from vertesia_client.openapi.models.search_agent_runs_response import SearchAgentRunsResponse as SearchAgentRunsResponse
+from vertesia_client.openapi.models.search_diversity import SearchDiversity as SearchDiversity
 from vertesia_client.openapi.models.search_evidence_payload import SearchEvidencePayload as SearchEvidencePayload
 from vertesia_client.openapi.models.search_evidence_response import SearchEvidenceResponse as SearchEvidenceResponse
 from vertesia_client.openapi.models.search_evidence_response_unavailable_inner import SearchEvidenceResponseUnavailableInner as SearchEvidenceResponseUnavailableInner

@@ -1105,6 +1105,7 @@ from vertesia_client.openapi.models.s3_multipart_upload_session import S3Multipa
 from vertesia_client.openapi.models.schema_ref import SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes
 from vertesia_client.openapi.models.search_agent_runs_response import SearchAgentRunsResponse
+from vertesia_client.openapi.models.search_diversity import SearchDiversity
 from vertesia_client.openapi.models.search_evidence_payload import SearchEvidencePayload
 from vertesia_client.openapi.models.search_evidence_response import SearchEvidenceResponse
 from vertesia_client.openapi.models.search_evidence_response_unavailable_inner import SearchEvidenceResponseUnavailableInner

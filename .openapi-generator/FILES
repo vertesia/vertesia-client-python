@@ -1149,6 +1149,7 @@ vertesia_client/openapi/models/s3_multipart_upload_session.py
 vertesia_client/openapi/models/schema_ref.py
 vertesia_client/openapi/models/score_aggregation_types.py
 vertesia_client/openapi/models/search_agent_runs_response.py
+vertesia_client/openapi/models/search_diversity.py
 vertesia_client/openapi/models/search_evidence_payload.py
 vertesia_client/openapi/models/search_evidence_response.py
 vertesia_client/openapi/models/search_evidence_response_unavailable_inner.py
