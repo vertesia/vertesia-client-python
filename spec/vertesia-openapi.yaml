@@ -12909,6 +12909,37 @@ components:
         - output_tokens
         - calls
       additionalProperties: false
+    CostUsedPricingResponse:
+      type: object
+      properties:
+        pricing:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelPricing"
+          description: "The rates the calls of the window were priced with: those recorded
+            on the calls at run time, the latest set for each model, provider,
+            service tier and long-context threshold, then the catalog rates of
+            the models with calls that recorded none. The same list as `pricing`
+            in the cost analytics response for the window, in no set order: a
+            long-context rate carries the `min_prompt_tokens` it applies from."
+        query_range:
+          type: object
+          properties:
+            from:
+              type: string
+            to:
+              type: string
+          required:
+            - from
+            - to
+          additionalProperties: false
+        cached:
+          type: boolean
+      required:
+        - pricing
+        - query_range
+        - cached
+      additionalProperties: false
     CountResult:
       type: object
       properties:
@@ -24277,11 +24308,12 @@ components:
           type: string
         model:
           type: string
+          description: Model to use. When absent, runs use the environment's default model.
       required:
         - environment
-        - model
       additionalProperties: false
-      description: Environment and model pair for a default configuration.
+      description: Environment and model pair for a default configuration. A missing
+        model means the environment's default model.
     ModelOptions:
       anyOf:
         - $ref: "#/components/schemas/TextFallbackOptions"
@@ -64501,6 +64533,96 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/CostAnalyticsQuery"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /cost/used-pricing:
+    get:
+      operationId: GetCostUsedPricing
+      tags:
+        - Costs
+      summary: List the rates used to price the project calls
+      description: >-
+        Lists the rates the current project's calls over the window were priced
+        with: the rates recorded on the calls at run time, and the catalog rates
+        of the models with calls that recorded none. The same list as `pricing`
+        in the cost analytics response for the window, at a fraction of its
+        cost.
+
+
+        **Required permissions:** `billing:read`
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - number
+            minimum: -62135596800000
+            maximum: 253402300799999
+            description: Start time (ISO string or epoch ms)
+          description: Start time (ISO string or epoch ms)
+        - name: to
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - number
+            minimum: -62135596800000
+            maximum: 253402300799999
+            description: End time (ISO string or epoch ms)
+          description: End time (ISO string or epoch ms)
+      responses:
+        "200":
+          description: The rates used to price the calls of the window.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CostUsedPricingResponse"
+        "400":
+          description: The time range cannot be read, or is longer than the maximum window.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        "503":
+          description: Cost analytics is not available on this deployment, or its model
+            pricing is not synced yet.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - billing:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/cost.ts
+        className: CostResource
+        methodName: getUsedPricing
     parameters:
       - name: x-api-version
         in: header

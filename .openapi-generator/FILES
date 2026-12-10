@@ -467,6 +467,7 @@ vertesia_client/openapi/models/cost_run_price_query_to.py
 vertesia_client/openapi/models/cost_run_price_response.py
 vertesia_client/openapi/models/cost_summary.py
 vertesia_client/openapi/models/cost_time_series_point.py
+vertesia_client/openapi/models/cost_used_pricing_response.py
 vertesia_client/openapi/models/count_result.py
 vertesia_client/openapi/models/create_account_api_key_payload.py
 vertesia_client/openapi/models/create_agent_run_payload.py
@@ -722,12 +723,12 @@ vertesia_client/openapi/models/gcs_resumable_upload_session.py
 vertesia_client/openapi/models/generate_test_data_payload.py
 vertesia_client/openapi/models/generation_run_metadata.py
 vertesia_client/openapi/models/generic_command_response.py
+vertesia_client/openapi/models/get_cost_used_pricing_from_parameter.py
+vertesia_client/openapi/models/get_cost_used_pricing_to_parameter.py
 vertesia_client/openapi/models/get_file_url_payload.py
 vertesia_client/openapi/models/get_file_url_response.py
 vertesia_client/openapi/models/get_intake_cost_summary_from_parameter.py
 vertesia_client/openapi/models/get_intake_cost_summary_to_parameter.py
-vertesia_client/openapi/models/get_model_prices_from_parameter.py
-vertesia_client/openapi/models/get_model_prices_to_parameter.py
 vertesia_client/openapi/models/get_rendition_response.py
 vertesia_client/openapi/models/get_upload_part_urls_payload.py
 vertesia_client/openapi/models/get_upload_url_payload.py

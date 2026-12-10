@@ -17,18 +17,18 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ModelDefault(BaseModel):
     """
-    Environment and model pair for a default configuration.
+    Environment and model pair for a default configuration. A missing model means the environment's default model.
     """ # noqa: E501
     environment: StrictStr
-    model: StrictStr
+    model: Optional[StrictStr] = Field(default=None, description="Model to use. When absent, runs use the environment's default model.")
     __properties: ClassVar[List[str]] = ["environment", "model"]
 
     model_config = ConfigDict(

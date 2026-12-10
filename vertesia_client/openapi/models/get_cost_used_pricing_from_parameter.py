@@ -25,11 +25,11 @@ from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field
 
-GETMODELPRICESTOPARAMETER_ANY_OF_SCHEMAS = ["float", "str"]
+GETCOSTUSEDPRICINGFROMPARAMETER_ANY_OF_SCHEMAS = ["float", "str"]
 
-class GetModelPricesToParameter(BaseModel):
+class GetCostUsedPricingFromParameter(BaseModel):
     """
-    End time (ISO string or epoch ms)
+    Start time (ISO string or epoch ms)
     """
 
     # data type: str
@@ -59,7 +59,7 @@ class GetModelPricesToParameter(BaseModel):
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_anyof(cls, v):
-        instance = GetModelPricesToParameter.model_construct()
+        instance = GetCostUsedPricingFromParameter.model_construct()
         error_messages = []
         # validate data type: str
         try:
@@ -75,7 +75,7 @@ class GetModelPricesToParameter(BaseModel):
             error_messages.append(str(e))
         if error_messages:
             # no match
-            raise ValueError("No match found when setting the actual_instance in GetModelPricesToParameter with anyOf schemas: float, str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in GetCostUsedPricingFromParameter with anyOf schemas: float, str. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -153,7 +153,7 @@ class GetModelPricesToParameter(BaseModel):
             return cls._from_raw(json.loads(json_str))
         if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into GetModelPricesToParameter with anyOf schemas: float, str. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into GetCostUsedPricingFromParameter with anyOf schemas: float, str. Details: " + ", ".join(error_messages))
         else:
             return instance
 

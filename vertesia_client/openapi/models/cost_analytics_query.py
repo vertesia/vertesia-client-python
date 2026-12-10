@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
-from vertesia_client.openapi.models.get_model_prices_from_parameter import GetModelPricesFromParameter
-from vertesia_client.openapi.models.get_model_prices_to_parameter import GetModelPricesToParameter
+from vertesia_client.openapi.models.get_cost_used_pricing_from_parameter import GetCostUsedPricingFromParameter
+from vertesia_client.openapi.models.get_cost_used_pricing_to_parameter import GetCostUsedPricingToParameter
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class CostAnalyticsQuery(BaseModel):
     """
     `from` and `to` are ISO 8601 date-times or epoch milliseconds, within years 1 to 9999. The window from `from` to `to` (now when absent) may span at most 366 days.
     """ # noqa: E501
-    var_from: Optional[GetModelPricesFromParameter] = Field(default=None, alias="from")
-    to: Optional[GetModelPricesToParameter] = None
+    var_from: Optional[GetCostUsedPricingFromParameter] = Field(default=None, alias="from")
+    to: Optional[GetCostUsedPricingToParameter] = None
     group_by: Optional[StrictStr] = Field(default=None, description="Group results by this dimension. `agent_run` groups by root agent run, including the calls of its sub-agents; `workflow_run` groups by Temporal workflow run, which separates each sub-agent. `source` groups by what the calls were spent on: `agent`, `process` (with its agents), `intake`, `workflow` (any other workflow), `search` (query embeddings) or `interaction` (calls outside a workflow). Calls recorded before source tracking can also read `agent_or_process` or `embedding` (an embedding of unknown purpose).")
     resolution: Optional[StrictStr] = Field(default=None, description="Time series resolution")
     model: Optional[StrictStr] = Field(default=None, description="Filter by model pattern")
@@ -140,8 +140,8 @@ class CostAnalyticsQuery(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "from": GetModelPricesFromParameter.from_dict(obj["from"]) if obj.get("from") is not None else None,
-            "to": GetModelPricesToParameter.from_dict(obj["to"]) if obj.get("to") is not None else None,
+            "from": GetCostUsedPricingFromParameter.from_dict(obj["from"]) if obj.get("from") is not None else None,
+            "to": GetCostUsedPricingToParameter.from_dict(obj["to"]) if obj.get("to") is not None else None,
             "group_by": obj.get("group_by"),
             "resolution": obj.get("resolution"),
             "model": obj.get("model"),

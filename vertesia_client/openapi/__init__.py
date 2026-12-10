@@ -489,6 +489,7 @@ __all__ = [
     "CostRunPriceResponse",
     "CostSummary",
     "CostTimeSeriesPoint",
+    "CostUsedPricingResponse",
     "CountResult",
     "CreateAccountApiKeyPayload",
     "CreateAgentRunPayload",
@@ -744,12 +745,12 @@ __all__ = [
     "GenerateTestDataPayload",
     "GenerationRunMetadata",
     "GenericCommandResponse",
+    "GetCostUsedPricingFromParameter",
+    "GetCostUsedPricingToParameter",
     "GetFileUrlPayload",
     "GetFileUrlResponse",
     "GetIntakeCostSummaryFromParameter",
     "GetIntakeCostSummaryToParameter",
-    "GetModelPricesFromParameter",
-    "GetModelPricesToParameter",
     "GetRenditionResponse",
     "GetUploadPartUrlsPayload",
     "GetUploadUrlPayload",
@@ -1972,6 +1973,7 @@ from vertesia_client.openapi.models.cost_run_price_query_to import CostRunPriceQ
 from vertesia_client.openapi.models.cost_run_price_response import CostRunPriceResponse as CostRunPriceResponse
 from vertesia_client.openapi.models.cost_summary import CostSummary as CostSummary
 from vertesia_client.openapi.models.cost_time_series_point import CostTimeSeriesPoint as CostTimeSeriesPoint
+from vertesia_client.openapi.models.cost_used_pricing_response import CostUsedPricingResponse as CostUsedPricingResponse
 from vertesia_client.openapi.models.count_result import CountResult as CountResult
 from vertesia_client.openapi.models.create_account_api_key_payload import CreateAccountApiKeyPayload as CreateAccountApiKeyPayload
 from vertesia_client.openapi.models.create_agent_run_payload import CreateAgentRunPayload as CreateAgentRunPayload
@@ -2227,12 +2229,12 @@ from vertesia_client.openapi.models.gcs_resumable_upload_session import GcsResum
 from vertesia_client.openapi.models.generate_test_data_payload import GenerateTestDataPayload as GenerateTestDataPayload
 from vertesia_client.openapi.models.generation_run_metadata import GenerationRunMetadata as GenerationRunMetadata
 from vertesia_client.openapi.models.generic_command_response import GenericCommandResponse as GenericCommandResponse
+from vertesia_client.openapi.models.get_cost_used_pricing_from_parameter import GetCostUsedPricingFromParameter as GetCostUsedPricingFromParameter
+from vertesia_client.openapi.models.get_cost_used_pricing_to_parameter import GetCostUsedPricingToParameter as GetCostUsedPricingToParameter
 from vertesia_client.openapi.models.get_file_url_payload import GetFileUrlPayload as GetFileUrlPayload
 from vertesia_client.openapi.models.get_file_url_response import GetFileUrlResponse as GetFileUrlResponse
 from vertesia_client.openapi.models.get_intake_cost_summary_from_parameter import GetIntakeCostSummaryFromParameter as GetIntakeCostSummaryFromParameter
 from vertesia_client.openapi.models.get_intake_cost_summary_to_parameter import GetIntakeCostSummaryToParameter as GetIntakeCostSummaryToParameter
-from vertesia_client.openapi.models.get_model_prices_from_parameter import GetModelPricesFromParameter as GetModelPricesFromParameter
-from vertesia_client.openapi.models.get_model_prices_to_parameter import GetModelPricesToParameter as GetModelPricesToParameter
 from vertesia_client.openapi.models.get_rendition_response import GetRenditionResponse as GetRenditionResponse
 from vertesia_client.openapi.models.get_upload_part_urls_payload import GetUploadPartUrlsPayload as GetUploadPartUrlsPayload
 from vertesia_client.openapi.models.get_upload_url_payload import GetUploadUrlPayload as GetUploadUrlPayload

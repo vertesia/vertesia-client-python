@@ -22,6 +22,7 @@ from vertesia_client.openapi.models.cost_analytics_query import CostAnalyticsQue
 from vertesia_client.openapi.models.cost_analytics_response import CostAnalyticsResponse
 from vertesia_client.openapi.models.cost_run_price_query import CostRunPriceQuery
 from vertesia_client.openapi.models.cost_run_price_response import CostRunPriceResponse
+from vertesia_client.openapi.models.cost_used_pricing_response import CostUsedPricingResponse
 from vertesia_client.openapi.models.inference_budget_settings import InferenceBudgetSettings
 from vertesia_client.openapi.models.intake_cost_summary_response import IntakeCostSummaryResponse
 from vertesia_client.openapi.models.model_price_comparison_response import ModelPriceComparisonResponse
@@ -345,9 +346,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param scope: Scope: 'project' (default, current project) or 'org' (all projects in account)
         :type scope: str
         :param project_id: Filter by project ID (optional, for org scope)
@@ -435,9 +436,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param scope: Scope: 'project' (default, current project) or 'org' (all projects in account)
         :type scope: str
         :param project_id: Filter by project ID (optional, for org scope)
@@ -525,9 +526,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param scope: Scope: 'project' (default, current project) or 'org' (all projects in account)
         :type scope: str
         :param project_id: Filter by project ID (optional, for org scope)
@@ -971,6 +972,313 @@ class CostsApi:
 
 
     @validate_call
+    def get_cost_used_pricing(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        var_from: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Start time (ISO string or epoch ms)")] = None,
+        to: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="End time (ISO string or epoch ms)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CostUsedPricingResponse:
+        """List the rates used to price the project calls
+
+        Lists the rates the current project's calls over the window were priced with: the rates recorded on the calls at run time, and the catalog rates of the models with calls that recorded none. The same list as `pricing` in the cost analytics response for the window, at a fraction of its cost.  **Required permissions:** `billing:read`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param var_from: Start time (ISO string or epoch ms)
+        :type var_from: GetCostUsedPricingFromParameter
+        :param to: End time (ISO string or epoch ms)
+        :type to: GetCostUsedPricingToParameter
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_cost_used_pricing_serialize(
+            x_api_version=x_api_version,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CostUsedPricingResponse",
+            '400': None,
+            '500': "ErrorResponse",
+            '503': None,
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_cost_used_pricing_with_http_info(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        var_from: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Start time (ISO string or epoch ms)")] = None,
+        to: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="End time (ISO string or epoch ms)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CostUsedPricingResponse]:
+        """List the rates used to price the project calls
+
+        Lists the rates the current project's calls over the window were priced with: the rates recorded on the calls at run time, and the catalog rates of the models with calls that recorded none. The same list as `pricing` in the cost analytics response for the window, at a fraction of its cost.  **Required permissions:** `billing:read`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param var_from: Start time (ISO string or epoch ms)
+        :type var_from: GetCostUsedPricingFromParameter
+        :param to: End time (ISO string or epoch ms)
+        :type to: GetCostUsedPricingToParameter
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_cost_used_pricing_serialize(
+            x_api_version=x_api_version,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CostUsedPricingResponse",
+            '400': None,
+            '500': "ErrorResponse",
+            '503': None,
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_cost_used_pricing_without_preload_content(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        var_from: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Start time (ISO string or epoch ms)")] = None,
+        to: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="End time (ISO string or epoch ms)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the rates used to price the project calls
+
+        Lists the rates the current project's calls over the window were priced with: the rates recorded on the calls at run time, and the catalog rates of the models with calls that recorded none. The same list as `pricing` in the cost analytics response for the window, at a fraction of its cost.  **Required permissions:** `billing:read`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param var_from: Start time (ISO string or epoch ms)
+        :type var_from: GetCostUsedPricingFromParameter
+        :param to: End time (ISO string or epoch ms)
+        :type to: GetCostUsedPricingToParameter
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_cost_used_pricing_serialize(
+            x_api_version=x_api_version,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CostUsedPricingResponse",
+            '400': None,
+            '500': "ErrorResponse",
+            '503': None,
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_cost_used_pricing_serialize(
+        self,
+        x_api_version,
+        var_from,
+        to,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if var_from is not None:
+            
+            _query_params.extend(self.api_client.explode_query_object('from', var_from))
+            
+        if to is not None:
+            
+            _query_params.extend(self.api_client.explode_query_object('to', to))
+            
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/cost/used-pricing',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_intake_cost_summary(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
@@ -1334,9 +1642,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1412,9 +1720,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1490,9 +1798,9 @@ class CostsApi:
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param var_from: Start time (ISO string or epoch ms)
-        :type var_from: GetModelPricesFromParameter
+        :type var_from: GetCostUsedPricingFromParameter
         :param to: End time (ISO string or epoch ms)
-        :type to: GetModelPricesToParameter
+        :type to: GetCostUsedPricingToParameter
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
