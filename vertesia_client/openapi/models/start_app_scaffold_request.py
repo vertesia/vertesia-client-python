@@ -37,7 +37,7 @@ class StartAppScaffoldRequest(BaseModel):
     title: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     modules: Optional[List[AppScaffoldModule]] = None
-    oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="The permissions the new app is allowed (its OAuth scopes), held by its app record. Defaults to sign-in only (openid, profile, offline_access), plus content:read when the app is built from a description or a development task and the caller may allow it: only a Studio session of a user who holds content:read can. The response says which scopes the app got. Existing apps keep theirs.")
+    oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="The permissions the new app is allowed (its OAuth scopes), held by its app record. Defaults to sign-in only (openid, profile, offline_access), plus content:read when the app is built from a description or a development task and the caller may allow it: a Studio session of a user who holds content:read, or an OAuth sign-in holding both app:manage and content:read. The response says which scopes the app got. Existing apps keep theirs.")
     appgen_package_spec: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional Vertesia SDK version or package track for this scaffold. Overrides the deployment default.")
     create_version: Optional[StrictBool] = Field(default=None, description="Start an initial app version build after the source has been pushed. Defaults to true.")
     development_task: Optional[AppScaffoldDevelopmentTaskRequest] = Field(default=None, description="Start the first development task once the source is pushed, building what the description asks for. Omit to only scaffold the template.")
