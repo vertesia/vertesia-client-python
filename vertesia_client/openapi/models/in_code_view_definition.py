@@ -26,10 +26,10 @@ from pydantic_core import to_jsonable_python
 
 class InCodeViewDefinition(BaseModel):
     """
-    A View definition contributed by application code through the app package endpoint.
+    A View defined in code: contributed by an app through its package endpoint, or built into the platform.
     """ # noqa: E501
-    id: StrictStr = Field(description="App-local id. The platform normalizes it to app:<app-name>:<id>.")
-    name: StrictStr = Field(description="App-local name used for lookup and diagnostics.")
+    id: StrictStr = Field(description="View id. An app sends its local id, which the platform normalizes to app:<app-name>:<id>; a built-in View has the id sys:<name>.")
+    name: StrictStr = Field(description="Local name used for lookup and diagnostics.")
     title: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     tags: Optional[List[StrictStr]] = None

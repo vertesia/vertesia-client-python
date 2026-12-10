@@ -26639,11 +26639,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "App-local id. The platform normalizes it to app:<app-name>:<id>."
+            "description": "View id. An app sends its local id, which the platform normalizes to app:<app-name>:<id>; a built-in View has the id sys:<name>."
           },
           "name": {
             "type": "string",
-            "description": "App-local name used for lookup and diagnostics."
+            "description": "Local name used for lookup and diagnostics."
           },
           "title": {
             "type": "string"
@@ -26667,7 +26667,7 @@
           "definition"
         ],
         "additionalProperties": false,
-        "description": "A View definition contributed by application code through the app package endpoint."
+        "description": "A View defined in code: contributed by an app through its package endpoint, or built into the platform."
       },
       "InCodeViewDefinitionArray": {
         "type": "array",
@@ -81526,6 +81526,303 @@
               }
             }
           }
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/views/catalog/system": {
+      "get": {
+        "operationId": "ListCatalogSystemViews",
+        "tags": [
+          "Views"
+        ],
+        "summary": "List built-in Views",
+        "description": "Lists the built-in Views, which the platform defines in code. They are read-only, their ids start with `sys:`, and they execute like stored Views.\n\n**Required permissions:** `interaction:read`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "interaction:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only the Views that carry this tag."
+            },
+            "description": "Only the Views that carry this tag."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The built-in Views.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InCodeViewDefinitionArray"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "interaction:read"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/views.ts",
+          "className": "ViewExperiencesResource",
+          "methodName": "listSystem"
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/views/catalog/apps/{appName}": {
+      "get": {
+        "operationId": "ListCatalogAppViews",
+        "tags": [
+          "Views"
+        ],
+        "summary": "List the Views of an app",
+        "description": "Lists the Views an app defines in code, which the app is asked for. The app must be installed in the project, or belong to the account. Their ids have the form `app:<app-name>:<id>`, and they execute like stored Views.\n\n**Required permissions:** `interaction:read`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "interaction:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "appName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only the Views that carry this tag."
+            },
+            "description": "Only the Views that carry this tag."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Views of the app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InCodeViewDefinitionArray"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "interaction:read"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/views.ts",
+          "className": "ViewExperiencesResource",
+          "methodName": "listApp"
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/views/catalog/resolve/{viewId}": {
+      "get": {
+        "operationId": "ResolveCatalogView",
+        "tags": [
+          "Views"
+        ],
+        "summary": "Retrieve a View defined in code",
+        "description": "Retrieves a View defined in code by its id: a built-in View (`sys:<name>`) or the View of an app (`app:<app-name>:<id>`), whose app must be installed in the project or belong to the account.\n\n**Required permissions:** `interaction:read`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "interaction:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "viewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested View.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InCodeViewDefinition"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "interaction:read"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/views.ts",
+          "className": "ViewExperiencesResource",
+          "methodName": "resolveCatalogView"
         }
       },
       "parameters": [
