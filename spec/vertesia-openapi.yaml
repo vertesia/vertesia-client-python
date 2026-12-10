@@ -23856,11 +23856,12 @@ components:
           type: string
         model:
           type: string
+          description: Model to use. When absent, runs use the environment's default model.
       required:
         - environment
-        - model
       additionalProperties: false
-      description: Environment and model pair for a default configuration.
+      description: Environment and model pair for a default configuration. A missing
+        model means the environment's default model.
     ModelOptions:
       anyOf:
         - $ref: "#/components/schemas/TextFallbackOptions"
