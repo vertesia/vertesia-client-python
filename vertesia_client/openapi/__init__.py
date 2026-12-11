@@ -195,6 +195,7 @@ __all__ = [
     "AppGithubRepositoryCreation",
     "AppGithubRepositoryList",
     "AppGithubRepositorySetup",
+    "AppGithubSourceToken",
     "AppInspectionCapabilityReport",
     "AppInspectionIssue",
     "AppInspectionResult",
@@ -1660,6 +1661,7 @@ from vertesia_client.openapi.models.app_github_repository import AppGithubReposi
 from vertesia_client.openapi.models.app_github_repository_creation import AppGithubRepositoryCreation as AppGithubRepositoryCreation
 from vertesia_client.openapi.models.app_github_repository_list import AppGithubRepositoryList as AppGithubRepositoryList
 from vertesia_client.openapi.models.app_github_repository_setup import AppGithubRepositorySetup as AppGithubRepositorySetup
+from vertesia_client.openapi.models.app_github_source_token import AppGithubSourceToken as AppGithubSourceToken
 from vertesia_client.openapi.models.app_inspection_capability_report import AppInspectionCapabilityReport as AppInspectionCapabilityReport
 from vertesia_client.openapi.models.app_inspection_issue import AppInspectionIssue as AppInspectionIssue
 from vertesia_client.openapi.models.app_inspection_result import AppInspectionResult as AppInspectionResult
