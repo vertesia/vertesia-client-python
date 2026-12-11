@@ -60947,7 +60947,8 @@
           "Accounts"
         ],
         "summary": "Get Stripe billing status",
-        "description": "Returns Stripe billing portal availability and status for the current account.\n\n**Required permissions:** Any of `account:billing`, `account:billing:status_read`",
+        "description": "Deprecated: Stripe billing is no longer offered. Returns Stripe billing portal availability and status for the current account; kept for existing callers and may be removed in a future release.\n\n**Required permissions:** Any of `account:billing`, `account:billing:status_read`",
+        "deprecated": true,
         "security": [
           {
             "bearerAuth": []

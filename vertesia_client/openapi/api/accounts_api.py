@@ -1463,9 +1463,9 @@ class AccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StripeBillingStatusResponse:
-        """Get Stripe billing status
+        """(Deprecated) Get Stripe billing status
 
-        Returns Stripe billing portal availability and status for the current account.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
+        Deprecated: Stripe billing is no longer offered. Returns Stripe billing portal availability and status for the current account; kept for existing callers and may be removed in a future release.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1490,6 +1490,7 @@ class AccountsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /account/stripe-billing-status is deprecated.", DeprecationWarning)
 
         _param = self._get_stripe_billing_status_serialize(
             x_api_version=x_api_version,
@@ -1532,9 +1533,9 @@ class AccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StripeBillingStatusResponse]:
-        """Get Stripe billing status
+        """(Deprecated) Get Stripe billing status
 
-        Returns Stripe billing portal availability and status for the current account.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
+        Deprecated: Stripe billing is no longer offered. Returns Stripe billing portal availability and status for the current account; kept for existing callers and may be removed in a future release.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1559,6 +1560,7 @@ class AccountsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /account/stripe-billing-status is deprecated.", DeprecationWarning)
 
         _param = self._get_stripe_billing_status_serialize(
             x_api_version=x_api_version,
@@ -1601,9 +1603,9 @@ class AccountsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Get Stripe billing status
+        """(Deprecated) Get Stripe billing status
 
-        Returns Stripe billing portal availability and status for the current account.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
+        Deprecated: Stripe billing is no longer offered. Returns Stripe billing portal availability and status for the current account; kept for existing callers and may be removed in a future release.  **Required permissions:** Any of `account:billing`, `account:billing:status_read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1628,6 +1630,7 @@ class AccountsApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("GET /account/stripe-billing-status is deprecated.", DeprecationWarning)
 
         _param = self._get_stripe_billing_status_serialize(
             x_api_version=x_api_version,
