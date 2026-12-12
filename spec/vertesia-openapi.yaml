@@ -46346,7 +46346,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -46585,7 +46585,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -46670,7 +46670,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -46780,7 +46780,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -46892,7 +46892,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -46969,7 +46969,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 
@@ -47052,7 +47052,7 @@ paths:
             import { VertesiaClient } from '@vertesia/client';
 
             const client = new VertesiaClient({
-                site: 'api.vertesia.io',
+                site: 'api.us1.vertesia.io',
                 apikey: '<YOUR_API_KEY>',
             });
 

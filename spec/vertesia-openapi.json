@@ -60236,7 +60236,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.create({\n    interaction: '<INTERACTION_ID>',\n    data: {\n        question: 'Summarize this document',\n    },\n    config: {\n        environment: '<ENVIRONMENT_ID>',\n        model: '<MODEL_ID>',\n    },\n});\n\nconsole.log(run);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.create({\n    interaction: '<INTERACTION_ID>',\n    data: {\n        question: 'Summarize this document',\n    },\n    config: {\n        environment: '<ENVIRONMENT_ID>',\n        model: '<MODEL_ID>',\n    },\n});\n\nconsole.log(run);"
           }
         ],
         "x-vertesia-permissions": [
@@ -60513,7 +60513,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst runs = await client.runs.list({\n    limit: 10,\n    offset: 0,\n    filters: {\n        status: 'completed',\n        interaction: '<INTERACTION_ID>',\n    },\n});\n\nconsole.log(runs);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst runs = await client.runs.list({\n    limit: 10,\n    offset: 0,\n    filters: {\n        status: 'completed',\n        interaction: '<INTERACTION_ID>',\n    },\n});\n\nconsole.log(runs);"
           }
         ],
         "x-vertesia-permissions": [
@@ -60606,7 +60606,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst runs = await client.runs.search({\n    limit: 10,\n    offset: 0,\n    query: {\n        status: 'completed',\n        interaction: '<INTERACTION_ID>',\n        start: '2026-04-01T00:00:00.000Z',\n        end: '2026-04-30T23:59:59.999Z',\n    },\n});\n\nconsole.log(runs);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst runs = await client.runs.search({\n    limit: 10,\n    offset: 0,\n    query: {\n        status: 'completed',\n        interaction: '<INTERACTION_ID>',\n        start: '2026-04-01T00:00:00.000Z',\n        end: '2026-04-30T23:59:59.999Z',\n    },\n});\n\nconsole.log(runs);"
           }
         ],
         "x-vertesia-permissions": [
@@ -60728,7 +60728,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.retrieve('<RUN_ID>');\nconsole.log(run);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.retrieve('<RUN_ID>');\nconsole.log(run);"
           }
         ],
         "x-vertesia-permissions": [
@@ -60854,7 +60854,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.put('/<RUN_ID>', {\n    payload: {\n        tags: ['reviewed'],\n    },\n});\nconsole.log(run);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst run = await client.runs.put('/<RUN_ID>', {\n    payload: {\n        tags: ['reviewed'],\n    },\n});\nconsole.log(run);"
           }
         ],
         "x-vertesia-permissions": [
@@ -60949,7 +60949,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst deleted = await client.runs.del('/<RUN_ID>');\nconsole.log(deleted);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst deleted = await client.runs.del('/<RUN_ID>');\nconsole.log(deleted);"
           }
         ],
         "x-vertesia-permissions": [
@@ -61051,7 +61051,7 @@
           {
             "lang": "TypeScript",
             "label": "Vertesia Client",
-            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst events = await client.runs.get('/<RUN_ID>/stream', {\n    query: {\n        access_token: '<YOUR_JWT_TOKEN>',\n    },\n    reader: 'sse',\n});\n\nconsole.log(events);"
+            "source": "import { VertesiaClient } from '@vertesia/client';\n\nconst client = new VertesiaClient({\n    site: 'api.us1.vertesia.io',\n    apikey: '<YOUR_API_KEY>',\n});\n\nconst events = await client.runs.get('/<RUN_ID>/stream', {\n    query: {\n        access_token: '<YOUR_JWT_TOKEN>',\n    },\n    reader: 'sse',\n});\n\nconsole.log(events);"
           }
         ],
         "x-vertesia-permissions": [
