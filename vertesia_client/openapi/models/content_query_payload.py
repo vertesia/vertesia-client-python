@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.content_query_payload_dsl import ContentQueryPayloadDsl
 from typing import Optional, Set
@@ -32,8 +32,9 @@ class ContentQueryPayload(BaseModel):
     esql: Optional[StrictStr] = None
     dsl: Optional[ContentQueryPayloadDsl] = None
     format: Optional[StrictStr] = None
+    collection_id: Optional[StrictStr] = Field(default=None, description="Optional collection ID to restrict a DSL query to the collection members (static or dynamic).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["sql", "esql", "dsl", "format"]
+    __properties: ClassVar[List[str]] = ["sql", "esql", "dsl", "format", "collection_id"]
 
     @field_validator('format')
     def format_validate_enum(cls, value):
@@ -107,7 +108,8 @@ class ContentQueryPayload(BaseModel):
             "sql": obj.get("sql"),
             "esql": obj.get("esql"),
             "dsl": ContentQueryPayloadDsl.from_dict(obj["dsl"]) if obj.get("dsl") is not None else None,
-            "format": obj.get("format")
+            "format": obj.get("format"),
+            "collection_id": obj.get("collection_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

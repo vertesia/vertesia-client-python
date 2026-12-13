@@ -11108,6 +11108,10 @@ components:
             - json
             - csv
             - table
+        collection_id:
+          type: string
+          description: Optional collection ID to restrict a DSL query to the collection
+            members (static or dynamic).
       additionalProperties: false
       allOf:
         - if:
