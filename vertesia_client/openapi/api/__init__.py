@@ -10,6 +10,7 @@ from vertesia_client.openapi.api.audit_trail_api import AuditTrailApi
 from vertesia_client.openapi.api.bulk_operations_api import BulkOperationsApi
 from vertesia_client.openapi.api.collections_api import CollectionsApi
 from vertesia_client.openapi.api.commands_api import CommandsApi
+from vertesia_client.openapi.api.comparison_experiments_api import ComparisonExperimentsApi
 from vertesia_client.openapi.api.content_object_types_api import ContentObjectTypesApi
 from vertesia_client.openapi.api.content_query_api import ContentQueryApi
 from vertesia_client.openapi.api.content_sources_api import ContentSourcesApi

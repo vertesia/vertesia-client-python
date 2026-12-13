@@ -23,11 +23,12 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Optional
 from vertesia_client.openapi.models.load_balancing_env_config import LoadBalancingEnvConfig
 from vertesia_client.openapi.models.mediator_env_config import MediatorEnvConfig
+from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig
 from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field
 
-EXECUTIONENVIRONMENTCONFIGUPDATEPAYLOADCONFIG_ANY_OF_SCHEMAS = ["LoadBalancingEnvConfig", "MediatorEnvConfig"]
+EXECUTIONENVIRONMENTCONFIGUPDATEPAYLOADCONFIG_ANY_OF_SCHEMAS = ["LoadBalancingEnvConfig", "MediatorEnvConfig", "ModionEnvConfig"]
 
 class ExecutionEnvironmentConfigUpdatePayloadConfig(BaseModel):
     """
@@ -38,11 +39,13 @@ class ExecutionEnvironmentConfigUpdatePayloadConfig(BaseModel):
     anyof_schema_1_validator: Optional[MediatorEnvConfig] = None
     # data type: LoadBalancingEnvConfig
     anyof_schema_2_validator: Optional[LoadBalancingEnvConfig] = None
+    # data type: ModionEnvConfig
+    anyof_schema_3_validator: Optional[ModionEnvConfig] = None
     if TYPE_CHECKING:
-        actual_instance: Optional[Union[LoadBalancingEnvConfig, MediatorEnvConfig]] = None
+        actual_instance: Optional[Union[LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig]] = None
     else:
         actual_instance: Any = None
-    any_of_schemas: Set[str] = { "LoadBalancingEnvConfig", "MediatorEnvConfig" }
+    any_of_schemas: Set[str] = { "LoadBalancingEnvConfig", "MediatorEnvConfig", "ModionEnvConfig" }
 
     model_config = {
         "validate_assignment": True,
@@ -75,9 +78,15 @@ class ExecutionEnvironmentConfigUpdatePayloadConfig(BaseModel):
         else:
             return v
 
+        # validate data type: ModionEnvConfig
+        if not isinstance(v, ModionEnvConfig):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ModionEnvConfig`")
+        else:
+            return v
+
         if error_messages:
             # no match
-            raise ValueError("No match found when setting the actual_instance in ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -143,13 +152,19 @@ class ExecutionEnvironmentConfigUpdatePayloadConfig(BaseModel):
             return instance
         except (ValidationError, ValueError) as e:
              error_messages.append(str(e))
+        # anyof_schema_3_validator: Optional[ModionEnvConfig] = None
+        try:
+            instance.actual_instance = ModionEnvConfig.from_json(json_str)
+            return instance
+        except (ValidationError, ValueError) as e:
+             error_messages.append(str(e))
 
         if json_str.strip() != "null":
             # A variant added by a newer server: keep it as received.
             return cls._from_raw(json.loads(json_str))
         if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into ExecutionEnvironmentConfigUpdatePayloadConfig with anyOf schemas: LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -163,7 +178,7 @@ class ExecutionEnvironmentConfigUpdatePayloadConfig(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], LoadBalancingEnvConfig, MediatorEnvConfig]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], LoadBalancingEnvConfig, MediatorEnvConfig, ModionEnvConfig]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

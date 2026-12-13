@@ -9,6 +9,7 @@ vertesia_client/openapi/api/audit_trail_api.py
 vertesia_client/openapi/api/bulk_operations_api.py
 vertesia_client/openapi/api/collections_api.py
 vertesia_client/openapi/api/commands_api.py
+vertesia_client/openapi/api/comparison_experiments_api.py
 vertesia_client/openapi/api/content_object_types_api.py
 vertesia_client/openapi/api/content_query_api.py
 vertesia_client/openapi/api/content_sources_api.py
@@ -346,6 +347,12 @@ vertesia_client/openapi/models/collection_security_settings_response.py
 vertesia_client/openapi/models/collection_status.py
 vertesia_client/openapi/models/column_layout.py
 vertesia_client/openapi/models/compact_message.py
+vertesia_client/openapi/models/comparison_experiment_mode.py
+vertesia_client/openapi/models/comparison_experiment_record.py
+vertesia_client/openapi/models/comparison_experiment_scorecard.py
+vertesia_client/openapi/models/comparison_run_metrics.py
+vertesia_client/openapi/models/comparison_verdict_outcome.py
+vertesia_client/openapi/models/comparison_verdict_record.py
 vertesia_client/openapi/models/complete_interactive_share_point_link_payload.py
 vertesia_client/openapi/models/complete_share_point_organization_link_payload.py
 vertesia_client/openapi/models/complete_task_payload.py
@@ -479,6 +486,7 @@ vertesia_client/openapi/models/create_app_version_launch_request.py
 vertesia_client/openapi/models/create_app_version_launch_response.py
 vertesia_client/openapi/models/create_box_content_source_payload.py
 vertesia_client/openapi/models/create_collection_payload.py
+vertesia_client/openapi/models/create_comparison_experiment_payload.py
 vertesia_client/openapi/models/create_content_object_payload.py
 vertesia_client/openapi/models/create_content_object_payload_tokens.py
 vertesia_client/openapi/models/create_content_object_type_payload.py
@@ -890,6 +898,13 @@ vertesia_client/openapi/models/model_price_comparison_response.py
 vertesia_client/openapi/models/model_pricing.py
 vertesia_client/openapi/models/model_source.py
 vertesia_client/openapi/models/model_type.py
+vertesia_client/openapi/models/modion_env_config.py
+vertesia_client/openapi/models/modion_env_entry_config.py
+vertesia_client/openapi/models/modion_optimization_goal.py
+vertesia_client/openapi/models/modion_routing_mode.py
+vertesia_client/openapi/models/modion_routing_tier.py
+vertesia_client/openapi/models/modion_scorer.py
+vertesia_client/openapi/models/modion_task_domain.py
 vertesia_client/openapi/models/named_interaction_execution_payload.py
 vertesia_client/openapi/models/node_definition.py
 vertesia_client/openapi/models/node_definition_branches_inner.py
@@ -1098,6 +1113,7 @@ vertesia_client/openapi/models/quota_tier_response.py
 vertesia_client/openapi/models/rate_limit_request_payload.py
 vertesia_client/openapi/models/rate_limit_request_response.py
 vertesia_client/openapi/models/reasoning_effort.py
+vertesia_client/openapi/models/record_comparison_verdict_payload.py
 vertesia_client/openapi/models/register_pending_ask_request.py
 vertesia_client/openapi/models/register_pending_ask_response.py
 vertesia_client/openapi/models/reindex_agent_runs_payload.py
@@ -1296,6 +1312,8 @@ vertesia_client/openapi/models/transient_token_type.py
 vertesia_client/openapi/models/transient_token_user_invite_token_data.py
 vertesia_client/openapi/models/transition_definition.py
 vertesia_client/openapi/models/transition_trigger.py
+vertesia_client/openapi/models/trigger_comparison_run_payload.py
+vertesia_client/openapi/models/trigger_comparison_run_response.py
 vertesia_client/openapi/models/turn_evaluation_flag.py
 vertesia_client/openapi/models/turn_terminal_type.py
 vertesia_client/openapi/models/twelvelabs_pegasus_options.py
@@ -1309,6 +1327,7 @@ vertesia_client/openapi/models/update_app_installation_tool_allowlist_payload.py
 vertesia_client/openapi/models/update_app_installation_tool_permissions_payload.py
 vertesia_client/openapi/models/update_app_payload.py
 vertesia_client/openapi/models/update_collection_payload.py
+vertesia_client/openapi/models/update_comparison_experiment_payload.py
 vertesia_client/openapi/models/update_content_object_payload.py
 vertesia_client/openapi/models/update_content_object_type_payload.py
 vertesia_client/openapi/models/update_content_source_payload.py

@@ -27,6 +27,7 @@ __all__ = [
     "BulkOperationsApi",
     "CollectionsApi",
     "CommandsApi",
+    "ComparisonExperimentsApi",
     "ContentObjectTypesApi",
     "ContentQueryApi",
     "ContentSourcesApi",
@@ -368,6 +369,12 @@ __all__ = [
     "CollectionStatus",
     "ColumnLayout",
     "CompactMessage",
+    "ComparisonExperimentMode",
+    "ComparisonExperimentRecord",
+    "ComparisonExperimentScorecard",
+    "ComparisonRunMetrics",
+    "ComparisonVerdictOutcome",
+    "ComparisonVerdictRecord",
     "CompleteInteractiveSharePointLinkPayload",
     "CompleteSharePointOrganizationLinkPayload",
     "CompleteTaskPayload",
@@ -501,6 +508,7 @@ __all__ = [
     "CreateAppVersionLaunchResponse",
     "CreateBoxContentSourcePayload",
     "CreateCollectionPayload",
+    "CreateComparisonExperimentPayload",
     "CreateContentObjectPayload",
     "CreateContentObjectPayloadTokens",
     "CreateContentObjectTypePayload",
@@ -912,6 +920,13 @@ __all__ = [
     "ModelPricing",
     "ModelSource",
     "ModelType",
+    "ModionEnvConfig",
+    "ModionEnvEntryConfig",
+    "ModionOptimizationGoal",
+    "ModionRoutingMode",
+    "ModionRoutingTier",
+    "ModionScorer",
+    "ModionTaskDomain",
     "NamedInteractionExecutionPayload",
     "NodeDefinition",
     "NodeDefinitionBranchesInner",
@@ -1120,6 +1135,7 @@ __all__ = [
     "RateLimitRequestPayload",
     "RateLimitRequestResponse",
     "ReasoningEffort",
+    "RecordComparisonVerdictPayload",
     "RegisterPendingAskRequest",
     "RegisterPendingAskResponse",
     "ReindexAgentRunsPayload",
@@ -1318,6 +1334,8 @@ __all__ = [
     "TransientTokenUserInviteTokenData",
     "TransitionDefinition",
     "TransitionTrigger",
+    "TriggerComparisonRunPayload",
+    "TriggerComparisonRunResponse",
     "TurnEvaluationFlag",
     "TurnTerminalType",
     "TwelvelabsPegasusOptions",
@@ -1331,6 +1349,7 @@ __all__ = [
     "UpdateAppInstallationToolPermissionsPayload",
     "UpdateAppPayload",
     "UpdateCollectionPayload",
+    "UpdateComparisonExperimentPayload",
     "UpdateContentObjectPayload",
     "UpdateContentObjectTypePayload",
     "UpdateContentSourcePayload",
@@ -1509,6 +1528,7 @@ from vertesia_client.openapi.api.audit_trail_api import AuditTrailApi as AuditTr
 from vertesia_client.openapi.api.bulk_operations_api import BulkOperationsApi as BulkOperationsApi
 from vertesia_client.openapi.api.collections_api import CollectionsApi as CollectionsApi
 from vertesia_client.openapi.api.commands_api import CommandsApi as CommandsApi
+from vertesia_client.openapi.api.comparison_experiments_api import ComparisonExperimentsApi as ComparisonExperimentsApi
 from vertesia_client.openapi.api.content_object_types_api import ContentObjectTypesApi as ContentObjectTypesApi
 from vertesia_client.openapi.api.content_query_api import ContentQueryApi as ContentQueryApi
 from vertesia_client.openapi.api.content_sources_api import ContentSourcesApi as ContentSourcesApi
@@ -1854,6 +1874,12 @@ from vertesia_client.openapi.models.collection_security_settings_response import
 from vertesia_client.openapi.models.collection_status import CollectionStatus as CollectionStatus
 from vertesia_client.openapi.models.column_layout import ColumnLayout as ColumnLayout
 from vertesia_client.openapi.models.compact_message import CompactMessage as CompactMessage
+from vertesia_client.openapi.models.comparison_experiment_mode import ComparisonExperimentMode as ComparisonExperimentMode
+from vertesia_client.openapi.models.comparison_experiment_record import ComparisonExperimentRecord as ComparisonExperimentRecord
+from vertesia_client.openapi.models.comparison_experiment_scorecard import ComparisonExperimentScorecard as ComparisonExperimentScorecard
+from vertesia_client.openapi.models.comparison_run_metrics import ComparisonRunMetrics as ComparisonRunMetrics
+from vertesia_client.openapi.models.comparison_verdict_outcome import ComparisonVerdictOutcome as ComparisonVerdictOutcome
+from vertesia_client.openapi.models.comparison_verdict_record import ComparisonVerdictRecord as ComparisonVerdictRecord
 from vertesia_client.openapi.models.complete_interactive_share_point_link_payload import CompleteInteractiveSharePointLinkPayload as CompleteInteractiveSharePointLinkPayload
 from vertesia_client.openapi.models.complete_share_point_organization_link_payload import CompleteSharePointOrganizationLinkPayload as CompleteSharePointOrganizationLinkPayload
 from vertesia_client.openapi.models.complete_task_payload import CompleteTaskPayload as CompleteTaskPayload
@@ -1987,6 +2013,7 @@ from vertesia_client.openapi.models.create_app_version_launch_request import Cre
 from vertesia_client.openapi.models.create_app_version_launch_response import CreateAppVersionLaunchResponse as CreateAppVersionLaunchResponse
 from vertesia_client.openapi.models.create_box_content_source_payload import CreateBoxContentSourcePayload as CreateBoxContentSourcePayload
 from vertesia_client.openapi.models.create_collection_payload import CreateCollectionPayload as CreateCollectionPayload
+from vertesia_client.openapi.models.create_comparison_experiment_payload import CreateComparisonExperimentPayload as CreateComparisonExperimentPayload
 from vertesia_client.openapi.models.create_content_object_payload import CreateContentObjectPayload as CreateContentObjectPayload
 from vertesia_client.openapi.models.create_content_object_payload_tokens import CreateContentObjectPayloadTokens as CreateContentObjectPayloadTokens
 from vertesia_client.openapi.models.create_content_object_type_payload import CreateContentObjectTypePayload as CreateContentObjectTypePayload
@@ -2398,6 +2425,13 @@ from vertesia_client.openapi.models.model_price_comparison_response import Model
 from vertesia_client.openapi.models.model_pricing import ModelPricing as ModelPricing
 from vertesia_client.openapi.models.model_source import ModelSource as ModelSource
 from vertesia_client.openapi.models.model_type import ModelType as ModelType
+from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig as ModionEnvConfig
+from vertesia_client.openapi.models.modion_env_entry_config import ModionEnvEntryConfig as ModionEnvEntryConfig
+from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimizationGoal as ModionOptimizationGoal
+from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode as ModionRoutingMode
+from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier as ModionRoutingTier
+from vertesia_client.openapi.models.modion_scorer import ModionScorer as ModionScorer
+from vertesia_client.openapi.models.modion_task_domain import ModionTaskDomain as ModionTaskDomain
 from vertesia_client.openapi.models.named_interaction_execution_payload import NamedInteractionExecutionPayload as NamedInteractionExecutionPayload
 from vertesia_client.openapi.models.node_definition import NodeDefinition as NodeDefinition
 from vertesia_client.openapi.models.node_definition_branches_inner import NodeDefinitionBranchesInner as NodeDefinitionBranchesInner
@@ -2606,6 +2640,7 @@ from vertesia_client.openapi.models.quota_tier_response import QuotaTierResponse
 from vertesia_client.openapi.models.rate_limit_request_payload import RateLimitRequestPayload as RateLimitRequestPayload
 from vertesia_client.openapi.models.rate_limit_request_response import RateLimitRequestResponse as RateLimitRequestResponse
 from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort as ReasoningEffort
+from vertesia_client.openapi.models.record_comparison_verdict_payload import RecordComparisonVerdictPayload as RecordComparisonVerdictPayload
 from vertesia_client.openapi.models.register_pending_ask_request import RegisterPendingAskRequest as RegisterPendingAskRequest
 from vertesia_client.openapi.models.register_pending_ask_response import RegisterPendingAskResponse as RegisterPendingAskResponse
 from vertesia_client.openapi.models.reindex_agent_runs_payload import ReindexAgentRunsPayload as ReindexAgentRunsPayload
@@ -2804,6 +2839,8 @@ from vertesia_client.openapi.models.transient_token_type import TransientTokenTy
 from vertesia_client.openapi.models.transient_token_user_invite_token_data import TransientTokenUserInviteTokenData as TransientTokenUserInviteTokenData
 from vertesia_client.openapi.models.transition_definition import TransitionDefinition as TransitionDefinition
 from vertesia_client.openapi.models.transition_trigger import TransitionTrigger as TransitionTrigger
+from vertesia_client.openapi.models.trigger_comparison_run_payload import TriggerComparisonRunPayload as TriggerComparisonRunPayload
+from vertesia_client.openapi.models.trigger_comparison_run_response import TriggerComparisonRunResponse as TriggerComparisonRunResponse
 from vertesia_client.openapi.models.turn_evaluation_flag import TurnEvaluationFlag as TurnEvaluationFlag
 from vertesia_client.openapi.models.turn_terminal_type import TurnTerminalType as TurnTerminalType
 from vertesia_client.openapi.models.twelvelabs_pegasus_options import TwelvelabsPegasusOptions as TwelvelabsPegasusOptions
@@ -2817,6 +2854,7 @@ from vertesia_client.openapi.models.update_app_installation_tool_allowlist_paylo
 from vertesia_client.openapi.models.update_app_installation_tool_permissions_payload import UpdateAppInstallationToolPermissionsPayload as UpdateAppInstallationToolPermissionsPayload
 from vertesia_client.openapi.models.update_app_payload import UpdateAppPayload as UpdateAppPayload
 from vertesia_client.openapi.models.update_collection_payload import UpdateCollectionPayload as UpdateCollectionPayload
+from vertesia_client.openapi.models.update_comparison_experiment_payload import UpdateComparisonExperimentPayload as UpdateComparisonExperimentPayload
 from vertesia_client.openapi.models.update_content_object_payload import UpdateContentObjectPayload as UpdateContentObjectPayload
 from vertesia_client.openapi.models.update_content_object_type_payload import UpdateContentObjectTypePayload as UpdateContentObjectTypePayload
 from vertesia_client.openapi.models.update_content_source_payload import UpdateContentSourcePayload as UpdateContentSourcePayload
