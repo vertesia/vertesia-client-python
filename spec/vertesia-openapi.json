@@ -6596,7 +6596,11 @@
           },
           "deployment_alias": {
             "$ref": "#/components/schemas/AppDeploymentAlias",
-            "description": "The deployment alias the name serves: the one the app's installation in this project follows, read when the name is resolved. Absent: the app's promoted version."
+            "description": "The deployment alias the name serves: its own when `pinned`, otherwise the one the app's installation in this project follows, read when the name is resolved. Absent: the app's promoted version."
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "True when the name serves its own deployment alias, whatever the app's installation in this project follows. Absent from servers older than this field: the name follows the installation."
           },
           "url": {
             "type": "string",
@@ -40608,6 +40612,17 @@
         ],
         "additionalProperties": false
       },
+      "SetAppVanityNamePayload": {
+        "type": "object",
+        "properties": {
+          "deployment_alias": {
+            "$ref": "#/components/schemas/AppDeploymentAlias",
+            "description": "Pin the name to this deployment alias of the app, such as `preview`: the name serves the version the alias points at, whatever the app's installation in the project follows, and stops serving if the alias is removed. Any member of the project who has the app can sign in on it. While the installation follows another alias, a sign-in there gets no more than the scopes the app record declares; while it follows the same one, the installation's approval applies as on any name. Absent: the name follows the installation."
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a vanity name serves."
+      },
       "SetFileMetadataPayload": {
         "type": "object",
         "properties": {
@@ -72125,7 +72140,7 @@
           "Apps"
         ],
         "summary": "Give an app a vanity name",
-        "description": "Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. The name serves what the app's installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.\n\n**Required permissions:** `app:manage`",
+        "description": "Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. Without a body, or without `deployment_alias`, the name serves what the app's installation in the project follows. With `deployment_alias` it is pinned to that alias of the app, such as `preview`, so one project can hold a name for its production version and another for a preview. The project must have the default installation of the app. Repeating the request returns the same name, set to serve what the request says. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.\n\n**Required permissions:** `app:manage`",
         "security": [
           {
             "bearerAuth": []
@@ -72174,7 +72189,7 @@
             "description": "The name is reserved or has the shape of a generated app host name."
           },
           "409": {
-            "description": "Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, or the project has no default installation of the app."
+            "description": "Another app or project holds or held the name, the account holds the most names it may, the app has no promoted version yet, the app is not served by App Gateway, the project has no default installation of the app, or the app has no such deployment alias."
           },
           "500": {
             "description": "Internal server error.",
@@ -72217,6 +72232,16 @@
           "file": "../../apps/studio-server/src/api/apps.ts",
           "className": "AppsResource",
           "methodName": "setAppVanityName"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAppVanityNamePayload"
+              }
+            }
+          }
         }
       },
       "delete": {

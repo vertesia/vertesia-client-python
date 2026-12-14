@@ -1205,6 +1205,7 @@ __all__ = [
     "SerperConfiguration",
     "SerperConfigurationInput",
     "ServiceAccountTokenRequest",
+    "SetAppVanityNamePayload",
     "SetFileMetadataPayload",
     "SetMcpApiKeyRequest",
     "SetObjectEmbeddingsResponse",
@@ -2710,6 +2711,7 @@ from vertesia_client.openapi.models.send_email_response import SendEmailResponse
 from vertesia_client.openapi.models.serper_configuration import SerperConfiguration as SerperConfiguration
 from vertesia_client.openapi.models.serper_configuration_input import SerperConfigurationInput as SerperConfigurationInput
 from vertesia_client.openapi.models.service_account_token_request import ServiceAccountTokenRequest as ServiceAccountTokenRequest
+from vertesia_client.openapi.models.set_app_vanity_name_payload import SetAppVanityNamePayload as SetAppVanityNamePayload
 from vertesia_client.openapi.models.set_file_metadata_payload import SetFileMetadataPayload as SetFileMetadataPayload
 from vertesia_client.openapi.models.set_mcp_api_key_request import SetMcpApiKeyRequest as SetMcpApiKeyRequest
 from vertesia_client.openapi.models.set_object_embeddings_response import SetObjectEmbeddingsResponse as SetObjectEmbeddingsResponse

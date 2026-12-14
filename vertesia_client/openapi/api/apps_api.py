@@ -58,6 +58,7 @@ from vertesia_client.openapi.models.mcp_api_key_status import McpApiKeyStatus
 from vertesia_client.openapi.models.o_auth_client import OAuthClient
 from vertesia_client.openapi.models.project_ref import ProjectRef
 from vertesia_client.openapi.models.promote_app_version_response import PromoteAppVersionResponse
+from vertesia_client.openapi.models.set_app_vanity_name_payload import SetAppVanityNamePayload
 from vertesia_client.openapi.models.set_mcp_api_key_request import SetMcpApiKeyRequest
 from vertesia_client.openapi.models.start_app_build_request import StartAppBuildRequest
 from vertesia_client.openapi.models.start_app_build_response import StartAppBuildResponse
@@ -13926,6 +13927,7 @@ class AppsApi:
         id: Annotated[StrictStr, Field(description="The app ID or name.")],
         name: Annotated[str, Field(strict=True, description="The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        set_app_vanity_name_payload: Optional[SetAppVanityNamePayload] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13941,7 +13943,7 @@ class AppsApi:
     ) -> AppVanityNameRecord:
         """Give an app a vanity name
 
-        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. The name serves what the app's installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
+        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. Without a body, or without `deployment_alias`, the name serves what the app's installation in the project follows. With `deployment_alias` it is pinned to that alias of the app, such as `preview`, so one project can hold a name for its production version and another for a preview. The project must have the default installation of the app. Repeating the request returns the same name, set to serve what the request says. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
 
         :param id: The app ID or name. (required)
         :type id: str
@@ -13949,6 +13951,8 @@ class AppsApi:
         :type name: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param set_app_vanity_name_payload:
+        :type set_app_vanity_name_payload: SetAppVanityNamePayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -13975,6 +13979,7 @@ class AppsApi:
             id=id,
             name=name,
             x_api_version=x_api_version,
+            set_app_vanity_name_payload=set_app_vanity_name_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -14006,6 +14011,7 @@ class AppsApi:
         id: Annotated[StrictStr, Field(description="The app ID or name.")],
         name: Annotated[str, Field(strict=True, description="The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        set_app_vanity_name_payload: Optional[SetAppVanityNamePayload] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14021,7 +14027,7 @@ class AppsApi:
     ) -> ApiResponse[AppVanityNameRecord]:
         """Give an app a vanity name
 
-        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. The name serves what the app's installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
+        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. Without a body, or without `deployment_alias`, the name serves what the app's installation in the project follows. With `deployment_alias` it is pinned to that alias of the app, such as `preview`, so one project can hold a name for its production version and another for a preview. The project must have the default installation of the app. Repeating the request returns the same name, set to serve what the request says. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
 
         :param id: The app ID or name. (required)
         :type id: str
@@ -14029,6 +14035,8 @@ class AppsApi:
         :type name: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param set_app_vanity_name_payload:
+        :type set_app_vanity_name_payload: SetAppVanityNamePayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -14055,6 +14063,7 @@ class AppsApi:
             id=id,
             name=name,
             x_api_version=x_api_version,
+            set_app_vanity_name_payload=set_app_vanity_name_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -14086,6 +14095,7 @@ class AppsApi:
         id: Annotated[StrictStr, Field(description="The app ID or name.")],
         name: Annotated[str, Field(strict=True, description="The vanity name: 3 to 40 lowercase letters, numbers, or inner hyphens.")],
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        set_app_vanity_name_payload: Optional[SetAppVanityNamePayload] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14101,7 +14111,7 @@ class AppsApi:
     ) -> RESTResponseType:
         """Give an app a vanity name
 
-        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. The name serves what the app's installation in the project follows. The project must have the default installation of the app. Repeating the request returns the same name. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
+        Gives the app a short host name of its own in the current project, so it answers at `<name>.<region>.vertesia.app`. Without a body, or without `deployment_alias`, the name serves what the app's installation in the project follows. With `deployment_alias` it is pinned to that alias of the app, such as `preview`, so one project can hold a name for its production version and another for a preview. The project must have the default installation of the app. Repeating the request returns the same name, set to serve what the request says. A name stays bound to its app and project: once removed, only the same app in the same project can take it again.  **Required permissions:** `app:manage`
 
         :param id: The app ID or name. (required)
         :type id: str
@@ -14109,6 +14119,8 @@ class AppsApi:
         :type name: str
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param set_app_vanity_name_payload:
+        :type set_app_vanity_name_payload: SetAppVanityNamePayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -14135,6 +14147,7 @@ class AppsApi:
             id=id,
             name=name,
             x_api_version=x_api_version,
+            set_app_vanity_name_payload=set_app_vanity_name_payload,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -14161,6 +14174,7 @@ class AppsApi:
         id,
         name,
         x_api_version,
+        set_app_vanity_name_payload,
         _request_auth,
         _content_type,
         _headers,
@@ -14192,6 +14206,8 @@ class AppsApi:
             self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
         # process the form parameters
         # process the body parameter
+        if set_app_vanity_name_payload is not None:
+            _body_params = set_app_vanity_name_payload
 
 
         # set the HTTP header `Accept`
@@ -14202,6 +14218,19 @@ class AppsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

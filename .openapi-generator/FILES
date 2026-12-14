@@ -1183,6 +1183,7 @@ vertesia_client/openapi/models/send_email_response.py
 vertesia_client/openapi/models/serper_configuration.py
 vertesia_client/openapi/models/serper_configuration_input.py
 vertesia_client/openapi/models/service_account_token_request.py
+vertesia_client/openapi/models/set_app_vanity_name_payload.py
 vertesia_client/openapi/models/set_file_metadata_payload.py
 vertesia_client/openapi/models/set_mcp_api_key_request.py
 vertesia_client/openapi/models/set_object_embeddings_response.py

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -31,12 +31,13 @@ class AppVanityNameRecord(BaseModel):
     """ # noqa: E501
     name: Annotated[str, Field(strict=True)] = Field(description="A short host name for an app, unique in the region: the app answers at `<name>.<region>.vertesia.app`. 3 to 40 lowercase letters, numbers or inner hyphens, without a double hyphen. Names of platform hosts, such as `preview` or `api`, are reserved.")
     app_name: StrictStr = Field(description="The app the name serves.")
-    deployment_alias: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The deployment alias the name serves: the one the app's installation in this project follows, read when the name is resolved. Absent: the app's promoted version.")
+    deployment_alias: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The deployment alias the name serves: its own when `pinned`, otherwise the one the app's installation in this project follows, read when the name is resolved. Absent: the app's promoted version.")
+    pinned: Optional[StrictBool] = Field(default=None, description="True when the name serves its own deployment alias, whatever the app's installation in this project follows. Absent from servers older than this field: the name follows the installation.")
     url: Optional[StrictStr] = Field(default=None, description="The URL the app answers at under this name. Absent when this deployment gives apps no host of their own.")
     created_by: Optional[StrictStr] = None
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["name", "app_name", "deployment_alias", "url", "created_by", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["name", "app_name", "deployment_alias", "pinned", "url", "created_by", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +93,7 @@ class AppVanityNameRecord(BaseModel):
             "name": obj.get("name"),
             "app_name": obj.get("app_name"),
             "deployment_alias": obj.get("deployment_alias"),
+            "pinned": obj.get("pinned"),
             "url": obj.get("url"),
             "created_by": obj.get("created_by"),
             "created_at": obj.get("created_at"),
