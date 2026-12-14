@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.comparison_candidate_model import ComparisonCandidateModel
 from vertesia_client.openapi.models.comparison_experiment_mode import ComparisonExperimentMode
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,12 +29,15 @@ from pydantic_core import to_jsonable_python
 
 class CreateComparisonExperimentPayload(BaseModel):
     """
-    Create a project-scoped shadow comparison experiment for evaluating a candidate profile or router.
+    Create a project-scoped shadow comparison experiment targeting a candidate profile, a set of candidate profiles/models, or a virtual_modion pool for org-level calibration.
     """ # noqa: E501
     name: Annotated[str, Field(strict=True)]
     description: Optional[Annotated[str, Field(strict=True)]] = None
     enabled: Optional[StrictBool] = None
-    candidate_profile_id: Annotated[str, Field(strict=True)] = Field(description="MongoDB ObjectId of the inference profile.")
+    candidate_profile_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="MongoDB ObjectId of the inference profile.")
+    candidate_profile_ids: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = None
+    candidate_models: Optional[Annotated[List[ComparisonCandidateModel], Field()]] = None
+    calibrate_modion_environment_id: Optional[Annotated[str, Field(strict=True)]] = None
     baseline_profile_ids: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = None
     interactions: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = None
     mode: Optional[ComparisonExperimentMode] = None
@@ -44,7 +48,7 @@ class CreateComparisonExperimentPayload(BaseModel):
     allow_side_effecting_tools: Optional[StrictBool] = None
     expires_at: Optional[datetime] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "enabled", "candidate_profile_id", "baseline_profile_ids", "interactions", "mode", "sample_rate", "max_concurrent_runs", "budget_cap_usd", "judge_profile_id", "allow_side_effecting_tools", "expires_at"]
+    __properties: ClassVar[List[str]] = ["name", "description", "enabled", "candidate_profile_id", "candidate_profile_ids", "candidate_models", "calibrate_modion_environment_id", "baseline_profile_ids", "interactions", "mode", "sample_rate", "max_concurrent_runs", "budget_cap_usd", "judge_profile_id", "allow_side_effecting_tools", "expires_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +91,12 @@ class CreateComparisonExperimentPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in candidate_models (list)
+        _items = []
+        if self.candidate_models:
+            for _item_candidate_models in self.candidate_models:
+                _items.append(_item_candidate_models.to_dict() if _item_candidate_models is not None else None)
+            _dict['candidate_models'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -108,6 +118,9 @@ class CreateComparisonExperimentPayload(BaseModel):
             "description": obj.get("description"),
             "enabled": obj.get("enabled"),
             "candidate_profile_id": obj.get("candidate_profile_id"),
+            "candidate_profile_ids": obj.get("candidate_profile_ids"),
+            "candidate_models": [ComparisonCandidateModel.from_dict(_item) for _item in obj["candidate_models"]] if obj.get("candidate_models") is not None else None,
+            "calibrate_modion_environment_id": obj.get("calibrate_modion_environment_id"),
             "baseline_profile_ids": obj.get("baseline_profile_ids"),
             "interactions": obj.get("interactions"),
             "mode": obj.get("mode"),

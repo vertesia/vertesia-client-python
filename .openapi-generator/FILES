@@ -113,6 +113,7 @@ vertesia_client/openapi/models/agent_run_feedback_reason_code.py
 vertesia_client/openapi/models/agent_run_feedback_response.py
 vertesia_client/openapi/models/agent_run_feedback_status.py
 vertesia_client/openapi/models/agent_run_llm_evaluation_result.py
+vertesia_client/openapi/models/agent_run_modulation_audit.py
 vertesia_client/openapi/models/agent_run_response.py
 vertesia_client/openapi/models/agent_run_search_hit.py
 vertesia_client/openapi/models/agent_run_status.py
@@ -347,6 +348,7 @@ vertesia_client/openapi/models/collection_security_settings_response.py
 vertesia_client/openapi/models/collection_status.py
 vertesia_client/openapi/models/column_layout.py
 vertesia_client/openapi/models/compact_message.py
+vertesia_client/openapi/models/comparison_candidate_model.py
 vertesia_client/openapi/models/comparison_experiment_mode.py
 vertesia_client/openapi/models/comparison_experiment_record.py
 vertesia_client/openapi/models/comparison_experiment_scorecard.py
@@ -892,6 +894,8 @@ vertesia_client/openapi/models/mistral_text_options.py
 vertesia_client/openapi/models/modalities.py
 vertesia_client/openapi/models/modality_defaults.py
 vertesia_client/openapi/models/model_default.py
+vertesia_client/openapi/models/model_modulation_audit_event.py
+vertesia_client/openapi/models/model_modulation_kind.py
 vertesia_client/openapi/models/model_options.py
 vertesia_client/openapi/models/model_price_comparison.py
 vertesia_client/openapi/models/model_price_comparison_response.py
@@ -972,6 +976,9 @@ vertesia_client/openapi/models/open_ai_text_options.py
 vertesia_client/openapi/models/open_ai_thinking_options.py
 vertesia_client/openapi/models/open_ai_transcription_options.py
 vertesia_client/openapi/models/open_router_text_options.py
+vertesia_client/openapi/models/org_model_calibration_record.py
+vertesia_client/openapi/models/org_model_difficulty_band_stats.py
+vertesia_client/openapi/models/org_model_domain_calibration.py
 vertesia_client/openapi/models/parallel_collect_definition.py
 vertesia_client/openapi/models/parallel_collect_field.py
 vertesia_client/openapi/models/parallel_collect_mode.py

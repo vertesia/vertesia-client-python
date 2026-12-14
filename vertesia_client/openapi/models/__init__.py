@@ -70,6 +70,7 @@ from vertesia_client.openapi.models.agent_run_feedback_reason_code import AgentR
 from vertesia_client.openapi.models.agent_run_feedback_response import AgentRunFeedbackResponse
 from vertesia_client.openapi.models.agent_run_feedback_status import AgentRunFeedbackStatus
 from vertesia_client.openapi.models.agent_run_llm_evaluation_result import AgentRunLlmEvaluationResult
+from vertesia_client.openapi.models.agent_run_modulation_audit import AgentRunModulationAudit
 from vertesia_client.openapi.models.agent_run_response import AgentRunResponse
 from vertesia_client.openapi.models.agent_run_search_hit import AgentRunSearchHit
 from vertesia_client.openapi.models.agent_run_status import AgentRunStatus
@@ -302,6 +303,7 @@ from vertesia_client.openapi.models.collection_security_settings_response import
 from vertesia_client.openapi.models.collection_status import CollectionStatus
 from vertesia_client.openapi.models.column_layout import ColumnLayout
 from vertesia_client.openapi.models.compact_message import CompactMessage
+from vertesia_client.openapi.models.comparison_candidate_model import ComparisonCandidateModel
 from vertesia_client.openapi.models.comparison_experiment_mode import ComparisonExperimentMode
 from vertesia_client.openapi.models.comparison_experiment_record import ComparisonExperimentRecord
 from vertesia_client.openapi.models.comparison_experiment_scorecard import ComparisonExperimentScorecard
@@ -847,6 +849,8 @@ from vertesia_client.openapi.models.mistral_text_options import MistralTextOptio
 from vertesia_client.openapi.models.modalities import Modalities
 from vertesia_client.openapi.models.modality_defaults import ModalityDefaults
 from vertesia_client.openapi.models.model_default import ModelDefault
+from vertesia_client.openapi.models.model_modulation_audit_event import ModelModulationAuditEvent
+from vertesia_client.openapi.models.model_modulation_kind import ModelModulationKind
 from vertesia_client.openapi.models.model_options import ModelOptions
 from vertesia_client.openapi.models.model_price_comparison import ModelPriceComparison
 from vertesia_client.openapi.models.model_price_comparison_response import ModelPriceComparisonResponse
@@ -927,6 +931,9 @@ from vertesia_client.openapi.models.open_ai_text_options import OpenAiTextOption
 from vertesia_client.openapi.models.open_ai_thinking_options import OpenAiThinkingOptions
 from vertesia_client.openapi.models.open_ai_transcription_options import OpenAiTranscriptionOptions
 from vertesia_client.openapi.models.open_router_text_options import OpenRouterTextOptions
+from vertesia_client.openapi.models.org_model_calibration_record import OrgModelCalibrationRecord
+from vertesia_client.openapi.models.org_model_difficulty_band_stats import OrgModelDifficultyBandStats
+from vertesia_client.openapi.models.org_model_domain_calibration import OrgModelDomainCalibration
 from vertesia_client.openapi.models.parallel_collect_definition import ParallelCollectDefinition
 from vertesia_client.openapi.models.parallel_collect_field import ParallelCollectField
 from vertesia_client.openapi.models.parallel_collect_mode import ParallelCollectMode

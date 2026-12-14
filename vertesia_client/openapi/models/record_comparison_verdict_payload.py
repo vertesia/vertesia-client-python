@@ -22,6 +22,8 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.comparison_run_metrics import ComparisonRunMetrics
 from vertesia_client.openapi.models.comparison_verdict_outcome import ComparisonVerdictOutcome
+from vertesia_client.openapi.models.modion_task_domain import ModionTaskDomain
+from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -46,9 +48,12 @@ class RecordComparisonVerdictPayload(BaseModel):
     cost_delta_usd: Optional[Union[StrictFloat, StrictInt]] = None
     latency_delta_ms: Optional[Union[StrictFloat, StrictInt]] = None
     cache_hit_rate_delta: Optional[Union[StrictFloat, StrictInt]] = None
+    routing_difficulty: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = None
+    routing_domain: Optional[ModionTaskDomain] = None
+    routing_effort: Optional[ReasoningEffort] = None
     error_message: Optional[Annotated[str, Field(strict=True)]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["baseline_agent_run_id", "candidate_agent_run_id", "interaction", "baseline_model", "candidate_model", "baseline_provider", "candidate_provider", "outcome", "judge_model", "judge_rationale", "judge_position_swapped", "baseline_metrics", "candidate_metrics", "cost_delta_usd", "latency_delta_ms", "cache_hit_rate_delta", "error_message"]
+    __properties: ClassVar[List[str]] = ["baseline_agent_run_id", "candidate_agent_run_id", "interaction", "baseline_model", "candidate_model", "baseline_provider", "candidate_provider", "outcome", "judge_model", "judge_rationale", "judge_position_swapped", "baseline_metrics", "candidate_metrics", "cost_delta_usd", "latency_delta_ms", "cache_hit_rate_delta", "routing_difficulty", "routing_domain", "routing_effort", "error_message"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -130,6 +135,9 @@ class RecordComparisonVerdictPayload(BaseModel):
             "cost_delta_usd": obj.get("cost_delta_usd"),
             "latency_delta_ms": obj.get("latency_delta_ms"),
             "cache_hit_rate_delta": obj.get("cache_hit_rate_delta"),
+            "routing_difficulty": obj.get("routing_difficulty"),
+            "routing_domain": obj.get("routing_domain"),
+            "routing_effort": obj.get("routing_effort"),
             "error_message": obj.get("error_message")
         })
         # store additional fields in additional_properties

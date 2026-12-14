@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.agent_run_archive_state import AgentRunArchiveState
 from vertesia_client.openapi.models.agent_run_evaluation import AgentRunEvaluation
 from vertesia_client.openapi.models.agent_run_feedback_entry import AgentRunFeedbackEntry
+from vertesia_client.openapi.models.agent_run_modulation_audit import AgentRunModulationAudit
 from vertesia_client.openapi.models.agent_run_status import AgentRunStatus
 from vertesia_client.openapi.models.agent_run_type import AgentRunType
 from vertesia_client.openapi.models.agent_tool_approval_mode import AgentToolApprovalMode
@@ -95,13 +96,14 @@ class AgentRun(BaseModel):
     lessons_learned: Optional[List[StrictStr]] = Field(default=None, description="Lessons learned from the conversation (extracted at completion)")
     evaluate: Optional[StrictBool] = Field(default=None, description="Request LLM evaluation when the project evaluation policy is opt_in. Defaults to false. Cannot override disabled or opt out of always_on.")
     evaluation: Optional[AgentRunEvaluation] = Field(default=None, description="Evaluation summary of the run.")
+    modulation_audit: Optional[AgentRunModulationAudit] = Field(default=None, description="Audit summary and event log of model and effort modulation during the run.")
     feedback: Optional[List[AgentRunFeedbackEntry]] = Field(default=None, description="Retained user ratings on the run.")
     archived_at: Optional[datetime] = Field(default=None, description="When the last successful archive completed")
     archive_version: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Archive format version (for forward compatibility)")
     last_archive_error: Optional[StrictStr] = Field(default=None, description="Last archive error message (when archive_state === 'failed')")
     forked_from: Optional[StrictStr] = Field(default=None, description="Source agent run ID when this run was forked (enables message history chaining)")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["interaction", "data", "config", "interactive", "tool_approval_mode", "tool_names", "initial_skills", "initial_tool_calls", "excluded_tools", "collection_id", "disabled_mcp_collections", "content_type", "visibility", "tags", "categories", "properties", "source", "schedule_id", "source_type", "type", "id", "run_kind", "parent_run_id", "workstream_id", "run_type", "account", "project", "workflow_id", "first_workflow_run_id", "artifacts_path", "status", "activity_state", "started_by", "started_at", "completed_at", "title", "event_subscription_id", "event_ref", "archive_state", "created_at", "updated_at", "interaction_name", "interactionRef", "environmentRef", "resolved_environment", "resolved_model", "topic", "generate_topic", "generate_lessons", "lessons_learned", "evaluate", "evaluation", "feedback", "archived_at", "archive_version", "last_archive_error", "forked_from"]
+    __properties: ClassVar[List[str]] = ["interaction", "data", "config", "interactive", "tool_approval_mode", "tool_names", "initial_skills", "initial_tool_calls", "excluded_tools", "collection_id", "disabled_mcp_collections", "content_type", "visibility", "tags", "categories", "properties", "source", "schedule_id", "source_type", "type", "id", "run_kind", "parent_run_id", "workstream_id", "run_type", "account", "project", "workflow_id", "first_workflow_run_id", "artifacts_path", "status", "activity_state", "started_by", "started_at", "completed_at", "title", "event_subscription_id", "event_ref", "archive_state", "created_at", "updated_at", "interaction_name", "interactionRef", "environmentRef", "resolved_environment", "resolved_model", "topic", "generate_topic", "generate_lessons", "lessons_learned", "evaluate", "evaluation", "modulation_audit", "feedback", "archived_at", "archive_version", "last_archive_error", "forked_from"]
 
     @field_validator('run_kind')
     def run_kind_validate_enum(cls, value):
@@ -181,6 +183,9 @@ class AgentRun(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of evaluation
         if self.evaluation:
             _dict['evaluation'] = self.evaluation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of modulation_audit
+        if self.modulation_audit:
+            _dict['modulation_audit'] = self.modulation_audit.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in feedback (list)
         _items = []
         if self.feedback:
@@ -256,6 +261,7 @@ class AgentRun(BaseModel):
             "lessons_learned": obj.get("lessons_learned"),
             "evaluate": obj.get("evaluate"),
             "evaluation": AgentRunEvaluation.from_dict(obj["evaluation"]) if obj.get("evaluation") is not None else None,
+            "modulation_audit": AgentRunModulationAudit.from_dict(obj["modulation_audit"]) if obj.get("modulation_audit") is not None else None,
             "feedback": [AgentRunFeedbackEntry.from_dict(_item) for _item in obj["feedback"]] if obj.get("feedback") is not None else None,
             "archived_at": obj.get("archived_at"),
             "archive_version": obj.get("archive_version"),

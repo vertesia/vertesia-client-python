@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier
 from vertesia_client.openapi.models.modion_task_domain import ModionTaskDomain
 from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort
@@ -37,8 +38,9 @@ class ModionEnvEntryConfig(BaseModel):
     priority: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Tie-breaker priority within the same tier (higher is preferred).")
     cost_weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Relative cost weight used by Pareto scoring when comparing candidates (default 1).")
     supports_multimodal: Optional[StrictBool] = Field(default=None, description="Optional explicit override indicating whether this candidate accepts multimodal inputs.")
-    strengths: Optional[List[ModionTaskDomain]] = Field(default=None, description="Optional calibrated task-domain strengths for this candidate (e.g. `doc_research`, `coding`, `legal_security`), used by Modion external scoring to break within-tier ties without baking model names into the router.")
-    __properties: ClassVar[List[str]] = ["model", "profile_id", "tier", "effort", "priority", "cost_weight", "supports_multimodal", "strengths"]
+    strengths: Optional[List[ModionTaskDomain]] = Field(default=None, description="Optional calibrated task-domain strengths for this candidate (e.g. `doc_research`, `coding`, `legal_security`), overriding org/global domain priors.")
+    difficulty_ceiling: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Optional explicit maximum task difficulty (0..1) this candidate handles at parity, overriding org-level Shadow Lab and global benchmark capability ceilings.")
+    __properties: ClassVar[List[str]] = ["model", "profile_id", "tier", "effort", "priority", "cost_weight", "supports_multimodal", "strengths", "difficulty_ceiling"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,7 +100,8 @@ class ModionEnvEntryConfig(BaseModel):
             "priority": obj.get("priority"),
             "cost_weight": obj.get("cost_weight"),
             "supports_multimodal": obj.get("supports_multimodal"),
-            "strengths": obj.get("strengths")
+            "strengths": obj.get("strengths"),
+            "difficulty_ceiling": obj.get("difficulty_ceiling")
         })
         return _obj
 

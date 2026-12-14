@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class ModionScorer(str, Enum):
     """
-    Scoring algorithm used by a Modion router environment to rank candidates. `heuristic_v0` uses rule-based complexity features; `logistic_v0` uses a calibrated CPU linear scorer; `llm_v0` uses a fast LLM classifier to select both tier and reasoning effort (failing open to `heuristic_v0`).
+    Scoring algorithm used by a Modion router environment to classify Turn-0 task difficulty, domain, and effort. `heuristic_v0` uses rule-based features; `logistic_v0` uses a calibrated CPU linear scorer; `llm_v0` uses a fast LLM router emitting `{ difficulty, domain, effort, confidence }` matched against org-level model calibration (failing open to `heuristic_v0`).
     """
 
     """

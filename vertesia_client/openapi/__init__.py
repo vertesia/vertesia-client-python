@@ -137,6 +137,7 @@ __all__ = [
     "AgentRunFeedbackResponse",
     "AgentRunFeedbackStatus",
     "AgentRunLlmEvaluationResult",
+    "AgentRunModulationAudit",
     "AgentRunResponse",
     "AgentRunSearchHit",
     "AgentRunStatus",
@@ -369,6 +370,7 @@ __all__ = [
     "CollectionStatus",
     "ColumnLayout",
     "CompactMessage",
+    "ComparisonCandidateModel",
     "ComparisonExperimentMode",
     "ComparisonExperimentRecord",
     "ComparisonExperimentScorecard",
@@ -914,6 +916,8 @@ __all__ = [
     "Modalities",
     "ModalityDefaults",
     "ModelDefault",
+    "ModelModulationAuditEvent",
+    "ModelModulationKind",
     "ModelOptions",
     "ModelPriceComparison",
     "ModelPriceComparisonResponse",
@@ -994,6 +998,9 @@ __all__ = [
     "OpenAiThinkingOptions",
     "OpenAiTranscriptionOptions",
     "OpenRouterTextOptions",
+    "OrgModelCalibrationRecord",
+    "OrgModelDifficultyBandStats",
+    "OrgModelDomainCalibration",
     "ParallelCollectDefinition",
     "ParallelCollectField",
     "ParallelCollectMode",
@@ -1643,6 +1650,7 @@ from vertesia_client.openapi.models.agent_run_feedback_reason_code import AgentR
 from vertesia_client.openapi.models.agent_run_feedback_response import AgentRunFeedbackResponse as AgentRunFeedbackResponse
 from vertesia_client.openapi.models.agent_run_feedback_status import AgentRunFeedbackStatus as AgentRunFeedbackStatus
 from vertesia_client.openapi.models.agent_run_llm_evaluation_result import AgentRunLlmEvaluationResult as AgentRunLlmEvaluationResult
+from vertesia_client.openapi.models.agent_run_modulation_audit import AgentRunModulationAudit as AgentRunModulationAudit
 from vertesia_client.openapi.models.agent_run_response import AgentRunResponse as AgentRunResponse
 from vertesia_client.openapi.models.agent_run_search_hit import AgentRunSearchHit as AgentRunSearchHit
 from vertesia_client.openapi.models.agent_run_status import AgentRunStatus as AgentRunStatus
@@ -1875,6 +1883,7 @@ from vertesia_client.openapi.models.collection_security_settings_response import
 from vertesia_client.openapi.models.collection_status import CollectionStatus as CollectionStatus
 from vertesia_client.openapi.models.column_layout import ColumnLayout as ColumnLayout
 from vertesia_client.openapi.models.compact_message import CompactMessage as CompactMessage
+from vertesia_client.openapi.models.comparison_candidate_model import ComparisonCandidateModel as ComparisonCandidateModel
 from vertesia_client.openapi.models.comparison_experiment_mode import ComparisonExperimentMode as ComparisonExperimentMode
 from vertesia_client.openapi.models.comparison_experiment_record import ComparisonExperimentRecord as ComparisonExperimentRecord
 from vertesia_client.openapi.models.comparison_experiment_scorecard import ComparisonExperimentScorecard as ComparisonExperimentScorecard
@@ -2420,6 +2429,8 @@ from vertesia_client.openapi.models.mistral_text_options import MistralTextOptio
 from vertesia_client.openapi.models.modalities import Modalities as Modalities
 from vertesia_client.openapi.models.modality_defaults import ModalityDefaults as ModalityDefaults
 from vertesia_client.openapi.models.model_default import ModelDefault as ModelDefault
+from vertesia_client.openapi.models.model_modulation_audit_event import ModelModulationAuditEvent as ModelModulationAuditEvent
+from vertesia_client.openapi.models.model_modulation_kind import ModelModulationKind as ModelModulationKind
 from vertesia_client.openapi.models.model_options import ModelOptions as ModelOptions
 from vertesia_client.openapi.models.model_price_comparison import ModelPriceComparison as ModelPriceComparison
 from vertesia_client.openapi.models.model_price_comparison_response import ModelPriceComparisonResponse as ModelPriceComparisonResponse
@@ -2500,6 +2511,9 @@ from vertesia_client.openapi.models.open_ai_text_options import OpenAiTextOption
 from vertesia_client.openapi.models.open_ai_thinking_options import OpenAiThinkingOptions as OpenAiThinkingOptions
 from vertesia_client.openapi.models.open_ai_transcription_options import OpenAiTranscriptionOptions as OpenAiTranscriptionOptions
 from vertesia_client.openapi.models.open_router_text_options import OpenRouterTextOptions as OpenRouterTextOptions
+from vertesia_client.openapi.models.org_model_calibration_record import OrgModelCalibrationRecord as OrgModelCalibrationRecord
+from vertesia_client.openapi.models.org_model_difficulty_band_stats import OrgModelDifficultyBandStats as OrgModelDifficultyBandStats
+from vertesia_client.openapi.models.org_model_domain_calibration import OrgModelDomainCalibration as OrgModelDomainCalibration
 from vertesia_client.openapi.models.parallel_collect_definition import ParallelCollectDefinition as ParallelCollectDefinition
 from vertesia_client.openapi.models.parallel_collect_field import ParallelCollectField as ParallelCollectField
 from vertesia_client.openapi.models.parallel_collect_mode import ParallelCollectMode as ParallelCollectMode
