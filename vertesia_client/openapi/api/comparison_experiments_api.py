@@ -646,7 +646,7 @@ class ComparisonExperimentsApi:
     ) -> DeleteByIdResult:
         """Reset an org-level Shadow Lab model calibration back to global benchmark priors
 
-        **Required permissions:** `interaction:write`
+        **Required permissions:** `environment:admin`
 
         :param model_key: (required)
         :type model_key: str
@@ -719,7 +719,7 @@ class ComparisonExperimentsApi:
     ) -> ApiResponse[DeleteByIdResult]:
         """Reset an org-level Shadow Lab model calibration back to global benchmark priors
 
-        **Required permissions:** `interaction:write`
+        **Required permissions:** `environment:admin`
 
         :param model_key: (required)
         :type model_key: str
@@ -792,7 +792,7 @@ class ComparisonExperimentsApi:
     ) -> RESTResponseType:
         """Reset an org-level Shadow Lab model calibration back to global benchmark priors
 
-        **Required permissions:** `interaction:write`
+        **Required permissions:** `environment:admin`
 
         :param model_key: (required)
         :type model_key: str

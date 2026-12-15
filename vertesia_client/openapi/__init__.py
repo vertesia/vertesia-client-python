@@ -924,13 +924,19 @@ __all__ = [
     "ModelPricing",
     "ModelSource",
     "ModelType",
+    "ModionEffortModulationConfig",
+    "ModionEffortStrategy",
     "ModionEnvConfig",
     "ModionEnvEntryConfig",
+    "ModionEscalationEnvConfig",
     "ModionOptimizationGoal",
     "ModionRoutingMode",
     "ModionRoutingTier",
     "ModionScorer",
     "ModionTaskDomain",
+    "ModionTurn0RoutingSummary",
+    "ModionVerifyEnvConfig",
+    "ModionVerifyTargetConfig",
     "NamedInteractionExecutionPayload",
     "NodeDefinition",
     "NodeDefinitionBranchesInner",
@@ -2437,13 +2443,19 @@ from vertesia_client.openapi.models.model_price_comparison_response import Model
 from vertesia_client.openapi.models.model_pricing import ModelPricing as ModelPricing
 from vertesia_client.openapi.models.model_source import ModelSource as ModelSource
 from vertesia_client.openapi.models.model_type import ModelType as ModelType
+from vertesia_client.openapi.models.modion_effort_modulation_config import ModionEffortModulationConfig as ModionEffortModulationConfig
+from vertesia_client.openapi.models.modion_effort_strategy import ModionEffortStrategy as ModionEffortStrategy
 from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig as ModionEnvConfig
 from vertesia_client.openapi.models.modion_env_entry_config import ModionEnvEntryConfig as ModionEnvEntryConfig
+from vertesia_client.openapi.models.modion_escalation_env_config import ModionEscalationEnvConfig as ModionEscalationEnvConfig
 from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimizationGoal as ModionOptimizationGoal
 from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode as ModionRoutingMode
 from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier as ModionRoutingTier
 from vertesia_client.openapi.models.modion_scorer import ModionScorer as ModionScorer
 from vertesia_client.openapi.models.modion_task_domain import ModionTaskDomain as ModionTaskDomain
+from vertesia_client.openapi.models.modion_turn0_routing_summary import ModionTurn0RoutingSummary as ModionTurn0RoutingSummary
+from vertesia_client.openapi.models.modion_verify_env_config import ModionVerifyEnvConfig as ModionVerifyEnvConfig
+from vertesia_client.openapi.models.modion_verify_target_config import ModionVerifyTargetConfig as ModionVerifyTargetConfig
 from vertesia_client.openapi.models.named_interaction_execution_payload import NamedInteractionExecutionPayload as NamedInteractionExecutionPayload
 from vertesia_client.openapi.models.node_definition import NodeDefinition as NodeDefinition
 from vertesia_client.openapi.models.node_definition_branches_inner import NodeDefinitionBranchesInner as NodeDefinitionBranchesInner

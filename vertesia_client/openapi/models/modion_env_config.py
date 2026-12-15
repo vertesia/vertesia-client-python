@@ -20,10 +20,13 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.modion_effort_modulation_config import ModionEffortModulationConfig
 from vertesia_client.openapi.models.modion_env_entry_config import ModionEnvEntryConfig
+from vertesia_client.openapi.models.modion_escalation_env_config import ModionEscalationEnvConfig
 from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimizationGoal
 from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode
 from vertesia_client.openapi.models.modion_scorer import ModionScorer
+from vertesia_client.openapi.models.modion_verify_env_config import ModionVerifyEnvConfig
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -40,7 +43,10 @@ class ModionEnvConfig(BaseModel):
     scorer: Optional[ModionScorer] = None
     router_model: Optional[StrictStr] = Field(default=None, description="Optional backing model (`{environment_id}/{model_id}`) used as the Turn-0 classifier when `scorer` is `llm_v0`. Defaults to the first `fast`-tier entry when omitted.")
     router_timeout_ms: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Timeout in milliseconds for the Turn-0 LLM router call before failing open to `heuristic_v0` (default 4000).")
-    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms"]
+    effort_modulation: Optional[ModionEffortModulationConfig] = None
+    escalation: Optional[ModionEscalationEnvConfig] = None
+    verification: Optional[ModionVerifyEnvConfig] = None
+    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms", "effort_modulation", "escalation", "verification"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +93,15 @@ class ModionEnvConfig(BaseModel):
             for _item_entries in self.entries:
                 _items.append(_item_entries.to_dict() if _item_entries is not None else None)
             _dict['entries'] = _items
+        # override the default output from pydantic by calling `to_dict()` of effort_modulation
+        if self.effort_modulation:
+            _dict['effort_modulation'] = self.effort_modulation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of escalation
+        if self.escalation:
+            _dict['escalation'] = self.escalation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of verification
+        if self.verification:
+            _dict['verification'] = self.verification.to_dict()
         return _dict
 
     @classmethod
@@ -106,7 +121,10 @@ class ModionEnvConfig(BaseModel):
             "failover": obj.get("failover"),
             "scorer": obj.get("scorer"),
             "router_model": obj.get("router_model"),
-            "router_timeout_ms": obj.get("router_timeout_ms")
+            "router_timeout_ms": obj.get("router_timeout_ms"),
+            "effort_modulation": ModionEffortModulationConfig.from_dict(obj["effort_modulation"]) if obj.get("effort_modulation") is not None else None,
+            "escalation": ModionEscalationEnvConfig.from_dict(obj["escalation"]) if obj.get("escalation") is not None else None,
+            "verification": ModionVerifyEnvConfig.from_dict(obj["verification"]) if obj.get("verification") is not None else None
         })
         return _obj
 

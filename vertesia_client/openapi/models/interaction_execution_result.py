@@ -32,6 +32,7 @@ from vertesia_client.openapi.models.interaction_execution_configuration import I
 from vertesia_client.openapi.models.interaction_execution_error import InteractionExecutionError
 from vertesia_client.openapi.models.json_schema import JSONSchema
 from vertesia_client.openapi.models.modalities import Modalities
+from vertesia_client.openapi.models.modion_turn0_routing_summary import ModionTurn0RoutingSummary
 from vertesia_client.openapi.models.prompt_cache_diagnostic import PromptCacheDiagnostic
 from vertesia_client.openapi.models.run_source import RunSource
 from vertesia_client.openapi.models.stateless_execution_options import StatelessExecutionOptions
@@ -77,8 +78,9 @@ class InteractionExecutionResult(BaseModel):
     tool_use: Optional[List[ToolUse]] = None
     conversation: Optional[Any] = None
     options: Optional[StatelessExecutionOptions] = None
+    modion_routing: Optional[ModionTurn0RoutingSummary] = Field(default=None, description="Turn-0 routing summary emitted when executed through a `virtual_modion` environment.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "parent", "evaluation", "result", "parameters", "tags", "environment", "modelId", "result_schema", "ttl", "status", "finish_reason", "prompt", "token_use", "prompt_cache_diagnostics", "chunks", "execution_time", "created_at", "updated_at", "config", "inference_profile", "error", "source", "output_modality", "created_by", "updated_by", "workflow", "account", "project", "interaction", "tool_use", "conversation", "options"]
+    __properties: ClassVar[List[str]] = ["id", "parent", "evaluation", "result", "parameters", "tags", "environment", "modelId", "result_schema", "ttl", "status", "finish_reason", "prompt", "token_use", "prompt_cache_diagnostics", "chunks", "execution_time", "created_at", "updated_at", "config", "inference_profile", "error", "source", "output_modality", "created_by", "updated_by", "workflow", "account", "project", "interaction", "tool_use", "conversation", "options", "modion_routing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -172,6 +174,9 @@ class InteractionExecutionResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:
             _dict['options'] = self.options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of modion_routing
+        if self.modion_routing:
+            _dict['modion_routing'] = self.modion_routing.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -231,7 +236,8 @@ class InteractionExecutionResult(BaseModel):
             "interaction": obj.get("interaction"),
             "tool_use": [ToolUse.from_dict(_item) for _item in obj["tool_use"]] if obj.get("tool_use") is not None else None,
             "conversation": obj.get("conversation"),
-            "options": StatelessExecutionOptions.from_dict(obj["options"]) if obj.get("options") is not None else None
+            "options": StatelessExecutionOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
+            "modion_routing": ModionTurn0RoutingSummary.from_dict(obj["modion_routing"]) if obj.get("modion_routing") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

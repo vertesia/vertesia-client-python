@@ -29,6 +29,7 @@ from vertesia_client.openapi.models.execution_run_doc_ref import ExecutionRunDoc
 from vertesia_client.openapi.models.execution_token_usage import ExecutionTokenUsage
 from vertesia_client.openapi.models.externalized_tool_input_ref import ExternalizedToolInputRef
 from vertesia_client.openapi.models.held_mcp_reconnect import HeldMcpReconnect
+from vertesia_client.openapi.models.modion_turn0_routing_summary import ModionTurn0RoutingSummary
 from vertesia_client.openapi.models.pending_mcp_connection import PendingMcpConnection
 from vertesia_client.openapi.models.pending_tool_approval_results import PendingToolApprovalResults
 from vertesia_client.openapi.models.plan import Plan
@@ -92,8 +93,9 @@ class ConversationState(BaseModel):
     agent_run_id: Optional[StrictStr] = Field(default=None, description="The AgentRun ID (MongoDB _id) that owns this conversation. Used for artifact storage paths: agents/{agent_run_id}/ Undefined for legacy workflows started before the AgentRun system.")
     launch_id: Optional[StrictStr] = Field(default=None, description="For workstreams: the launch ID assigned by the parent workflow. When set, artifacts are stored under agents/{agent_run_id}/workstreams/{launch_id}/ to consolidate all artifacts under the parent agent run.")
     app_version: Optional[StrictStr] = Field(default=None, description="The exact app version this run is pinned to, derived from the `@version` on the started interaction ref / the `x-vertesia-app-version` header at start. Persisted on the state so it survives resume, and applied to the activity client (`withAppVersion`) so every app-owned ref the run resolves — interactions, types, processes, tools — targets this version instead of the current/promoted one. Undefined → current/promoted. Resolution-time only; never a stored capability-ref version.")
+    modion_routing: Optional[ModionTurn0RoutingSummary] = Field(default=None, description="Turn-0 routing summary captured from a `virtual_modion` conversation start.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["run", "environment", "options", "tool_use", "tool_approval_mode", "tool_approval_grants", "pending_tool_approval_results", "latest_user_message", "tool_input_refs", "output", "token_usage", "parent", "ancestors", "task_id", "plan", "debug", "strip_options", "conversation_artifacts_base_url", "tool_reference", "tool_catalog_storage_id", "active_tool_names", "pinned_tool_names", "used_skills", "streaming_enabled", "checkpoint_threshold", "checkpoint_tokens", "budget", "user_channels", "resolvedInteraction", "end_conversation", "unlocked_tools", "latest_activity_id", "latest_streaming_id", "skill_instructions_delivered", "initialization_call_ids", "disabled_mcp_collections", "pending_mcp_connections", "held_mcp_reconnects", "active_activity_group_id", "finish_reason", "llm_attempt", "agent_run_id", "launch_id", "app_version"]
+    __properties: ClassVar[List[str]] = ["run", "environment", "options", "tool_use", "tool_approval_mode", "tool_approval_grants", "pending_tool_approval_results", "latest_user_message", "tool_input_refs", "output", "token_usage", "parent", "ancestors", "task_id", "plan", "debug", "strip_options", "conversation_artifacts_base_url", "tool_reference", "tool_catalog_storage_id", "active_tool_names", "pinned_tool_names", "used_skills", "streaming_enabled", "checkpoint_threshold", "checkpoint_tokens", "budget", "user_channels", "resolvedInteraction", "end_conversation", "unlocked_tools", "latest_activity_id", "latest_streaming_id", "skill_instructions_delivered", "initialization_call_ids", "disabled_mcp_collections", "pending_mcp_connections", "held_mcp_reconnects", "active_activity_group_id", "finish_reason", "llm_attempt", "agent_run_id", "launch_id", "app_version", "modion_routing"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -225,6 +227,9 @@ class ConversationState(BaseModel):
             for _item_held_mcp_reconnects in self.held_mcp_reconnects:
                 _items.append(_item_held_mcp_reconnects.to_dict() if _item_held_mcp_reconnects is not None else None)
             _dict['held_mcp_reconnects'] = _items
+        # override the default output from pydantic by calling `to_dict()` of modion_routing
+        if self.modion_routing:
+            _dict['modion_routing'] = self.modion_routing.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -295,7 +300,8 @@ class ConversationState(BaseModel):
             "llm_attempt": obj.get("llm_attempt"),
             "agent_run_id": obj.get("agent_run_id"),
             "launch_id": obj.get("launch_id"),
-            "app_version": obj.get("app_version")
+            "app_version": obj.get("app_version"),
+            "modion_routing": ModionTurn0RoutingSummary.from_dict(obj["modion_routing"]) if obj.get("modion_routing") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -17,11 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
 from vertesia_client.openapi.models.inference_profile_snapshot import InferenceProfileSnapshot
 from vertesia_client.openapi.models.model_options import ModelOptions
 from vertesia_client.openapi.models.model_source import ModelSource
+from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig
 from vertesia_client.openapi.models.resolved_environment_info import ResolvedEnvironmentInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,7 +37,8 @@ class ResolvedRuntimeConfig(BaseModel):
     model_source: ModelSource
     inference_profile: Optional[InferenceProfileSnapshot] = None
     model_options: Optional[ModelOptions] = None
-    __properties: ClassVar[List[str]] = ["environment", "model", "model_source", "inference_profile", "model_options"]
+    modion_config: Optional[ModionEnvConfig] = Field(default=None, description="Sanitized Modion environment configuration returned when the resolved environment uses the `virtual_modion` provider.")
+    __properties: ClassVar[List[str]] = ["environment", "model", "model_source", "inference_profile", "model_options", "modion_config"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,9 @@ class ResolvedRuntimeConfig(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of model_options
         if self.model_options:
             _dict['model_options'] = self.model_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of modion_config
+        if self.modion_config:
+            _dict['modion_config'] = self.modion_config.to_dict()
         return _dict
 
     @classmethod
@@ -102,7 +107,8 @@ class ResolvedRuntimeConfig(BaseModel):
             "model": obj.get("model"),
             "model_source": obj.get("model_source"),
             "inference_profile": InferenceProfileSnapshot.from_dict(obj["inference_profile"]) if obj.get("inference_profile") is not None else None,
-            "model_options": ModelOptions.from_dict(obj["model_options"]) if obj.get("model_options") is not None else None
+            "model_options": ModelOptions.from_dict(obj["model_options"]) if obj.get("model_options") is not None else None,
+            "modion_config": ModionEnvConfig.from_dict(obj["modion_config"]) if obj.get("modion_config") is not None else None
         })
         return _obj
 
