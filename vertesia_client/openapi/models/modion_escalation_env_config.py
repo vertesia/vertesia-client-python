@@ -34,7 +34,7 @@ class ModionEscalationEnvConfig(BaseModel):
     target_environment: Optional[StrictStr] = Field(default=None, description="Optional concrete backing environment ID for mid-run escalation.")
     target_model: Optional[StrictStr] = Field(default=None, description="Optional concrete model ID within `target_environment` for mid-run escalation.")
     target_effort: Optional[ReasoningEffort] = Field(default=None, description="Optional reasoning effort pinned after escalating to the target model.")
-    escalate_after_tool_turns: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Completed tool turns before escalating an active fast or balanced run (1–50).")
+    escalate_after_tool_turns: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Completed tool turns before escalating an active fast or balanced run (0 disables turn-count escalation; 1–50 enables it).")
     escalate_on_error_count: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Consecutive erroring tool turns required to trigger model escalation (1–10).")
     escalate_on_stall: Optional[StrictBool] = Field(default=None, description="Escalate when the tool loop triggers stall or recovery handling.")
     escalate_on_uncertainty: Optional[StrictBool] = Field(default=None, description="Escalate when a fast or balanced model emits an inability or uncertainty cue.")

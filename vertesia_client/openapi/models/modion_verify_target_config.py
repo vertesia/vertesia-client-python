@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, Optional
+from typing_extensions import Annotated
 from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +33,8 @@ class ModionVerifyTargetConfig(BaseModel):
     environment: Optional[StrictStr] = Field(default=None, description="Optional concrete backing environment ID for the verifier model.")
     model: Optional[StrictStr] = Field(default=None, description="Optional concrete model ID for the verifier model.")
     effort: Optional[ReasoningEffort] = Field(default=None, description="Optional reasoning effort applied during the verification pass.")
-    __properties: ClassVar[List[str]] = ["profile_id", "environment", "model", "effort"]
+    family: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional explicit model family identifier for this verifier, overriding built-in model-name heuristics.")
+    __properties: ClassVar[List[str]] = ["profile_id", "environment", "model", "effort", "family"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,7 +90,8 @@ class ModionVerifyTargetConfig(BaseModel):
             "profile_id": obj.get("profile_id"),
             "environment": obj.get("environment"),
             "model": obj.get("model"),
-            "effort": obj.get("effort")
+            "effort": obj.get("effort"),
+            "family": obj.get("family")
         })
         return _obj
 

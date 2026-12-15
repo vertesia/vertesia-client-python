@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, Optional, Union
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.inference_profile_invocation import InferenceProfileInvocation
 from vertesia_client.openapi.models.model_options import ModelOptions
+from vertesia_client.openapi.models.modion_model_routing_metadata import ModionModelRoutingMetadata
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -39,11 +40,12 @@ class InferenceProfileRecord(BaseModel):
     invocation: Optional[InferenceProfileInvocation] = None
     decision_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Minimum confidence a decision answer needs to be used, overriding the interaction's own threshold. Confidence means different things per provider, so set it per profile.")
     audit_sample_rate: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="With invocation `decide`: the share of runs that also run regular inference, to compare the two after the switch. Absent means none.")
+    routing: Optional[ModionModelRoutingMetadata] = None
     id: Annotated[str, Field(strict=True)]
     project: StrictStr
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["name", "description", "environment", "model", "model_options", "invocation", "decision_threshold", "audit_sample_rate", "id", "project", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["name", "description", "environment", "model", "model_options", "invocation", "decision_threshold", "audit_sample_rate", "routing", "id", "project", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +89,9 @@ class InferenceProfileRecord(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of model_options
         if self.model_options:
             _dict['model_options'] = self.model_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of routing
+        if self.routing:
+            _dict['routing'] = self.routing.to_dict()
         return _dict
 
     @classmethod
@@ -107,6 +112,7 @@ class InferenceProfileRecord(BaseModel):
             "invocation": obj.get("invocation"),
             "decision_threshold": obj.get("decision_threshold"),
             "audit_sample_rate": obj.get("audit_sample_rate"),
+            "routing": ModionModelRoutingMetadata.from_dict(obj["routing"]) if obj.get("routing") is not None else None,
             "id": obj.get("id"),
             "project": obj.get("project"),
             "created_at": obj.get("created_at"),

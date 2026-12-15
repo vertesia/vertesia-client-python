@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.modion_domain_ceilings import ModionDomainCeilings
+from vertesia_client.openapi.models.modion_effort_cache_regime import ModionEffortCacheRegime
 from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier
 from vertesia_client.openapi.models.modion_task_domain import ModionTaskDomain
 from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort
@@ -32,7 +34,7 @@ class ModionEnvEntryConfig(BaseModel):
     ModionEnvEntryConfig
     """ # noqa: E501
     model: StrictStr = Field(description="Concrete backing model identifier in `{environment_id}/{model_id}` format.")
-    profile_id: Optional[StrictStr] = Field(default=None, description="Optional InferenceProfile ID in the executing project whose model options and effort defaults apply when this candidate is selected.")
+    profile_id: Optional[StrictStr] = Field(default=None, description="Optional InferenceProfile ID in the executing project whose model options, effort defaults, and routing metadata apply when this candidate is selected.")
     tier: Optional[ModionRoutingTier] = None
     effort: Optional[ReasoningEffort] = None
     priority: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Tie-breaker priority within the same tier (higher is preferred).")
@@ -40,7 +42,12 @@ class ModionEnvEntryConfig(BaseModel):
     supports_multimodal: Optional[StrictBool] = Field(default=None, description="Optional explicit override indicating whether this candidate accepts multimodal inputs.")
     strengths: Optional[List[ModionTaskDomain]] = Field(default=None, description="Optional calibrated task-domain strengths for this candidate (e.g. `doc_research`, `coding`, `legal_security`), overriding org/global domain priors.")
     difficulty_ceiling: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Optional explicit maximum task difficulty (0..1) this candidate handles at parity, overriding org-level Shadow Lab and global benchmark capability ceilings.")
-    __properties: ClassVar[List[str]] = ["model", "profile_id", "tier", "effort", "priority", "cost_weight", "supports_multimodal", "strengths", "difficulty_ceiling"]
+    domain_ceilings: Optional[ModionDomainCeilings] = None
+    family: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional explicit model family identifier used for cross-family verification, overriding built-in model-name heuristics.")
+    cache_regime: Optional[ModionEffortCacheRegime] = None
+    paid_cache_write: Optional[StrictBool] = Field(default=None, description="Optional explicit override indicating whether switching into a cold effort cache bucket incurs a paid cache-write surcharge.")
+    max_normal_effort: Optional[ReasoningEffort] = Field(default=None, description="Optional maximum reasoning effort allowed on normal turns before severe errors or stalls unlock higher effort.")
+    __properties: ClassVar[List[str]] = ["model", "profile_id", "tier", "effort", "priority", "cost_weight", "supports_multimodal", "strengths", "difficulty_ceiling", "domain_ceilings", "family", "cache_regime", "paid_cache_write", "max_normal_effort"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +88,9 @@ class ModionEnvEntryConfig(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of domain_ceilings
+        if self.domain_ceilings:
+            _dict['domain_ceilings'] = self.domain_ceilings.to_dict()
         return _dict
 
     @classmethod
@@ -101,7 +111,12 @@ class ModionEnvEntryConfig(BaseModel):
             "cost_weight": obj.get("cost_weight"),
             "supports_multimodal": obj.get("supports_multimodal"),
             "strengths": obj.get("strengths"),
-            "difficulty_ceiling": obj.get("difficulty_ceiling")
+            "difficulty_ceiling": obj.get("difficulty_ceiling"),
+            "domain_ceilings": ModionDomainCeilings.from_dict(obj["domain_ceilings"]) if obj.get("domain_ceilings") is not None else None,
+            "family": obj.get("family"),
+            "cache_regime": obj.get("cache_regime"),
+            "paid_cache_write": obj.get("paid_cache_write"),
+            "max_normal_effort": obj.get("max_normal_effort")
         })
         return _obj
 

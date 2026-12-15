@@ -924,11 +924,14 @@ __all__ = [
     "ModelPricing",
     "ModelSource",
     "ModelType",
+    "ModionDomainCeilings",
+    "ModionEffortCacheRegime",
     "ModionEffortModulationConfig",
     "ModionEffortStrategy",
     "ModionEnvConfig",
     "ModionEnvEntryConfig",
     "ModionEscalationEnvConfig",
+    "ModionModelRoutingMetadata",
     "ModionOptimizationGoal",
     "ModionRoutingMode",
     "ModionRoutingTier",
@@ -2443,11 +2446,14 @@ from vertesia_client.openapi.models.model_price_comparison_response import Model
 from vertesia_client.openapi.models.model_pricing import ModelPricing as ModelPricing
 from vertesia_client.openapi.models.model_source import ModelSource as ModelSource
 from vertesia_client.openapi.models.model_type import ModelType as ModelType
+from vertesia_client.openapi.models.modion_domain_ceilings import ModionDomainCeilings as ModionDomainCeilings
+from vertesia_client.openapi.models.modion_effort_cache_regime import ModionEffortCacheRegime as ModionEffortCacheRegime
 from vertesia_client.openapi.models.modion_effort_modulation_config import ModionEffortModulationConfig as ModionEffortModulationConfig
 from vertesia_client.openapi.models.modion_effort_strategy import ModionEffortStrategy as ModionEffortStrategy
 from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig as ModionEnvConfig
 from vertesia_client.openapi.models.modion_env_entry_config import ModionEnvEntryConfig as ModionEnvEntryConfig
 from vertesia_client.openapi.models.modion_escalation_env_config import ModionEscalationEnvConfig as ModionEscalationEnvConfig
+from vertesia_client.openapi.models.modion_model_routing_metadata import ModionModelRoutingMetadata as ModionModelRoutingMetadata
 from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimizationGoal as ModionOptimizationGoal
 from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode as ModionRoutingMode
 from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier as ModionRoutingTier

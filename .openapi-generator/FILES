@@ -902,11 +902,14 @@ vertesia_client/openapi/models/model_price_comparison_response.py
 vertesia_client/openapi/models/model_pricing.py
 vertesia_client/openapi/models/model_source.py
 vertesia_client/openapi/models/model_type.py
+vertesia_client/openapi/models/modion_domain_ceilings.py
+vertesia_client/openapi/models/modion_effort_cache_regime.py
 vertesia_client/openapi/models/modion_effort_modulation_config.py
 vertesia_client/openapi/models/modion_effort_strategy.py
 vertesia_client/openapi/models/modion_env_config.py
 vertesia_client/openapi/models/modion_env_entry_config.py
 vertesia_client/openapi/models/modion_escalation_env_config.py
+vertesia_client/openapi/models/modion_model_routing_metadata.py
 vertesia_client/openapi/models/modion_optimization_goal.py
 vertesia_client/openapi/models/modion_routing_mode.py
 vertesia_client/openapi/models/modion_routing_tier.py

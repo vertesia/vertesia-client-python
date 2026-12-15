@@ -27,6 +27,7 @@ from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimi
 from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode
 from vertesia_client.openapi.models.modion_scorer import ModionScorer
 from vertesia_client.openapi.models.modion_verify_env_config import ModionVerifyEnvConfig
+from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -43,10 +44,12 @@ class ModionEnvConfig(BaseModel):
     scorer: Optional[ModionScorer] = None
     router_model: Optional[StrictStr] = Field(default=None, description="Optional backing model (`{environment_id}/{model_id}`) used as the Turn-0 classifier when `scorer` is `llm_v0`. Defaults to the first `fast`-tier entry when omitted.")
     router_timeout_ms: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Timeout in milliseconds for the Turn-0 LLM router call before failing open to `heuristic_v0` (default 4000).")
+    router_effort: Optional[ReasoningEffort] = Field(default=None, description="Optional explicit reasoning effort sent to `router_model` during Turn-0 and Turn-N classification, overriding built-in model capability heuristics.")
+    router_max_tokens: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Optional explicit max output tokens sent to `router_model` during Turn-0 and Turn-N classification (32–2048).")
     effort_modulation: Optional[ModionEffortModulationConfig] = None
     escalation: Optional[ModionEscalationEnvConfig] = None
     verification: Optional[ModionVerifyEnvConfig] = None
-    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms", "effort_modulation", "escalation", "verification"]
+    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms", "router_effort", "router_max_tokens", "effort_modulation", "escalation", "verification"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +125,8 @@ class ModionEnvConfig(BaseModel):
             "scorer": obj.get("scorer"),
             "router_model": obj.get("router_model"),
             "router_timeout_ms": obj.get("router_timeout_ms"),
+            "router_effort": obj.get("router_effort"),
+            "router_max_tokens": obj.get("router_max_tokens"),
             "effort_modulation": ModionEffortModulationConfig.from_dict(obj["effort_modulation"]) if obj.get("effort_modulation") is not None else None,
             "escalation": ModionEscalationEnvConfig.from_dict(obj["escalation"]) if obj.get("escalation") is not None else None,
             "verification": ModionVerifyEnvConfig.from_dict(obj["verification"]) if obj.get("verification") is not None else None

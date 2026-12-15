@@ -857,11 +857,14 @@ from vertesia_client.openapi.models.model_price_comparison_response import Model
 from vertesia_client.openapi.models.model_pricing import ModelPricing
 from vertesia_client.openapi.models.model_source import ModelSource
 from vertesia_client.openapi.models.model_type import ModelType
+from vertesia_client.openapi.models.modion_domain_ceilings import ModionDomainCeilings
+from vertesia_client.openapi.models.modion_effort_cache_regime import ModionEffortCacheRegime
 from vertesia_client.openapi.models.modion_effort_modulation_config import ModionEffortModulationConfig
 from vertesia_client.openapi.models.modion_effort_strategy import ModionEffortStrategy
 from vertesia_client.openapi.models.modion_env_config import ModionEnvConfig
 from vertesia_client.openapi.models.modion_env_entry_config import ModionEnvEntryConfig
 from vertesia_client.openapi.models.modion_escalation_env_config import ModionEscalationEnvConfig
+from vertesia_client.openapi.models.modion_model_routing_metadata import ModionModelRoutingMetadata
 from vertesia_client.openapi.models.modion_optimization_goal import ModionOptimizationGoal
 from vertesia_client.openapi.models.modion_routing_mode import ModionRoutingMode
 from vertesia_client.openapi.models.modion_routing_tier import ModionRoutingTier
