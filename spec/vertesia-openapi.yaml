@@ -26852,9 +26852,10 @@ components:
           items:
             type: string
             minLength: 1
-          description: Optional restriction on delegable Vertesia permissions, excluding
-            account:admin. Omit to use the user’s current permissions. An
-            explicit list further restricts the grant.
+          description: Optional restriction on delegable Vertesia permissions. Omit to use
+            the user’s current permissions, without account:admin. An explicit
+            list further restricts the grant, and is the only way to delegate
+            account:admin.
         app_name:
           type: string
           minLength: 1
@@ -26976,9 +26977,10 @@ components:
           items:
             type: string
             minLength: 1
-          description: Optional restriction on delegable Vertesia permissions, excluding
-            account:admin. Omit to use the user’s current permissions. An
-            explicit list further restricts the grant.
+          description: Optional restriction on delegable Vertesia permissions. Omit to use
+            the user’s current permissions, without account:admin. An explicit
+            list further restricts the grant, and is the only way to delegate
+            account:admin.
         app_name:
           anyOf:
             - type: string
@@ -58941,11 +58943,12 @@ paths:
         - OIDC Federation
       summary: Create an OIDC federation connection
       description: >-
-        Organization administrator sessions require `account:admin`. Repeating
-        the same provisioning policy returns the original connection. GitHub
-        Actions, GitLab.com and Google issuers require a recognized immutable
-        signed tenant or application binding in required_claims, such as
-        repository_id, namespace_id or azp.
+        Organization administrator sessions require `account:admin`. An account
+        provisioning credential cannot list `account:admin` in allowed_scopes.
+        Repeating the same provisioning policy returns the original connection.
+        GitHub Actions, GitLab.com and Google issuers require a recognized
+        immutable signed tenant or application binding in required_claims, such
+        as repository_id, namespace_id or azp.
 
 
         **Required permissions:** `account:admin`
