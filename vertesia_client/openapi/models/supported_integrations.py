@@ -29,6 +29,7 @@ class SupportedIntegrations(str, Enum):
     GLADIA = 'gladia'
     GITHUB = 'github'
     AWS = 'aws'
+    AZURE = 'azure'
     MAGIC_PDF = 'magic_pdf'
     SERPER = 'serper'
     EXA = 'exa'

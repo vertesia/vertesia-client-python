@@ -7653,6 +7653,29 @@ components:
         - part_size
         - url
       additionalProperties: false
+    AzureConfiguration:
+      type: object
+      properties:
+        integration:
+          $ref: "#/components/schemas/SupportedIntegrations_azure"
+        enabled:
+          type: boolean
+        tenant_id:
+          type: string
+          description: Microsoft Entra tenant ID (GUID) of the application or managed
+            identity that reads the storage.
+        client_id:
+          type: string
+          description: Client ID (GUID) of the Entra application or user-assigned managed
+            identity whose federated credential trusts this project (subject
+            `azure-blob:project:<organization_id>:<project_id>`).
+      required:
+        - integration
+        - enabled
+      additionalProperties: false
+      description: Access to Azure Blob Storage accounts outside Vertesia, such as an
+        import source named `az://<container>/<path>#<storage_account>`, through
+        Entra workload identity federation.
     AzureFoundryChatOptions:
       type: object
       properties:
@@ -29775,6 +29798,7 @@ components:
         - $ref: "#/components/schemas/GladiaConfigurationInput"
         - $ref: "#/components/schemas/GithubConfigurationInput"
         - $ref: "#/components/schemas/AwsConfiguration"
+        - $ref: "#/components/schemas/AzureConfiguration"
         - $ref: "#/components/schemas/MagicPdfConfiguration"
         - $ref: "#/components/schemas/SerperConfigurationInput"
         - $ref: "#/components/schemas/ExaConfigurationInput"
@@ -29790,6 +29814,7 @@ components:
           gladia: "#/components/schemas/GladiaConfigurationInput"
           github: "#/components/schemas/GithubConfigurationInput"
           aws: "#/components/schemas/AwsConfiguration"
+          azure: "#/components/schemas/AzureConfiguration"
           magic_pdf: "#/components/schemas/MagicPdfConfiguration"
           serper: "#/components/schemas/SerperConfigurationInput"
           exa: "#/components/schemas/ExaConfigurationInput"
@@ -29801,6 +29826,7 @@ components:
         - $ref: "#/components/schemas/GladiaConfiguration"
         - $ref: "#/components/schemas/GithubConfiguration"
         - $ref: "#/components/schemas/AwsConfiguration"
+        - $ref: "#/components/schemas/AzureConfiguration"
         - $ref: "#/components/schemas/MagicPdfConfiguration"
         - $ref: "#/components/schemas/SerperConfiguration"
         - $ref: "#/components/schemas/ExaConfiguration"
@@ -29816,6 +29842,7 @@ components:
           gladia: "#/components/schemas/GladiaConfiguration"
           github: "#/components/schemas/GithubConfiguration"
           aws: "#/components/schemas/AwsConfiguration"
+          azure: "#/components/schemas/AzureConfiguration"
           magic_pdf: "#/components/schemas/MagicPdfConfiguration"
           serper: "#/components/schemas/SerperConfiguration"
           exa: "#/components/schemas/ExaConfiguration"
@@ -34505,6 +34532,7 @@ components:
         - gladia
         - github
         - aws
+        - azure
         - magic_pdf
         - serper
         - exa
@@ -34517,6 +34545,9 @@ components:
     SupportedIntegrations_aws:
       type: string
       const: aws
+    SupportedIntegrations_azure:
+      type: string
+      const: azure
     SupportedIntegrations_exa:
       type: string
       const: exa

@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Any, List, Optional
 from vertesia_client.openapi.models.ask_user_webhook_configuration_input import AskUserWebhookConfigurationInput
 from vertesia_client.openapi.models.aws_configuration import AwsConfiguration
+from vertesia_client.openapi.models.azure_configuration import AzureConfiguration
 from vertesia_client.openapi.models.exa_configuration_input import ExaConfigurationInput
 from vertesia_client.openapi.models.github_configuration_input import GithubConfigurationInput
 from vertesia_client.openapi.models.gladia_configuration_input import GladiaConfigurationInput
@@ -32,7 +33,7 @@ from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-PROJECTINTEGRATIONCONFIGREQUEST_ONE_OF_SCHEMAS = ["AskUserWebhookConfigurationInput", "AwsConfiguration", "ExaConfigurationInput", "GithubConfigurationInput", "GladiaConfigurationInput", "LinkupConfigurationInput", "MagicPdfConfiguration", "ResendConfigurationInput", "SerperConfigurationInput"]
+PROJECTINTEGRATIONCONFIGREQUEST_ONE_OF_SCHEMAS = ["AskUserWebhookConfigurationInput", "AwsConfiguration", "AzureConfiguration", "ExaConfigurationInput", "GithubConfigurationInput", "GladiaConfigurationInput", "LinkupConfigurationInput", "MagicPdfConfiguration", "ResendConfigurationInput", "SerperConfigurationInput"]
 
 class ProjectIntegrationConfigRequest(BaseModel):
     """
@@ -44,20 +45,22 @@ class ProjectIntegrationConfigRequest(BaseModel):
     oneof_schema_2_validator: Optional[GithubConfigurationInput] = None
     # data type: AwsConfiguration
     oneof_schema_3_validator: Optional[AwsConfiguration] = None
+    # data type: AzureConfiguration
+    oneof_schema_4_validator: Optional[AzureConfiguration] = None
     # data type: MagicPdfConfiguration
-    oneof_schema_4_validator: Optional[MagicPdfConfiguration] = None
+    oneof_schema_5_validator: Optional[MagicPdfConfiguration] = None
     # data type: SerperConfigurationInput
-    oneof_schema_5_validator: Optional[SerperConfigurationInput] = None
+    oneof_schema_6_validator: Optional[SerperConfigurationInput] = None
     # data type: ExaConfigurationInput
-    oneof_schema_6_validator: Optional[ExaConfigurationInput] = None
+    oneof_schema_7_validator: Optional[ExaConfigurationInput] = None
     # data type: LinkupConfigurationInput
-    oneof_schema_7_validator: Optional[LinkupConfigurationInput] = None
+    oneof_schema_8_validator: Optional[LinkupConfigurationInput] = None
     # data type: ResendConfigurationInput
-    oneof_schema_8_validator: Optional[ResendConfigurationInput] = None
+    oneof_schema_9_validator: Optional[ResendConfigurationInput] = None
     # data type: AskUserWebhookConfigurationInput
-    oneof_schema_9_validator: Optional[AskUserWebhookConfigurationInput] = None
-    actual_instance: Optional[Union[AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput]] = None
-    one_of_schemas: Set[str] = { "AskUserWebhookConfigurationInput", "AwsConfiguration", "ExaConfigurationInput", "GithubConfigurationInput", "GladiaConfigurationInput", "LinkupConfigurationInput", "MagicPdfConfiguration", "ResendConfigurationInput", "SerperConfigurationInput" }
+    oneof_schema_10_validator: Optional[AskUserWebhookConfigurationInput] = None
+    actual_instance: Optional[Union[AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput]] = None
+    one_of_schemas: Set[str] = { "AskUserWebhookConfigurationInput", "AwsConfiguration", "AzureConfiguration", "ExaConfigurationInput", "GithubConfigurationInput", "GladiaConfigurationInput", "LinkupConfigurationInput", "MagicPdfConfiguration", "ResendConfigurationInput", "SerperConfigurationInput" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -98,6 +101,11 @@ class ProjectIntegrationConfigRequest(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AwsConfiguration`")
         else:
             match += 1
+        # validate data type: AzureConfiguration
+        if not isinstance(v, AzureConfiguration):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureConfiguration`")
+        else:
+            match += 1
         # validate data type: MagicPdfConfiguration
         if not isinstance(v, MagicPdfConfiguration):
             error_messages.append(f"Error! Input type `{type(v)}` is not `MagicPdfConfiguration`")
@@ -130,10 +138,10 @@ class ProjectIntegrationConfigRequest(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in ProjectIntegrationConfigRequest with oneOf schemas: AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -187,7 +195,7 @@ class ProjectIntegrationConfigRequest(BaseModel):
         """Returns the object represented by the json string, dispatched on `integration`"""
         data = json.loads(json_str)
         tag = data.get('integration') if isinstance(data, dict) else None
-        branches = {'gladia': GladiaConfigurationInput, 'github': GithubConfigurationInput, 'aws': AwsConfiguration, 'magic_pdf': MagicPdfConfiguration, 'serper': SerperConfigurationInput, 'exa': ExaConfigurationInput, 'linkup': LinkupConfigurationInput, 'resend': ResendConfigurationInput, 'ask_user_webhook': AskUserWebhookConfigurationInput}
+        branches = {'gladia': GladiaConfigurationInput, 'github': GithubConfigurationInput, 'aws': AwsConfiguration, 'azure': AzureConfiguration, 'magic_pdf': MagicPdfConfiguration, 'serper': SerperConfigurationInput, 'exa': ExaConfigurationInput, 'linkup': LinkupConfigurationInput, 'resend': ResendConfigurationInput, 'ask_user_webhook': AskUserWebhookConfigurationInput}
         if isinstance(tag, str) and tag in branches:
             instance = cls.model_construct()
             instance.actual_instance = branches[tag].from_json(json_str)
@@ -207,7 +215,7 @@ class ProjectIntegrationConfigRequest(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AskUserWebhookConfigurationInput, AwsConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AskUserWebhookConfigurationInput, AwsConfiguration, AzureConfiguration, ExaConfigurationInput, GithubConfigurationInput, GladiaConfigurationInput, LinkupConfigurationInput, MagicPdfConfiguration, ResendConfigurationInput, SerperConfigurationInput]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

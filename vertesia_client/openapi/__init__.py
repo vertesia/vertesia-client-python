@@ -312,6 +312,7 @@ __all__ = [
     "AvailableAIModel",
     "AwsConfiguration",
     "AzureBlockBlobUploadSession",
+    "AzureConfiguration",
     "AzureFoundryChatOptions",
     "BatchQueryPayload",
     "BatchQueryPayloadQueriesInner",
@@ -1296,6 +1297,7 @@ __all__ = [
     "SupportedIntegrations",
     "SupportedIntegrationsAskUserWebhook",
     "SupportedIntegrationsAws",
+    "SupportedIntegrationsAzure",
     "SupportedIntegrationsExa",
     "SupportedIntegrationsGithub",
     "SupportedIntegrationsGladia",
@@ -1834,6 +1836,7 @@ from vertesia_client.openapi.models.autonomous_run_response import AutonomousRun
 from vertesia_client.openapi.models.available_ai_model import AvailableAIModel as AvailableAIModel
 from vertesia_client.openapi.models.aws_configuration import AwsConfiguration as AwsConfiguration
 from vertesia_client.openapi.models.azure_block_blob_upload_session import AzureBlockBlobUploadSession as AzureBlockBlobUploadSession
+from vertesia_client.openapi.models.azure_configuration import AzureConfiguration as AzureConfiguration
 from vertesia_client.openapi.models.azure_foundry_chat_options import AzureFoundryChatOptions as AzureFoundryChatOptions
 from vertesia_client.openapi.models.batch_query_payload import BatchQueryPayload as BatchQueryPayload
 from vertesia_client.openapi.models.batch_query_payload_queries_inner import BatchQueryPayloadQueriesInner as BatchQueryPayloadQueriesInner
@@ -2818,6 +2821,7 @@ from vertesia_client.openapi.models.supported_embedding_types import SupportedEm
 from vertesia_client.openapi.models.supported_integrations import SupportedIntegrations as SupportedIntegrations
 from vertesia_client.openapi.models.supported_integrations_ask_user_webhook import SupportedIntegrationsAskUserWebhook as SupportedIntegrationsAskUserWebhook
 from vertesia_client.openapi.models.supported_integrations_aws import SupportedIntegrationsAws as SupportedIntegrationsAws
+from vertesia_client.openapi.models.supported_integrations_azure import SupportedIntegrationsAzure as SupportedIntegrationsAzure
 from vertesia_client.openapi.models.supported_integrations_exa import SupportedIntegrationsExa as SupportedIntegrationsExa
 from vertesia_client.openapi.models.supported_integrations_github import SupportedIntegrationsGithub as SupportedIntegrationsGithub
 from vertesia_client.openapi.models.supported_integrations_gladia import SupportedIntegrationsGladia as SupportedIntegrationsGladia
