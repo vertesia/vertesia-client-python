@@ -4205,6 +4205,15 @@ components:
             $ref: "#/components/schemas/McpConnectionParameter"
           description: Shared MCP installation parameters available to every collection.
             Collection-local names must not overlap.
+        accessible_apps:
+          type: array
+          items:
+            type: string
+            pattern: ^(?:@[a-z0-9]+(?:-[a-z0-9]+)*\/)?[a-z0-9]+(?:-[a-z0-9]+)*$
+          description: Other app names this app may access in the session project. The app
+            itself is always included. Tokens retain only names the user can
+            already access. Applies to default installations only; does not
+            grant permissions or membership.
         oauth_scopes:
           type: array
           items:
@@ -4436,6 +4445,15 @@ components:
             type: string
           description: Publisher-managed maximum OAuth scopes this app may request. App
             code and version promotion cannot expand this permission ceiling.
+        accessible_apps:
+          type: array
+          items:
+            type: string
+            pattern: ^(?:@[a-z0-9]+(?:-[a-z0-9]+)*\/)?[a-z0-9]+(?:-[a-z0-9]+)*$
+          description: Other app names this app may access in the session project. The app
+            itself is always included. Tokens retain only names the user can
+            already access. Applies to default installations only; does not
+            grant permissions or membership.
         oauth_client:
           $ref: "#/components/schemas/AppOAuthClientConfig"
         name:
@@ -4977,6 +4995,58 @@ components:
       additionalProperties: false
       description: One entry in an app git-repo directory listing
         (see  {@link  AppRepoTree } ).
+    AppRuntimeSettings:
+      type: object
+      properties:
+        max_bundle_bytes:
+          type: integer
+          minimum: 4194304
+          maximum: 33554432
+          description: Configured allowance for the final minified, uncompressed server
+            JavaScript entry file, in bytes. Omission uses the deployment
+            default. This does not change request/response size or worker memory
+            limits.
+      description: Managed app runtime overrides, separate from the manifest and
+        immutable versions. Publishing or promoting a version must preserve
+        these settings.
+    AppRuntimeSettingsResponse:
+      type: object
+      properties:
+        settings:
+          $ref: "#/components/schemas/AppRuntimeSettings"
+        bundle_limits:
+          type: object
+          properties:
+            min_bytes:
+              type: integer
+              minimum: 4194304
+              maximum: 33554432
+              description: Smallest configured allowance accepted by this deployment.
+            max_bytes:
+              type: integer
+              minimum: 4194304
+              maximum: 33554432
+              description: Largest configured allowance accepted by this deployment.
+            default_bytes:
+              type: integer
+              minimum: 4194304
+              maximum: 33554432
+              description: Allowance used when the app has no override.
+            effective_bytes:
+              type: integer
+              minimum: 4194304
+              maximum: 33554432
+              description: Allowance enforced for this app under the current deployment
+                policy. Never exceeds max_bytes, including when an existing
+                override exceeds a subsequently lowered deployment maximum.
+          required:
+            - min_bytes
+            - max_bytes
+            - default_bytes
+            - effective_bytes
+      required:
+        - settings
+        - bundle_limits
     AppScaffoldDevelopmentTask:
       type: object
       properties:
@@ -34017,6 +34087,15 @@ components:
             type: string
           description: Publisher-managed maximum OAuth scopes this app may request. App
             code and version promotion cannot expand this permission ceiling.
+        accessible_apps:
+          type: array
+          items:
+            type: string
+            pattern: ^(?:@[a-z0-9]+(?:-[a-z0-9]+)*\/)?[a-z0-9]+(?:-[a-z0-9]+)*$
+          description: Other app names this app may access in the session project. The app
+            itself is always included. Tokens retain only names the user can
+            already access. Applies to default installations only; does not
+            grant permissions or membership.
         oauth_client:
           $ref: "#/components/schemas/AppOAuthClientConfig"
         name:
@@ -34191,6 +34270,20 @@ components:
         - description
         - publisher
         - status
+      additionalProperties: false
+    UpdateAppRuntimeSettingsPayload:
+      type: object
+      properties:
+        max_bundle_bytes:
+          anyOf:
+            - type: integer
+              minimum: 4194304
+              maximum: 33554432
+            - type: "null"
+          description: Set a server bundle allowance in bytes; null removes the override;
+            omission preserves it. Requires app:manage in the app development
+            project. The server must also reject values above the deployment
+            maximum, which may be lower than the absolute 32 MiB ceiling.
       additionalProperties: false
     UpdateCollectionPayload:
       type: object
@@ -50800,6 +50893,121 @@ paths:
         file: ../../apps/studio-server/src/api/apps.ts
         className: AppsResource
         methodName: getAppInstanceAvailability
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /apps/{id}/runtime-settings:
+    get:
+      operationId: GetAppRuntimeSettings
+      tags:
+        - Apps
+      summary: Read managed app runtime settings and deployment bundle limits
+      description: Requires app:manage in the app development project. Settings are
+        separate from the manifest.
+      security:
+        - bearerAuth: []
+        - OAuth2: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Stored overrides and effective deployment limits.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppRuntimeSettingsResponse"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions: []
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/apps.ts
+        className: AppsResource
+        methodName: getRuntimeSettings
+    put:
+      operationId: UpdateAppRuntimeSettings
+      tags:
+        - Apps
+      summary: Update managed app runtime settings
+      description: Requires app:manage in the app development project. Null resets the
+        override; omission preserves it. Deployment limits always apply.
+      security:
+        - bearerAuth: []
+        - OAuth2: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Stored overrides and effective deployment limits.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppRuntimeSettingsResponse"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions: []
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/apps.ts
+        className: AppsResource
+        methodName: updateRuntimeSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAppRuntimeSettingsPayload"
     parameters:
       - name: x-api-version
         in: header
