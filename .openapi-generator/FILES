@@ -215,6 +215,9 @@ vertesia_client/openapi/models/app_repo_ref.py
 vertesia_client/openapi/models/app_repo_refs.py
 vertesia_client/openapi/models/app_repo_tree.py
 vertesia_client/openapi/models/app_repo_tree_entry.py
+vertesia_client/openapi/models/app_runtime_settings.py
+vertesia_client/openapi/models/app_runtime_settings_response.py
+vertesia_client/openapi/models/app_runtime_settings_response_bundle_limits.py
 vertesia_client/openapi/models/app_scaffold_development_task.py
 vertesia_client/openapi/models/app_scaffold_development_task_request.py
 vertesia_client/openapi/models/app_scaffold_module.py
@@ -1346,6 +1349,7 @@ vertesia_client/openapi/models/update_app_installation_o_auth_approval_payload.p
 vertesia_client/openapi/models/update_app_installation_tool_allowlist_payload.py
 vertesia_client/openapi/models/update_app_installation_tool_permissions_payload.py
 vertesia_client/openapi/models/update_app_payload.py
+vertesia_client/openapi/models/update_app_runtime_settings_payload.py
 vertesia_client/openapi/models/update_collection_payload.py
 vertesia_client/openapi/models/update_comparison_experiment_payload.py
 vertesia_client/openapi/models/update_content_object_payload.py

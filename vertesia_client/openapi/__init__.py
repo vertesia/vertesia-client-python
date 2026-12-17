@@ -237,6 +237,9 @@ __all__ = [
     "AppRepoRefs",
     "AppRepoTree",
     "AppRepoTreeEntry",
+    "AppRuntimeSettings",
+    "AppRuntimeSettingsResponse",
+    "AppRuntimeSettingsResponseBundleLimits",
     "AppScaffoldDevelopmentTask",
     "AppScaffoldDevelopmentTaskRequest",
     "AppScaffoldModule",
@@ -1368,6 +1371,7 @@ __all__ = [
     "UpdateAppInstallationToolAllowlistPayload",
     "UpdateAppInstallationToolPermissionsPayload",
     "UpdateAppPayload",
+    "UpdateAppRuntimeSettingsPayload",
     "UpdateCollectionPayload",
     "UpdateComparisonExperimentPayload",
     "UpdateContentObjectPayload",
@@ -1762,6 +1766,9 @@ from vertesia_client.openapi.models.app_repo_ref import AppRepoRef as AppRepoRef
 from vertesia_client.openapi.models.app_repo_refs import AppRepoRefs as AppRepoRefs
 from vertesia_client.openapi.models.app_repo_tree import AppRepoTree as AppRepoTree
 from vertesia_client.openapi.models.app_repo_tree_entry import AppRepoTreeEntry as AppRepoTreeEntry
+from vertesia_client.openapi.models.app_runtime_settings import AppRuntimeSettings as AppRuntimeSettings
+from vertesia_client.openapi.models.app_runtime_settings_response import AppRuntimeSettingsResponse as AppRuntimeSettingsResponse
+from vertesia_client.openapi.models.app_runtime_settings_response_bundle_limits import AppRuntimeSettingsResponseBundleLimits as AppRuntimeSettingsResponseBundleLimits
 from vertesia_client.openapi.models.app_scaffold_development_task import AppScaffoldDevelopmentTask as AppScaffoldDevelopmentTask
 from vertesia_client.openapi.models.app_scaffold_development_task_request import AppScaffoldDevelopmentTaskRequest as AppScaffoldDevelopmentTaskRequest
 from vertesia_client.openapi.models.app_scaffold_module import AppScaffoldModule as AppScaffoldModule
@@ -2893,6 +2900,7 @@ from vertesia_client.openapi.models.update_app_installation_o_auth_approval_payl
 from vertesia_client.openapi.models.update_app_installation_tool_allowlist_payload import UpdateAppInstallationToolAllowlistPayload as UpdateAppInstallationToolAllowlistPayload
 from vertesia_client.openapi.models.update_app_installation_tool_permissions_payload import UpdateAppInstallationToolPermissionsPayload as UpdateAppInstallationToolPermissionsPayload
 from vertesia_client.openapi.models.update_app_payload import UpdateAppPayload as UpdateAppPayload
+from vertesia_client.openapi.models.update_app_runtime_settings_payload import UpdateAppRuntimeSettingsPayload as UpdateAppRuntimeSettingsPayload
 from vertesia_client.openapi.models.update_collection_payload import UpdateCollectionPayload as UpdateCollectionPayload
 from vertesia_client.openapi.models.update_comparison_experiment_payload import UpdateComparisonExperimentPayload as UpdateComparisonExperimentPayload
 from vertesia_client.openapi.models.update_content_object_payload import UpdateContentObjectPayload as UpdateContentObjectPayload

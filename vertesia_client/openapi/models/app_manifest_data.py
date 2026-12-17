@@ -41,6 +41,7 @@ class AppManifestData(BaseModel):
     """ # noqa: E501
     parameters: Optional[Dict[str, McpConnectionParameter]] = Field(default=None, description="Shared MCP installation parameters available to every collection. Collection-local names must not overlap.")
     oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="Publisher-managed maximum OAuth scopes this app may request. App code and version promotion cannot expand this permission ceiling.")
+    accessible_apps: Optional[List[Annotated[str, Field(strict=True)]]] = Field(default=None, description="Other app names this app may access in the session project. The app itself is always included. Tokens retain only names the user can already access. Applies to default installations only; does not grant permissions or membership.")
     oauth_client: Optional[AppOAuthClientConfig] = None
     name: Annotated[str, Field(strict=True)] = Field(description="The name of the app, used as the id in the system. Must be in kebab case (e.g. my-app).")
     visibility: StrictStr = Field(description="Visibility level of the app: - \"public\": visible to all accounts - \"private\": visible only to the owning account - \"vertesia\": visible only to Vertesia team members (any project)")
@@ -65,7 +66,7 @@ class AppManifestData(BaseModel):
     tags: Optional[List[StrictStr]] = Field(default=None, description="Free-form tags used for classification and filtering. Platform apps carry `\"system\"` so UIs can skip install/uninstall/manage-permission controls that don't apply to synthetic installations.")
     access_control: Optional[AppAccessControl] = Field(default=None, description="Access control policy for the app. Defaults to 'all' (ACE-gated everywhere) when undefined. See  {@link  AppAccessControl }  for semantics. May be overridden on the AppInstallation.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["parameters", "oauth_scopes", "oauth_client", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "source", "tags", "access_control"]
+    __properties: ClassVar[List[str]] = ["parameters", "oauth_scopes", "accessible_apps", "oauth_client", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "source", "tags", "access_control"]
 
     @field_validator('visibility')
     def visibility_validate_enum(cls, value):
@@ -178,6 +179,7 @@ class AppManifestData(BaseModel):
             if obj.get("parameters") is not None
             else None,
             "oauth_scopes": obj.get("oauth_scopes"),
+            "accessible_apps": obj.get("accessible_apps"),
             "oauth_client": AppOAuthClientConfig.from_dict(obj["oauth_client"]) if obj.get("oauth_client") is not None else None,
             "name": obj.get("name"),
             "visibility": obj.get("visibility"),

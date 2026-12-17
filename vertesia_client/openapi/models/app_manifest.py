@@ -41,6 +41,7 @@ class AppManifest(BaseModel):
     AppManifest
     """ # noqa: E501
     parameters: Optional[Dict[str, McpConnectionParameter]] = Field(default=None, description="Shared MCP installation parameters available to every collection. Collection-local names must not overlap.")
+    accessible_apps: Optional[List[Annotated[str, Field(strict=True)]]] = Field(default=None, description="Other app names this app may access in the session project. The app itself is always included. Tokens retain only names the user can already access. Applies to default installations only; does not grant permissions or membership.")
     oauth_scopes: Optional[List[StrictStr]] = Field(default=None, description="Publisher-managed maximum OAuth scopes this app may request. App code and version promotion cannot expand this permission ceiling.")
     oauth_client: Optional[AppOAuthClientConfig] = None
     edit_revision: Annotated[int, Field(strict=True)] = Field(description="Monotonic edit revision used to detect concurrent updates.")
@@ -74,7 +75,7 @@ class AppManifest(BaseModel):
     created_at: StrictStr
     updated_at: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["parameters", "oauth_scopes", "oauth_client", "edit_revision", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "deployment_aliases", "source", "tags", "access_control", "id", "account", "created_by", "updated_by", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["parameters", "accessible_apps", "oauth_scopes", "oauth_client", "edit_revision", "name", "visibility", "title", "description", "publisher", "icon", "color", "preview_screenshot", "status", "ui", "mcp_profile", "tool_collections", "oauth_providers", "interactions", "settings_schema", "capabilities", "endpoint", "endpoint_overrides", "version", "deployment_aliases", "source", "tags", "access_control", "id", "account", "created_by", "updated_by", "created_at", "updated_at"]
 
     @field_validator('visibility')
     def visibility_validate_enum(cls, value):
@@ -192,6 +193,7 @@ class AppManifest(BaseModel):
             )
             if obj.get("parameters") is not None
             else None,
+            "accessible_apps": obj.get("accessible_apps"),
             "oauth_scopes": obj.get("oauth_scopes"),
             "oauth_client": AppOAuthClientConfig.from_dict(obj["oauth_client"]) if obj.get("oauth_client") is not None else None,
             "edit_revision": obj.get("edit_revision"),
