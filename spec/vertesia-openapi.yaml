@@ -23696,6 +23696,15 @@ components:
       properties:
         success:
           type: boolean
+        app_install_id:
+          type: string
+          description: The app installation the authorization connected, so a caller that
+            kept only the state can tell which connection completed. Absent for
+            an OAuth provider's own authorization flow.
+        collection_id:
+          type: string
+          description: The MCP collection of that installation the authorization
+            connected. Absent when `app_install_id` is.
         missing_scope:
           type: string
           description: "After a reconnect that asked for a scope the server had refused a
@@ -23716,6 +23725,23 @@ components:
         - success
         - message
       additionalProperties: false
+    McpOAuthExchangePayload:
+      type: object
+      properties:
+        code:
+          type: string
+        state:
+          type: string
+        iss:
+          type: string
+          description: The `iss` parameter of the authorization response (RFC 9207), when
+            the authorization server sent one. It is checked against the issuer
+            the server discovered, to detect an authorization server mix-up.
+      required:
+        - code
+        - state
+      additionalProperties: false
+      description: The authorization response parameters of a remote MCP OAuth callback.
     McpOAuthTokenRequest:
       type: object
       properties:
@@ -54618,7 +54644,9 @@ paths:
         returns the authorization URL or immediate connected status. After the
         MCP server refused a tool call with `insufficient_scope`,
         `required_scope` asks for that scope too, together with the scope
-        already granted and the server's advertised scopes.
+        already granted and the server's advertised scopes. Set
+        callback=external to use the secondary URL configured on this
+        deployment.
       security:
         - bearerAuth: []
         - OAuth2: []
@@ -54670,6 +54698,16 @@ paths:
               challenged scope alone, for an authorization server that refused
               the union with `invalid_scope`."
           style: form
+        - name: callback
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - external
+            description: Use the secondary callback URL configured by the deployment
+              operator.
+          description: Use the secondary callback URL configured by the deployment operator.
       responses:
         "200":
           description: Authorization URL or immediate connection result for the MCP
@@ -54703,6 +54741,68 @@ paths:
         file: ../../apps/studio-server/src/api/remote-mcp-connections.ts
         className: RemoteMcpConnectionsResource
         methodName: authorize
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /remote-mcp-connections/exchange:
+    post:
+      operationId: ExchangeRemoteMcpConnectionCode
+      tags:
+        - Remote MCP Connections
+      summary: Exchange a remote MCP authorization code
+      description: Exchanges an OAuth authorization code and state for a remote MCP
+        connection. Provider tokens stay server-side.
+      security:
+        - bearerAuth: []
+        - OAuth2: []
+      parameters: []
+      responses:
+        "200":
+          description: OAuth authorization code exchange result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/McpOAuthConnectResponse"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions: []
+      x-vertesia-source:
+        file: ../../apps/studio-server/src/api/remote-mcp-connections.ts
+        className: RemoteMcpConnectionsResource
+        methodName: exchange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/McpOAuthExchangePayload"
     parameters:
       - name: x-api-version
         in: header

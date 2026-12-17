@@ -28,8 +28,10 @@ class McpOAuthConnectResponse(BaseModel):
     McpOAuthConnectResponse
     """ # noqa: E501
     success: StrictBool
+    app_install_id: Optional[StrictStr] = Field(default=None, description="The app installation the authorization connected, so a caller that kept only the state can tell which connection completed. Absent for an OAuth provider's own authorization flow.")
+    collection_id: Optional[StrictStr] = Field(default=None, description="The MCP collection of that installation the authorization connected. Absent when `app_install_id` is.")
     missing_scope: Optional[StrictStr] = Field(default=None, description="After a reconnect that asked for a scope the server had refused a call for: the part of that scope the authorization server did not grant. The account may lack the permission, or an administrator may need to consent to it.")
-    __properties: ClassVar[List[str]] = ["success", "missing_scope"]
+    __properties: ClassVar[List[str]] = ["success", "app_install_id", "collection_id", "missing_scope"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,6 +85,8 @@ class McpOAuthConnectResponse(BaseModel):
 
         _obj = cls.model_validate({
             "success": obj.get("success"),
+            "app_install_id": obj.get("app_install_id"),
+            "collection_id": obj.get("collection_id"),
             "missing_scope": obj.get("missing_scope")
         })
         return _obj
