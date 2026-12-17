@@ -45,6 +45,7 @@ class SupportedProviders(str, Enum):
     VIRTUAL_LB = 'virtual_lb'
     VIRTUAL_MEDIATOR = 'virtual_mediator'
     VIRTUAL_MODION = 'virtual_modion'
+    VERTESIA = 'vertesia'
     TEST = 'test'
 
     @classmethod
