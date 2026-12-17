@@ -906,6 +906,7 @@ __all__ = [
     "McpConnectionParameter",
     "McpOAuthConnectResponse",
     "McpOAuthDisconnectResponse",
+    "McpOAuthExchangePayload",
     "McpOAuthTokenRequest",
     "McpOAuthTokenResponse",
     "McpPublicParameter",
@@ -2430,6 +2431,7 @@ from vertesia_client.openapi.models.mcp_api_key_status import McpApiKeyStatus as
 from vertesia_client.openapi.models.mcp_connection_parameter import McpConnectionParameter as McpConnectionParameter
 from vertesia_client.openapi.models.mcp_o_auth_connect_response import McpOAuthConnectResponse as McpOAuthConnectResponse
 from vertesia_client.openapi.models.mcp_o_auth_disconnect_response import McpOAuthDisconnectResponse as McpOAuthDisconnectResponse
+from vertesia_client.openapi.models.mcp_o_auth_exchange_payload import McpOAuthExchangePayload as McpOAuthExchangePayload
 from vertesia_client.openapi.models.mcp_o_auth_token_request import McpOAuthTokenRequest as McpOAuthTokenRequest
 from vertesia_client.openapi.models.mcp_o_auth_token_response import McpOAuthTokenResponse as McpOAuthTokenResponse
 from vertesia_client.openapi.models.mcp_public_parameter import McpPublicParameter as McpPublicParameter

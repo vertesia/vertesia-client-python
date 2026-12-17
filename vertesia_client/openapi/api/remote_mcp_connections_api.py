@@ -20,6 +20,7 @@ from typing import List, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.mcp_o_auth_connect_response import McpOAuthConnectResponse
 from vertesia_client.openapi.models.mcp_o_auth_disconnect_response import McpOAuthDisconnectResponse
+from vertesia_client.openapi.models.mcp_o_auth_exchange_payload import McpOAuthExchangePayload
 from vertesia_client.openapi.models.mcp_o_auth_token_request import McpOAuthTokenRequest
 from vertesia_client.openapi.models.mcp_o_auth_token_response import McpOAuthTokenResponse
 from vertesia_client.openapi.models.o_auth_auth_status import OAuthAuthStatus
@@ -53,6 +54,7 @@ class RemoteMCPConnectionsApi:
         required_scope: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="A scope the MCP server refused a tool call for (`insufficient_scope`). The authorization request asks for it too, unless the collection uses a shared OAuth provider, whose scope is configured by an administrator. A malformed scope is refused with 400.")] = None,
         refused_tool: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="The tool the server refused, recorded with the step-up.")] = None,
         scope_mode: Optional[StrictStr] = None,
+        param_callback: Annotated[Optional[StrictStr], Field(description="Use the secondary callback URL configured by the deployment operator.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -68,7 +70,7 @@ class RemoteMCPConnectionsApi:
     ) -> OAuthAuthorizeResponse:
         """Authorize a remote MCP connection
 
-        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes.
+        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes. Set callback=external to use the secondary URL configured on this deployment.
 
         :param app_install_id: (required)
         :type app_install_id: str
@@ -82,6 +84,8 @@ class RemoteMCPConnectionsApi:
         :type refused_tool: str
         :param scope_mode:
         :type scope_mode: str
+        :param param_callback: Use the secondary callback URL configured by the deployment operator.
+        :type param_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -111,6 +115,7 @@ class RemoteMCPConnectionsApi:
             required_scope=required_scope,
             refused_tool=refused_tool,
             scope_mode=scope_mode,
+            param_callback=param_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -142,6 +147,7 @@ class RemoteMCPConnectionsApi:
         required_scope: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="A scope the MCP server refused a tool call for (`insufficient_scope`). The authorization request asks for it too, unless the collection uses a shared OAuth provider, whose scope is configured by an administrator. A malformed scope is refused with 400.")] = None,
         refused_tool: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="The tool the server refused, recorded with the step-up.")] = None,
         scope_mode: Optional[StrictStr] = None,
+        param_callback: Annotated[Optional[StrictStr], Field(description="Use the secondary callback URL configured by the deployment operator.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -157,7 +163,7 @@ class RemoteMCPConnectionsApi:
     ) -> ApiResponse[OAuthAuthorizeResponse]:
         """Authorize a remote MCP connection
 
-        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes.
+        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes. Set callback=external to use the secondary URL configured on this deployment.
 
         :param app_install_id: (required)
         :type app_install_id: str
@@ -171,6 +177,8 @@ class RemoteMCPConnectionsApi:
         :type refused_tool: str
         :param scope_mode:
         :type scope_mode: str
+        :param param_callback: Use the secondary callback URL configured by the deployment operator.
+        :type param_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -200,6 +208,7 @@ class RemoteMCPConnectionsApi:
             required_scope=required_scope,
             refused_tool=refused_tool,
             scope_mode=scope_mode,
+            param_callback=param_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -231,6 +240,7 @@ class RemoteMCPConnectionsApi:
         required_scope: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="A scope the MCP server refused a tool call for (`insufficient_scope`). The authorization request asks for it too, unless the collection uses a shared OAuth provider, whose scope is configured by an administrator. A malformed scope is refused with 400.")] = None,
         refused_tool: Annotated[Optional[Annotated[str, Field(strict=True, max_length=256)]], Field(description="The tool the server refused, recorded with the step-up.")] = None,
         scope_mode: Optional[StrictStr] = None,
+        param_callback: Annotated[Optional[StrictStr], Field(description="Use the secondary callback URL configured by the deployment operator.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -246,7 +256,7 @@ class RemoteMCPConnectionsApi:
     ) -> RESTResponseType:
         """Authorize a remote MCP connection
 
-        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes.
+        Starts the OAuth flow for an OAuth-enabled MCP collection and returns the authorization URL or immediate connected status. After the MCP server refused a tool call with `insufficient_scope`, `required_scope` asks for that scope too, together with the scope already granted and the server's advertised scopes. Set callback=external to use the secondary URL configured on this deployment.
 
         :param app_install_id: (required)
         :type app_install_id: str
@@ -260,6 +270,8 @@ class RemoteMCPConnectionsApi:
         :type refused_tool: str
         :param scope_mode:
         :type scope_mode: str
+        :param param_callback: Use the secondary callback URL configured by the deployment operator.
+        :type param_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -289,6 +301,7 @@ class RemoteMCPConnectionsApi:
             required_scope=required_scope,
             refused_tool=refused_tool,
             scope_mode=scope_mode,
+            param_callback=param_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -315,6 +328,7 @@ class RemoteMCPConnectionsApi:
         required_scope,
         refused_tool,
         scope_mode,
+        param_callback,
         _request_auth,
         _content_type,
         _headers,
@@ -352,6 +366,10 @@ class RemoteMCPConnectionsApi:
         if scope_mode is not None:
             
             _query_params.append(('scope_mode', scope_mode))
+            
+        if param_callback is not None:
+            
+            _query_params.append(('callback', param_callback))
             
         # process the header parameters
         if x_api_version is not None:
@@ -974,6 +992,302 @@ class RemoteMCPConnectionsApi:
         return self.api_client.param_serialize(
             method='DELETE',
             resource_path='/remote-mcp-connections/disconnect/{app_install_id}/{collection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def exchange_remote_mcp_connection_code(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        mcp_o_auth_exchange_payload: McpOAuthExchangePayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> McpOAuthConnectResponse:
+        """Exchange a remote MCP authorization code
+
+        Exchanges an OAuth authorization code and state for a remote MCP connection. Provider tokens stay server-side.
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param mcp_o_auth_exchange_payload: (required)
+        :type mcp_o_auth_exchange_payload: McpOAuthExchangePayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._exchange_remote_mcp_connection_code_serialize(
+            x_api_version=x_api_version,
+            mcp_o_auth_exchange_payload=mcp_o_auth_exchange_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "McpOAuthConnectResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def exchange_remote_mcp_connection_code_with_http_info(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        mcp_o_auth_exchange_payload: McpOAuthExchangePayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[McpOAuthConnectResponse]:
+        """Exchange a remote MCP authorization code
+
+        Exchanges an OAuth authorization code and state for a remote MCP connection. Provider tokens stay server-side.
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param mcp_o_auth_exchange_payload: (required)
+        :type mcp_o_auth_exchange_payload: McpOAuthExchangePayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._exchange_remote_mcp_connection_code_serialize(
+            x_api_version=x_api_version,
+            mcp_o_auth_exchange_payload=mcp_o_auth_exchange_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "McpOAuthConnectResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def exchange_remote_mcp_connection_code_without_preload_content(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        mcp_o_auth_exchange_payload: McpOAuthExchangePayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Exchange a remote MCP authorization code
+
+        Exchanges an OAuth authorization code and state for a remote MCP connection. Provider tokens stay server-side.
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param mcp_o_auth_exchange_payload: (required)
+        :type mcp_o_auth_exchange_payload: McpOAuthExchangePayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._exchange_remote_mcp_connection_code_serialize(
+            x_api_version=x_api_version,
+            mcp_o_auth_exchange_payload=mcp_o_auth_exchange_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "McpOAuthConnectResponse",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _exchange_remote_mcp_connection_code_serialize(
+        self,
+        x_api_version,
+        mcp_o_auth_exchange_payload,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+        if mcp_o_auth_exchange_payload is not None:
+            _body_params = mcp_o_auth_exchange_payload
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/remote-mcp-connections/exchange',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

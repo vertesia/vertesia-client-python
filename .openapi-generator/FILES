@@ -881,6 +881,7 @@ vertesia_client/openapi/models/mcp_api_key_status.py
 vertesia_client/openapi/models/mcp_connection_parameter.py
 vertesia_client/openapi/models/mcp_o_auth_connect_response.py
 vertesia_client/openapi/models/mcp_o_auth_disconnect_response.py
+vertesia_client/openapi/models/mcp_o_auth_exchange_payload.py
 vertesia_client/openapi/models/mcp_o_auth_token_request.py
 vertesia_client/openapi/models/mcp_o_auth_token_response.py
 vertesia_client/openapi/models/mcp_public_parameter.py
