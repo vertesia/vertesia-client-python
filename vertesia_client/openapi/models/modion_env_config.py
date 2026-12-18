@@ -49,7 +49,8 @@ class ModionEnvConfig(BaseModel):
     effort_modulation: Optional[ModionEffortModulationConfig] = None
     escalation: Optional[ModionEscalationEnvConfig] = None
     verification: Optional[ModionVerifyEnvConfig] = None
-    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms", "router_effort", "router_max_tokens", "effort_modulation", "escalation", "verification"]
+    route_subagents_turn0: Optional[StrictBool] = Field(default=None, description="When true, spawned sub-agent workstreams route independently via Turn-0 Modion instead of inheriting the parent concrete model.")
+    __properties: ClassVar[List[str]] = ["mode", "entries", "goal", "default_model", "failover", "scorer", "router_model", "router_timeout_ms", "router_effort", "router_max_tokens", "effort_modulation", "escalation", "verification", "route_subagents_turn0"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -129,7 +130,8 @@ class ModionEnvConfig(BaseModel):
             "router_max_tokens": obj.get("router_max_tokens"),
             "effort_modulation": ModionEffortModulationConfig.from_dict(obj["effort_modulation"]) if obj.get("effort_modulation") is not None else None,
             "escalation": ModionEscalationEnvConfig.from_dict(obj["escalation"]) if obj.get("escalation") is not None else None,
-            "verification": ModionVerifyEnvConfig.from_dict(obj["verification"]) if obj.get("verification") is not None else None
+            "verification": ModionVerifyEnvConfig.from_dict(obj["verification"]) if obj.get("verification") is not None else None,
+            "route_subagents_turn0": obj.get("route_subagents_turn0")
         })
         return _obj
 
