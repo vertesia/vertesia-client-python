@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +34,9 @@ class CostSummary(BaseModel):
     total_output_tokens: Union[StrictFloat, StrictInt]
     total_calls: Union[StrictFloat, StrictInt]
     total_duration_ms: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["total_cost", "total_input_tokens", "total_cached_input_tokens", "total_cache_write_input_tokens", "total_output_tokens", "total_calls", "total_duration_ms"]
+    total_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total per-page inference units (`inference/pages`)")
+    total_runs: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Total per-run inference units (`inference/runs`)")
+    __properties: ClassVar[List[str]] = ["total_cost", "total_input_tokens", "total_cached_input_tokens", "total_cache_write_input_tokens", "total_output_tokens", "total_calls", "total_duration_ms", "total_pages", "total_runs"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,7 +95,9 @@ class CostSummary(BaseModel):
             "total_cache_write_input_tokens": obj.get("total_cache_write_input_tokens"),
             "total_output_tokens": obj.get("total_output_tokens"),
             "total_calls": obj.get("total_calls"),
-            "total_duration_ms": obj.get("total_duration_ms")
+            "total_duration_ms": obj.get("total_duration_ms"),
+            "total_pages": obj.get("total_pages"),
+            "total_runs": obj.get("total_runs")
         })
         return _obj
 

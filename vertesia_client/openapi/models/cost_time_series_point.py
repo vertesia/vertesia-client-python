@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +34,9 @@ class CostTimeSeriesPoint(BaseModel):
     cache_write_input_tokens: Optional[Union[StrictFloat, StrictInt]] = None
     output_tokens: Union[StrictFloat, StrictInt]
     calls: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["timestamp", "cost", "input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens", "calls"]
+    pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Per-page inference units (`inference/pages`) in this period")
+    runs: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Per-run inference units (`inference/runs`) in this period")
+    __properties: ClassVar[List[str]] = ["timestamp", "cost", "input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens", "calls", "pages", "runs"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,7 +95,9 @@ class CostTimeSeriesPoint(BaseModel):
             "cached_input_tokens": obj.get("cached_input_tokens"),
             "cache_write_input_tokens": obj.get("cache_write_input_tokens"),
             "output_tokens": obj.get("output_tokens"),
-            "calls": obj.get("calls")
+            "calls": obj.get("calls"),
+            "pages": obj.get("pages"),
+            "runs": obj.get("runs")
         })
         return _obj
 

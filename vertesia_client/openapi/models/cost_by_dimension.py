@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.cost_time_series_point import CostTimeSeriesPoint
 from typing import Optional, Set
@@ -38,8 +38,10 @@ class CostByDimension(BaseModel):
     cache_write_input_tokens: Optional[Union[StrictFloat, StrictInt]] = None
     output_tokens: Union[StrictFloat, StrictInt]
     calls: Union[StrictFloat, StrictInt]
+    pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Per-page inference units (`inference/pages`)")
+    runs: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Per-run inference units (`inference/runs`)")
     periods: Optional[List[CostTimeSeriesPoint]] = None
-    __properties: ClassVar[List[str]] = ["dimension", "label", "provider", "service_tier", "cost", "input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens", "calls", "periods"]
+    __properties: ClassVar[List[str]] = ["dimension", "label", "provider", "service_tier", "cost", "input_tokens", "cached_input_tokens", "cache_write_input_tokens", "output_tokens", "calls", "pages", "runs", "periods"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -108,6 +110,8 @@ class CostByDimension(BaseModel):
             "cache_write_input_tokens": obj.get("cache_write_input_tokens"),
             "output_tokens": obj.get("output_tokens"),
             "calls": obj.get("calls"),
+            "pages": obj.get("pages"),
+            "runs": obj.get("runs"),
             "periods": [CostTimeSeriesPoint.from_dict(_item) for _item in obj["periods"]] if obj.get("periods") is not None else None
         })
         return _obj
