@@ -168,12 +168,14 @@ vertesia_client/openapi/models/app_git_source_provider.py
 vertesia_client/openapi/models/app_github_account.py
 vertesia_client/openapi/models/app_github_branch_state.py
 vertesia_client/openapi/models/app_github_configuration.py
+vertesia_client/openapi/models/app_github_connection_status.py
 vertesia_client/openapi/models/app_github_installation.py
 vertesia_client/openapi/models/app_github_repository.py
 vertesia_client/openapi/models/app_github_repository_creation.py
 vertesia_client/openapi/models/app_github_repository_list.py
 vertesia_client/openapi/models/app_github_repository_setup.py
 vertesia_client/openapi/models/app_github_source_token.py
+vertesia_client/openapi/models/app_github_user_connection.py
 vertesia_client/openapi/models/app_inspection_capability_report.py
 vertesia_client/openapi/models/app_inspection_issue.py
 vertesia_client/openapi/models/app_inspection_result.py
@@ -1140,6 +1142,7 @@ vertesia_client/openapi/models/search_evidence_response.py
 vertesia_client/openapi/models/search_evidence_response_unavailable_inner.py
 vertesia_client/openapi/models/secret_kind.py
 vertesia_client/openapi/models/secret_record.py
+vertesia_client/openapi/models/select_app_github_connection_request.py
 vertesia_client/openapi/models/semantic_column_type.py
 vertesia_client/openapi/models/semantic_condition_mode.py
 vertesia_client/openapi/models/semantic_condition_on_error.py

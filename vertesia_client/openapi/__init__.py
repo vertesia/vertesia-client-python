@@ -190,12 +190,14 @@ __all__ = [
     "AppGithubAccount",
     "AppGithubBranchState",
     "AppGithubConfiguration",
+    "AppGithubConnectionStatus",
     "AppGithubInstallation",
     "AppGithubRepository",
     "AppGithubRepositoryCreation",
     "AppGithubRepositoryList",
     "AppGithubRepositorySetup",
     "AppGithubSourceToken",
+    "AppGithubUserConnection",
     "AppInspectionCapabilityReport",
     "AppInspectionIssue",
     "AppInspectionResult",
@@ -1162,6 +1164,7 @@ __all__ = [
     "SearchEvidenceResponseUnavailableInner",
     "SecretKind",
     "SecretRecord",
+    "SelectAppGithubConnectionRequest",
     "SemanticColumnType",
     "SemanticConditionMode",
     "SemanticConditionOnError",
@@ -1661,12 +1664,14 @@ from vertesia_client.openapi.models.app_git_source_provider import AppGitSourceP
 from vertesia_client.openapi.models.app_github_account import AppGithubAccount as AppGithubAccount
 from vertesia_client.openapi.models.app_github_branch_state import AppGithubBranchState as AppGithubBranchState
 from vertesia_client.openapi.models.app_github_configuration import AppGithubConfiguration as AppGithubConfiguration
+from vertesia_client.openapi.models.app_github_connection_status import AppGithubConnectionStatus as AppGithubConnectionStatus
 from vertesia_client.openapi.models.app_github_installation import AppGithubInstallation as AppGithubInstallation
 from vertesia_client.openapi.models.app_github_repository import AppGithubRepository as AppGithubRepository
 from vertesia_client.openapi.models.app_github_repository_creation import AppGithubRepositoryCreation as AppGithubRepositoryCreation
 from vertesia_client.openapi.models.app_github_repository_list import AppGithubRepositoryList as AppGithubRepositoryList
 from vertesia_client.openapi.models.app_github_repository_setup import AppGithubRepositorySetup as AppGithubRepositorySetup
 from vertesia_client.openapi.models.app_github_source_token import AppGithubSourceToken as AppGithubSourceToken
+from vertesia_client.openapi.models.app_github_user_connection import AppGithubUserConnection as AppGithubUserConnection
 from vertesia_client.openapi.models.app_inspection_capability_report import AppInspectionCapabilityReport as AppInspectionCapabilityReport
 from vertesia_client.openapi.models.app_inspection_issue import AppInspectionIssue as AppInspectionIssue
 from vertesia_client.openapi.models.app_inspection_result import AppInspectionResult as AppInspectionResult
@@ -2633,6 +2638,7 @@ from vertesia_client.openapi.models.search_evidence_response import SearchEviden
 from vertesia_client.openapi.models.search_evidence_response_unavailable_inner import SearchEvidenceResponseUnavailableInner as SearchEvidenceResponseUnavailableInner
 from vertesia_client.openapi.models.secret_kind import SecretKind as SecretKind
 from vertesia_client.openapi.models.secret_record import SecretRecord as SecretRecord
+from vertesia_client.openapi.models.select_app_github_connection_request import SelectAppGithubConnectionRequest as SelectAppGithubConnectionRequest
 from vertesia_client.openapi.models.semantic_column_type import SemanticColumnType as SemanticColumnType
 from vertesia_client.openapi.models.semantic_condition_mode import SemanticConditionMode as SemanticConditionMode
 from vertesia_client.openapi.models.semantic_condition_on_error import SemanticConditionOnError as SemanticConditionOnError
