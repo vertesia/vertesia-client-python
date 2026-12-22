@@ -10834,7 +10834,7 @@ class InteractionsApi:
     ) -> ResolvedInteractionExecutionInfo:
         """Resolve an interaction
 
-        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** `interaction:read`
+        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** Any of `interaction:read`, `interaction:execute`
 
         :param name_or_id: (required)
         :type name_or_id: str
@@ -10931,7 +10931,7 @@ class InteractionsApi:
     ) -> ApiResponse[ResolvedInteractionExecutionInfo]:
         """Resolve an interaction
 
-        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** `interaction:read`
+        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** Any of `interaction:read`, `interaction:execute`
 
         :param name_or_id: (required)
         :type name_or_id: str
@@ -11028,7 +11028,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """Resolve an interaction
 
-        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** `interaction:read`
+        Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.  **Required permissions:** Any of `interaction:read`, `interaction:execute`
 
         :param name_or_id: (required)
         :type name_or_id: str

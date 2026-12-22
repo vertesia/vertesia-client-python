@@ -46639,11 +46639,14 @@ paths:
         that execution would use.
 
 
-        **Required permissions:** `interaction:read`
+        **Required permissions:** Any of `interaction:read`,
+        `interaction:execute`
       security:
         - bearerAuth: []
         - OAuth2:
             - interaction:read
+        - OAuth2:
+            - interaction:execute
       parameters:
         - name: nameOrId
           in: path
@@ -46715,6 +46718,7 @@ paths:
                 message: Request validation failed.
       x-vertesia-permissions:
         - interaction:read
+        - interaction:execute
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/interactions.ts
         className: InteractionsResource

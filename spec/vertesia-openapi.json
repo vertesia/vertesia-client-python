@@ -60486,7 +60486,7 @@
           "Interactions"
         ],
         "summary": "Resolve an interaction",
-        "description": "Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.\n\n**Required permissions:** `interaction:read`",
+        "description": "Resolves an interaction by ID or endpoint name, including optional `@version` or `@tag` suffixes, and returns the environment and model that execution would use.\n\n**Required permissions:** Any of `interaction:read`, `interaction:execute`",
         "security": [
           {
             "bearerAuth": []
@@ -60494,6 +60494,11 @@
           {
             "OAuth2": [
               "interaction:read"
+            ]
+          },
+          {
+            "OAuth2": [
+              "interaction:execute"
             ]
           }
         ],
@@ -60600,7 +60605,8 @@
           }
         },
         "x-vertesia-permissions": [
-          "interaction:read"
+          "interaction:read",
+          "interaction:execute"
         ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/interactions.ts",
