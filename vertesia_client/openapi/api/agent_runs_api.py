@@ -8033,6 +8033,8 @@ class AgentRunsApi:
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
         since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
+        end_after: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.")] = None,
+        end_after_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8058,6 +8060,10 @@ class AgentRunsApi:
         :type skip_history: bool
         :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
         :type since_seq: int
+        :param end_after: The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.
+        :type end_after: float
+        :param end_after_seq: The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.
+        :type end_after_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8085,6 +8091,8 @@ class AgentRunsApi:
             since=since,
             skip_history=skip_history,
             since_seq=since_seq,
+            end_after=end_after,
+            end_after_seq=end_after_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8114,6 +8122,8 @@ class AgentRunsApi:
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
         since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
+        end_after: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.")] = None,
+        end_after_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8139,6 +8149,10 @@ class AgentRunsApi:
         :type skip_history: bool
         :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
         :type since_seq: int
+        :param end_after: The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.
+        :type end_after: float
+        :param end_after_seq: The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.
+        :type end_after_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8166,6 +8180,8 @@ class AgentRunsApi:
             since=since,
             skip_history=skip_history,
             since_seq=since_seq,
+            end_after=end_after,
+            end_after_seq=end_after_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8195,6 +8211,8 @@ class AgentRunsApi:
         since: Optional[Union[StrictFloat, StrictInt]] = None,
         skip_history: Optional[StrictBool] = None,
         since_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.")] = None,
+        end_after: Annotated[Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]], Field(description="The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.")] = None,
+        end_after_seq: Annotated[Optional[Annotated[int, Field(le=9007199254740991, strict=True, ge=0)]], Field(description="The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8220,6 +8238,10 @@ class AgentRunsApi:
         :type skip_history: bool
         :param since_seq: Resume after this `seq`: stored messages with a `seq` at or below it are not streamed again. Messages without a `seq` are still filtered by `since`.
         :type since_seq: int
+        :param end_after: The newest message timestamp the client already delivered, when it resumes with an overlap (`since` before it). A COMPLETE or TERMINATED message at or before it is still streamed, but does not end the stream: it belongs to what the client had already read, such as the previous attempt of a restarted run. Within that millisecond, `end_after_seq` tells a message stored after it.
+        :type end_after: float
+        :param end_after_seq: The highest `seq` the client delivered in the `end_after` millisecond. A terminal message of that millisecond with a higher `seq` was stored after what the client read, and ends the stream. Without it, no terminal message of that millisecond ends the stream.
+        :type end_after_seq: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8247,6 +8269,8 @@ class AgentRunsApi:
             since=since,
             skip_history=skip_history,
             since_seq=since_seq,
+            end_after=end_after,
+            end_after_seq=end_after_seq,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8271,6 +8295,8 @@ class AgentRunsApi:
         since,
         skip_history,
         since_seq,
+        end_after,
+        end_after_seq,
         _request_auth,
         _content_type,
         _headers,
@@ -8306,6 +8332,14 @@ class AgentRunsApi:
         if since_seq is not None:
             
             _query_params.append(('since_seq', since_seq))
+            
+        if end_after is not None:
+            
+            _query_params.append(('end_after', end_after))
+            
+        if end_after_seq is not None:
+            
+            _query_params.append(('end_after_seq', end_after_seq))
             
         # process the header parameters
         # process the form parameters
