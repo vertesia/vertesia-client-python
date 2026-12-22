@@ -38,8 +38,9 @@ class CreateUserPayload(BaseModel):
     email: StrictStr = Field(description="The address the user signs in with. Matched case-insensitively against existing users, so repeating a request returns the same user.")
     groups: Optional[List[Annotated[str, Field(strict=True)]]] = Field(default=None, description="IDs of groups of the current account to add the user to.")
     federation_identities: Optional[Annotated[List[IamFederationIdentity], Field()]] = Field(default=None, description="Federation identities to bind when the user is created, at most one per connection. Repeating the request with identities already bound to the user returns the user.")
+    project_role: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Role to give the user on the token's project, a built-in role or a custom role (`c:<name>`), in the same request. Available only in regions that enable it. Needs `project:admin` on that project, and the role cannot hold a permission the caller lacks. `groups` and authorization attributes are then refused, an existing user must already be a permanent member of the account, and a different role the user already has on the project is not replaced.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups", "federation_identities"]
+    __properties: ClassVar[List[str]] = ["name", "language", "phone", "properties", "clearance", "compartments", "email", "groups", "federation_identities", "project_role"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,7 +114,8 @@ class CreateUserPayload(BaseModel):
             "compartments": obj.get("compartments"),
             "email": obj.get("email"),
             "groups": obj.get("groups"),
-            "federation_identities": [IamFederationIdentity.from_dict(_item) for _item in obj["federation_identities"]] if obj.get("federation_identities") is not None else None
+            "federation_identities": [IamFederationIdentity.from_dict(_item) for _item in obj["federation_identities"]] if obj.get("federation_identities") is not None else None,
+            "project_role": obj.get("project_role")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

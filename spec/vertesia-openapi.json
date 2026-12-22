@@ -17912,6 +17912,11 @@
               "$ref": "#/components/schemas/IamFederationIdentity"
             },
             "description": "Federation identities to bind when the user is created, at most one per connection. Repeating the request with identities already bound to the user returns the user."
+          },
+          "project_role": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Role to give the user on the token's project, a built-in role or a custom role (`c:<name>`), in the same request. Available only in regions that enable it. Needs `project:admin` on that project, and the role cannot hold a permission the caller lacks. `groups` and authorization attributes are then refused, an existing user must already be a permanent member of the account, and a different role the user already has on the project is not replaced."
           }
         },
         "required": [
@@ -32162,7 +32167,7 @@
               "type": "string",
               "minLength": 1
             },
-            "description": "Optional restriction on delegable Vertesia permissions. Omit to use the user’s current permissions, including account:admin for an organization administrator. An explicit list further restricts the grant, and delegates account:admin only when it names it."
+            "description": "Optional restriction on delegable Vertesia permissions. Omit to use the user’s current permissions, including account:admin at the level the user holds it: on the organization for an organization administrator, on the selected project for a project administrator. A connection bound to an app delegates account:admin to organization administrators only. An explicit list further restricts the grant, and delegates account:admin only when it names it."
           },
           "app_name": {
             "type": "string",
@@ -32305,7 +32310,7 @@
               "type": "string",
               "minLength": 1
             },
-            "description": "Optional restriction on delegable Vertesia permissions. Omit to use the user’s current permissions, including account:admin for an organization administrator. An explicit list further restricts the grant, and delegates account:admin only when it names it."
+            "description": "Optional restriction on delegable Vertesia permissions. Omit to use the user’s current permissions, including account:admin at the level the user holds it: on the organization for an organization administrator, on the selected project for a project administrator. A connection bound to an app delegates account:admin to organization administrators only. An explicit list further restricts the grant, and delegates account:admin only when it names it."
           },
           "app_name": {
             "anyOf": [
@@ -65571,7 +65576,7 @@
           "Users"
         ],
         "summary": "Add a user to the current account",
-        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries. Requires an account administrator or a SCIM provisioning API key. An administrator session may also set federation identities, at most one per connection, when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`",
+        "description": "Adds a user to the current account with the member role, without sending an invitation. First sign-in uses the Firebase tenant or configured customer SSO provider (saml.* or oidc.*) of the provisioning account, without requiring email_verified to be true. Shared providers such as microsoft.com require a verified email and account configuration. A tenant login must match the configured Firebase tenant; provider IDs apply only to default-scope logins. Google and deployment OIDC providers with email adoption enabled require a verified email. Accounts without a configured directory require Google for first sign-in. When a user exists, it is added to the account and its profile is left unchanged. Project roles are granted separately, through access control entries, or with `project_role` in regions that enable it. Requires an account administrator or a SCIM provisioning API key; with `project_role`, a project administrator: `project:admin` alone is refused without it. An administrator session may also set federation identities, at most one per connection, when creating the user. To bind an existing IAM user, use BindIamUserFederationIdentity.\n\n**Required permissions:** Any of `account:admin`, `account:user:manage`, `project:admin`",
         "security": [
           {
             "bearerAuth": []
@@ -65579,6 +65584,11 @@
           {
             "OAuth2": [
               "account:admin"
+            ]
+          },
+          {
+            "OAuth2": [
+              "project:admin"
             ]
           }
         ],
@@ -65608,13 +65618,13 @@
             "description": "Two federation identities name the same connection, or one is malformed or oversized."
           },
           "403": {
-            "description": "The address is reserved, or belongs to a user another account provisioned."
+            "description": "The address is reserved, or belongs to a user another account provisioned. With `project_role`: the region does not enable it, the caller is not a person who administrates the project, the role exceeds what the caller holds, a field that reaches beyond the project is set, the federation connection does not cover the project, or the user exists and is not a permanent member of the account."
           },
           "404": {
             "description": "A federation connection was not found in the current account."
           },
           "409": {
-            "description": "Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts."
+            "description": "Authorization attributes were given for a user who also belongs to another account, or the address matches more than one user, or the requested federation identity conflicts, or the user already has another role, or a temporary one, on the project."
           },
           "500": {
             "description": "Internal server error.",
@@ -65649,7 +65659,8 @@
         },
         "x-vertesia-permissions": [
           "account:admin",
-          "account:user:manage"
+          "account:user:manage",
+          "project:admin"
         ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/iam/users.ts",
