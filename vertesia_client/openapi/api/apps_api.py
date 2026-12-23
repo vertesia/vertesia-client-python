@@ -24,6 +24,7 @@ from vertesia_client.openapi.models.app_delete_summary import AppDeleteSummary
 from vertesia_client.openapi.models.app_development_task_details import AppDevelopmentTaskDetails
 from vertesia_client.openapi.models.app_development_task_list import AppDevelopmentTaskList
 from vertesia_client.openapi.models.app_github_configuration import AppGithubConfiguration
+from vertesia_client.openapi.models.app_github_connection_status import AppGithubConnectionStatus
 from vertesia_client.openapi.models.app_github_repository_list import AppGithubRepositoryList
 from vertesia_client.openapi.models.app_github_repository_setup import AppGithubRepositorySetup
 from vertesia_client.openapi.models.app_github_source_token import AppGithubSourceToken
@@ -59,6 +60,7 @@ from vertesia_client.openapi.models.mcp_api_key_status import McpApiKeyStatus
 from vertesia_client.openapi.models.o_auth_client import OAuthClient
 from vertesia_client.openapi.models.project_ref import ProjectRef
 from vertesia_client.openapi.models.promote_app_version_response import PromoteAppVersionResponse
+from vertesia_client.openapi.models.select_app_github_connection_request import SelectAppGithubConnectionRequest
 from vertesia_client.openapi.models.set_app_vanity_name_payload import SetAppVanityNamePayload
 from vertesia_client.openapi.models.set_mcp_api_key_request import SetMcpApiKeyRequest
 from vertesia_client.openapi.models.start_app_build_request import StartAppBuildRequest
@@ -991,7 +993,7 @@ class AppsApi:
     ) -> AppGithubSourceToken:
         """Issue temporary GitHub source credentials for an app
 
-        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a repository-scoped GitHub installation token with contents:write and metadata:read. Tokens normally expire after one hour; call again to reauthorize and issue a new token. There is no refresh token. Keep the response out of logs and agent transcripts.
+        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a derived GitHub App user token restricted to the recorded repository, with contents:write and metadata:read, after checking the initiating user’s repository write access. The original user grant stays on the server. No deployment, administration, or workflow-file write permissions are included. Call again after expires_at; refresh credentials stay on the server. Keep tokens out of logs and agent transcripts.
 
         :param id: (required)
         :type id: str
@@ -1069,7 +1071,7 @@ class AppsApi:
     ) -> ApiResponse[AppGithubSourceToken]:
         """Issue temporary GitHub source credentials for an app
 
-        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a repository-scoped GitHub installation token with contents:write and metadata:read. Tokens normally expire after one hour; call again to reauthorize and issue a new token. There is no refresh token. Keep the response out of logs and agent transcripts.
+        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a derived GitHub App user token restricted to the recorded repository, with contents:write and metadata:read, after checking the initiating user’s repository write access. The original user grant stays on the server. No deployment, administration, or workflow-file write permissions are included. Call again after expires_at; refresh credentials stay on the server. Keep tokens out of logs and agent transcripts.
 
         :param id: (required)
         :type id: str
@@ -1147,7 +1149,7 @@ class AppsApi:
     ) -> RESTResponseType:
         """Issue temporary GitHub source credentials for an app
 
-        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a repository-scoped GitHub installation token with contents:write and metadata:read. Tokens normally expire after one hour; call again to reauthorize and issue a new token. There is no refresh token. Keep the response out of logs and agent transcripts.
+        Requires app:manage in the app development project. Interactive users and their agents are checked against live target-project grants, regardless of the selected project. Other credentials remain project-bound. Delegated OAuth clients cannot receive source credentials. Returns a derived GitHub App user token restricted to the recorded repository, with contents:write and metadata:read, after checking the initiating user’s repository write access. The original user grant stays on the server. No deployment, administration, or workflow-file write permissions are included. Call again after expires_at; refresh credentials stay on the server. Keep tokens out of logs and agent transcripts.
 
         :param id: (required)
         :type id: str
@@ -3369,10 +3371,294 @@ class AppsApi:
 
 
     @validate_call
+    def disconnect_app_github_connection(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AppGithubConnectionStatus:
+        """Remove the selected GitHub authorization for the current user in this project
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project. Also disconnects other apps using this same authorization in this project. Does not revoke GitHub App installation.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def disconnect_app_github_connection_with_http_info(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AppGithubConnectionStatus]:
+        """Remove the selected GitHub authorization for the current user in this project
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project. Also disconnects other apps using this same authorization in this project. Does not revoke GitHub App installation.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def disconnect_app_github_connection_without_preload_content(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Remove the selected GitHub authorization for the current user in this project
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project. Also disconnects other apps using this same authorization in this project. Does not revoke GitHub App installation.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._disconnect_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _disconnect_app_github_connection_serialize(
+        self,
+        id,
+        x_api_version,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='DELETE',
+            resource_path='/apps/{id}/github-connection',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def exchange_app_github_authorization(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
         exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest,
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3388,12 +3674,14 @@ class AppsApi:
     ) -> ExchangeAppGithubAuthorizationResponse:
         """Verify GitHub App installations visible to the current user
 
-        **Required permissions:** `app:manage`
+        Rechecks live app:manage in the authorization project. Pass the same app_id used to start authorization; the OAuth state must match this user, account and project.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param exchange_app_github_authorization_request: (required)
         :type exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3419,6 +3707,7 @@ class AppsApi:
         _param = self._exchange_app_github_authorization_serialize(
             x_api_version=x_api_version,
             exchange_app_github_authorization_request=exchange_app_github_authorization_request,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3447,6 +3736,7 @@ class AppsApi:
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
         exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest,
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3462,12 +3752,14 @@ class AppsApi:
     ) -> ApiResponse[ExchangeAppGithubAuthorizationResponse]:
         """Verify GitHub App installations visible to the current user
 
-        **Required permissions:** `app:manage`
+        Rechecks live app:manage in the authorization project. Pass the same app_id used to start authorization; the OAuth state must match this user, account and project.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param exchange_app_github_authorization_request: (required)
         :type exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,6 +3785,7 @@ class AppsApi:
         _param = self._exchange_app_github_authorization_serialize(
             x_api_version=x_api_version,
             exchange_app_github_authorization_request=exchange_app_github_authorization_request,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3521,6 +3814,7 @@ class AppsApi:
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
         exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest,
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3536,12 +3830,14 @@ class AppsApi:
     ) -> RESTResponseType:
         """Verify GitHub App installations visible to the current user
 
-        **Required permissions:** `app:manage`
+        Rechecks live app:manage in the authorization project. Pass the same app_id used to start authorization; the OAuth state must match this user, account and project.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
         :param exchange_app_github_authorization_request: (required)
         :type exchange_app_github_authorization_request: ExchangeAppGithubAuthorizationRequest
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3567,6 +3863,7 @@ class AppsApi:
         _param = self._exchange_app_github_authorization_serialize(
             x_api_version=x_api_version,
             exchange_app_github_authorization_request=exchange_app_github_authorization_request,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3590,6 +3887,7 @@ class AppsApi:
         self,
         x_api_version,
         exchange_app_github_authorization_request,
+        app_id,
         _request_auth,
         _content_type,
         _headers,
@@ -3612,6 +3910,10 @@ class AppsApi:
 
         # process the path parameters
         # process the query parameters
+        if app_id is not None:
+            
+            _query_params.append(('app_id', app_id))
+            
         # process the header parameters
         if x_api_version is not None:
             self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
@@ -4531,6 +4833,289 @@ class AppsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/apps/source-providers/github',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_app_github_connection(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AppGithubConnectionStatus:
+        """Check the current user’s GitHub connection and repository access
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_app_github_connection_with_http_info(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AppGithubConnectionStatus]:
+        """Check the current user’s GitHub connection and repository access
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_app_github_connection_without_preload_content(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Check the current user’s GitHub connection and repository access
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_app_github_connection_serialize(
+        self,
+        id,
+        x_api_version,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/apps/{id}/github-connection',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -14207,6 +14792,317 @@ class AppsApi:
 
 
     @validate_call
+    def select_app_github_connection(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        select_app_github_connection_request: SelectAppGithubConnectionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AppGithubConnectionStatus:
+        """Choose the current user’s GitHub account for this app
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param select_app_github_connection_request: (required)
+        :type select_app_github_connection_request: SelectAppGithubConnectionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._select_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            select_app_github_connection_request=select_app_github_connection_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def select_app_github_connection_with_http_info(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        select_app_github_connection_request: SelectAppGithubConnectionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AppGithubConnectionStatus]:
+        """Choose the current user’s GitHub account for this app
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param select_app_github_connection_request: (required)
+        :type select_app_github_connection_request: SelectAppGithubConnectionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._select_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            select_app_github_connection_request=select_app_github_connection_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def select_app_github_connection_without_preload_content(
+        self,
+        id: StrictStr,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        select_app_github_connection_request: SelectAppGithubConnectionRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Choose the current user’s GitHub account for this app
+
+        Requires an interactive user session and live app:manage permission in the app’s development project, which may differ from the selected project.
+
+        :param id: (required)
+        :type id: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param select_app_github_connection_request: (required)
+        :type select_app_github_connection_request: SelectAppGithubConnectionRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._select_app_github_connection_serialize(
+            id=id,
+            x_api_version=x_api_version,
+            select_app_github_connection_request=select_app_github_connection_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AppGithubConnectionStatus",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _select_app_github_connection_serialize(
+        self,
+        id,
+        x_api_version,
+        select_app_github_connection_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+        if select_app_github_connection_request is not None:
+            _body_params = select_app_github_connection_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/apps/{id}/github-connection',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def set_app_vanity_name(
         self,
         id: Annotated[StrictStr, Field(description="The app ID or name.")],
@@ -15843,6 +16739,7 @@ class AppsApi:
     def start_app_github_authorization(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15858,10 +16755,12 @@ class AppsApi:
     ) -> StartAppGithubAuthorizationResponse:
         """Start GitHub authorization for an App Builder source
 
-        **Required permissions:** `app:manage`
+        Requires an interactive user session and live app:manage permission in the target app’s development project, or the selected project when app_id is omitted.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -15886,6 +16785,7 @@ class AppsApi:
 
         _param = self._start_app_github_authorization_serialize(
             x_api_version=x_api_version,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -15913,6 +16813,7 @@ class AppsApi:
     def start_app_github_authorization_with_http_info(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15928,10 +16829,12 @@ class AppsApi:
     ) -> ApiResponse[StartAppGithubAuthorizationResponse]:
         """Start GitHub authorization for an App Builder source
 
-        **Required permissions:** `app:manage`
+        Requires an interactive user session and live app:manage permission in the target app’s development project, or the selected project when app_id is omitted.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -15956,6 +16859,7 @@ class AppsApi:
 
         _param = self._start_app_github_authorization_serialize(
             x_api_version=x_api_version,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -15983,6 +16887,7 @@ class AppsApi:
     def start_app_github_authorization_without_preload_content(
         self,
         x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        app_id: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True)]], Field(description="Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15998,10 +16903,12 @@ class AppsApi:
     ) -> RESTResponseType:
         """Start GitHub authorization for an App Builder source
 
-        **Required permissions:** `app:manage`
+        Requires an interactive user session and live app:manage permission in the target app’s development project, or the selected project when app_id is omitted.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
+        :param app_id: Existing app ID or name. Authorizes and stores the connection in its development project; omitted when creating a new app in the selected project.
+        :type app_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -16026,6 +16933,7 @@ class AppsApi:
 
         _param = self._start_app_github_authorization_serialize(
             x_api_version=x_api_version,
+            app_id=app_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -16048,6 +16956,7 @@ class AppsApi:
     def _start_app_github_authorization_serialize(
         self,
         x_api_version,
+        app_id,
         _request_auth,
         _content_type,
         _headers,
@@ -16070,6 +16979,10 @@ class AppsApi:
 
         # process the path parameters
         # process the query parameters
+        if app_id is not None:
+            
+            _query_params.append(('app_id', app_id))
+            
         # process the header parameters
         if x_api_version is not None:
             self.api_client._set_header(_header_params, 'x-api-version', x_api_version)

@@ -29,8 +29,8 @@ class AppGithubSourceToken(BaseModel):
     """
     AppGithubSourceToken
     """ # noqa: E501
-    token: Annotated[str, Field(strict=True)] = Field(description="Secret GitHub installation token. Do not log or cache it.")
-    expires_at: datetime = Field(description="Expiry supplied by GitHub, normally one hour after issuance.")
+    token: Annotated[str, Field(strict=True)] = Field(description="Secret repository-scoped GitHub App user token with contents:write and metadata:read permissions. Do not log or cache it.")
+    expires_at: datetime = Field(description="Expiry of the scoped credential supplied by GitHub. Use this timestamp when renewing.")
     repository: StrictStr = Field(description="Verified owner/name repository bound to the target app.")
     repository_url: StrictStr = Field(description="HTTPS clone URL without credentials.")
     default_branch: Optional[StrictStr] = None

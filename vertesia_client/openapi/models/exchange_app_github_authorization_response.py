@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.app_github_account import AppGithubAccount
 from vertesia_client.openapi.models.app_github_installation import AppGithubInstallation
 from typing import Optional, Set
@@ -32,8 +32,10 @@ class ExchangeAppGithubAuthorizationResponse(BaseModel):
     connection_id: StrictStr
     installations: List[AppGithubInstallation]
     accounts: List[AppGithubAccount]
+    user_connection_id: Optional[StrictStr] = None
+    github_login: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["connection_id", "installations", "accounts"]
+    __properties: ClassVar[List[str]] = ["connection_id", "installations", "accounts", "user_connection_id", "github_login"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,7 +109,9 @@ class ExchangeAppGithubAuthorizationResponse(BaseModel):
         _obj = cls.model_validate({
             "connection_id": obj.get("connection_id"),
             "installations": [AppGithubInstallation.from_dict(_item) for _item in obj["installations"]] if obj.get("installations") is not None else None,
-            "accounts": [AppGithubAccount.from_dict(_item) for _item in obj["accounts"]] if obj.get("accounts") is not None else None
+            "accounts": [AppGithubAccount.from_dict(_item) for _item in obj["accounts"]] if obj.get("accounts") is not None else None,
+            "user_connection_id": obj.get("user_connection_id"),
+            "github_login": obj.get("github_login")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
