@@ -34,7 +34,7 @@ class AnthropicClaudeOptions(BaseModel):
     top_k: Optional[Union[StrictFloat, StrictInt]] = None
     stop_sequence: Optional[List[StrictStr]] = None
     effort: Optional[StrictStr] = None
-    thinking_mode: Optional[StrictStr] = Field(default=None, description="Thinking mode override. Sonnet 5.5 supports between_tools at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.")
+    thinking_mode: Optional[StrictStr] = Field(default=None, description="Thinking mode override. Only Sonnet 5.5 supports between_tools, at low, medium, or high effort. It omits display and budget fields; keep effort fixed during the conversation. When unset, existing model-specific thinking behavior is preserved.")
     thinking_budget_tokens: Optional[Union[StrictFloat, StrictInt]] = None
     include_thoughts: Optional[StrictBool] = None
     cache_enabled: Optional[StrictBool] = None
