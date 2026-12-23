@@ -37,7 +37,7 @@ class ContentSourceSummary(BaseModel):
     location_root: StrictStr = Field(description="The `location` under which the source folder's tree is reproduced, e.g. `/sharepoint/legal`.")
     site_url: Optional[StrictStr] = Field(default=None, description="SharePoint only: the site URL.")
     library_name: Optional[StrictStr] = Field(default=None, description="SharePoint only: the document library name.")
-    folder_path: StrictStr = Field(description="The folder synced: relative to the library root for SharePoint (empty for the whole library), the folder path below All Files for Box.")
+    folder_path: StrictStr = Field(description="The folder synced: relative to the library root for SharePoint (empty for the whole library), the folder path below All Files for Box, the key prefix for a bucket (empty for the whole bucket).")
     sync: ContentSourceSyncSettings
     state: StrictStr = Field(description="`waiting` between syncs, `running` during one, `stopped` when its credentials were refused or the source is being deleted.")
     next_sync_at: Optional[datetime] = None

@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing import Any, ClassVar, Dict, Optional
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,8 +28,9 @@ class SyncContentSourcePayload(BaseModel):
     """
     SyncContentSourcePayload
     """ # noqa: E501
-    full: Optional[StrictBool] = Field(default=None, description="List the whole folder again and delete the documents of files that no longer exist, instead of reading only the changes.")
-    __properties: ClassVar[List[str]] = ["full"]
+    full: Optional[StrictBool] = Field(default=None, description="List the whole folder again and delete the documents of files that no longer exist, instead of reading only the changes. Bucket sources list everything on every round, so it changes nothing for them.")
+    paths: Optional[Annotated[List[Annotated[str, Field(strict=True)]], Field()]] = Field(default=None, description="Bucket sources only: import only these keys and folders, relative to the source prefix. A path that ends with `/` is a folder and everything under it; any other path is one file. Only the documents of files under these paths are deleted when their file is gone. Answers 400 for other sources.")
+    __properties: ClassVar[List[str]] = ["full", "paths"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,7 +83,8 @@ class SyncContentSourcePayload(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "full": obj.get("full")
+            "full": obj.get("full"),
+            "paths": obj.get("paths")
         })
         return _obj
 

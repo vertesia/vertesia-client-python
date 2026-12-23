@@ -19,18 +19,21 @@ from pydantic import field_serializer
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
+from vertesia_client.openapi.models.azure_blob_content_source import AzureBlobContentSource
 from vertesia_client.openapi.models.box_content_source import BoxContentSource
+from vertesia_client.openapi.models.gcs_content_source import GcsContentSource
 from vertesia_client.openapi.models.google_drive_content_source import GoogleDriveContentSource
+from vertesia_client.openapi.models.s3_content_source import S3ContentSource
 from vertesia_client.openapi.models.share_point_content_source import SharePointContentSource
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-EXTERNALCONTENTSOURCE_ONE_OF_SCHEMAS = ["BoxContentSource", "GoogleDriveContentSource", "SharePointContentSource"]
+EXTERNALCONTENTSOURCE_ONE_OF_SCHEMAS = ["AzureBlobContentSource", "BoxContentSource", "GcsContentSource", "GoogleDriveContentSource", "S3ContentSource", "SharePointContentSource"]
 
 class ExternalContentSource(BaseModel):
     """
-    A folder of an external content system whose files are synced into the project without copies.
+    A folder of an external content system, or a prefix of a bucket, whose files are indexed in the project without copies.
     """
     # data type: SharePointContentSource
     oneof_schema_1_validator: Optional[SharePointContentSource] = None
@@ -38,8 +41,14 @@ class ExternalContentSource(BaseModel):
     oneof_schema_2_validator: Optional[BoxContentSource] = None
     # data type: GoogleDriveContentSource
     oneof_schema_3_validator: Optional[GoogleDriveContentSource] = None
-    actual_instance: Optional[Union[BoxContentSource, GoogleDriveContentSource, SharePointContentSource]] = None
-    one_of_schemas: Set[str] = { "BoxContentSource", "GoogleDriveContentSource", "SharePointContentSource" }
+    # data type: S3ContentSource
+    oneof_schema_4_validator: Optional[S3ContentSource] = None
+    # data type: GcsContentSource
+    oneof_schema_5_validator: Optional[GcsContentSource] = None
+    # data type: AzureBlobContentSource
+    oneof_schema_6_validator: Optional[AzureBlobContentSource] = None
+    actual_instance: Optional[Union[AzureBlobContentSource, BoxContentSource, GcsContentSource, GoogleDriveContentSource, S3ContentSource, SharePointContentSource]] = None
+    one_of_schemas: Set[str] = { "AzureBlobContentSource", "BoxContentSource", "GcsContentSource", "GoogleDriveContentSource", "S3ContentSource", "SharePointContentSource" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -80,12 +89,27 @@ class ExternalContentSource(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `GoogleDriveContentSource`")
         else:
             match += 1
+        # validate data type: S3ContentSource
+        if not isinstance(v, S3ContentSource):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `S3ContentSource`")
+        else:
+            match += 1
+        # validate data type: GcsContentSource
+        if not isinstance(v, GcsContentSource):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `GcsContentSource`")
+        else:
+            match += 1
+        # validate data type: AzureBlobContentSource
+        if not isinstance(v, AzureBlobContentSource):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `AzureBlobContentSource`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in ExternalContentSource with oneOf schemas: BoxContentSource, GoogleDriveContentSource, SharePointContentSource. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in ExternalContentSource with oneOf schemas: AzureBlobContentSource, BoxContentSource, GcsContentSource, GoogleDriveContentSource, S3ContentSource, SharePointContentSource. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in ExternalContentSource with oneOf schemas: BoxContentSource, GoogleDriveContentSource, SharePointContentSource. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in ExternalContentSource with oneOf schemas: AzureBlobContentSource, BoxContentSource, GcsContentSource, GoogleDriveContentSource, S3ContentSource, SharePointContentSource. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -139,7 +163,7 @@ class ExternalContentSource(BaseModel):
         """Returns the object represented by the json string, dispatched on `type`"""
         data = json.loads(json_str)
         tag = data.get('type') if isinstance(data, dict) else None
-        branches = {'sharepoint': SharePointContentSource, 'box': BoxContentSource, 'google-drive': GoogleDriveContentSource}
+        branches = {'sharepoint': SharePointContentSource, 'box': BoxContentSource, 'google-drive': GoogleDriveContentSource, 's3': S3ContentSource, 'gcs': GcsContentSource, 'azure-blob': AzureBlobContentSource}
         if isinstance(tag, str) and tag in branches:
             instance = cls.model_construct()
             instance.actual_instance = branches[tag].from_json(json_str)
@@ -159,7 +183,7 @@ class ExternalContentSource(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], BoxContentSource, GoogleDriveContentSource, SharePointContentSource]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AzureBlobContentSource, BoxContentSource, GcsContentSource, GoogleDriveContentSource, S3ContentSource, SharePointContentSource]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

@@ -18,6 +18,7 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.content_source_federation import ContentSourceFederation
 from vertesia_client.openapi.models.content_source_file_download import ContentSourceFileDownload
 from vertesia_client.openapi.models.content_source_folders_discovery import ContentSourceFoldersDiscovery
 from vertesia_client.openapi.models.content_source_report import ContentSourceReport
@@ -29,6 +30,7 @@ from vertesia_client.openapi.models.content_source_status import ContentSourceSt
 from vertesia_client.openapi.models.content_source_summary import ContentSourceSummary
 from vertesia_client.openapi.models.create_content_source_payload import CreateContentSourcePayload
 from vertesia_client.openapi.models.delete_count_result import DeleteCountResult
+from vertesia_client.openapi.models.discover_bucket_folders_payload import DiscoverBucketFoldersPayload
 from vertesia_client.openapi.models.discover_content_source_file_payload import DiscoverContentSourceFilePayload
 from vertesia_client.openapi.models.discover_content_source_folders_payload import DiscoverContentSourceFoldersPayload
 from vertesia_client.openapi.models.discover_content_source_sample_payload import DiscoverContentSourceSamplePayload
@@ -379,7 +381,7 @@ class ContentSourcesApi:
     ) -> ExternalContentSource:
         """Register a content source
 
-        Checks the folder with its system (SharePoint or Box) through the OAuth provider, registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on. Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Checks the folder with its system (SharePoint or Box) through the OAuth provider, or lists one key of a bucket source’s prefix with its federated identity, then registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on (a bucket source has one only while scheduled sync is on; otherwise it imports on request only). Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -452,7 +454,7 @@ class ContentSourcesApi:
     ) -> ApiResponse[ExternalContentSource]:
         """Register a content source
 
-        Checks the folder with its system (SharePoint or Box) through the OAuth provider, registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on. Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Checks the folder with its system (SharePoint or Box) through the OAuth provider, or lists one key of a bucket source’s prefix with its federated identity, then registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on (a bucket source has one only while scheduled sync is on; otherwise it imports on request only). Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -525,7 +527,7 @@ class ContentSourcesApi:
     ) -> RESTResponseType:
         """Register a content source
 
-        Checks the folder with its system (SharePoint or Box) through the OAuth provider, registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on. Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Checks the folder with its system (SharePoint or Box) through the OAuth provider, or lists one key of a bucket source’s prefix with its federated identity, then registers the source with its schedule on hold. Nothing is imported until a sync is asked for (`POST .../sync`): the first one imports the whole folder, and the schedule runs from then on (a bucket source has one only while scheduled sync is on; otherwise it imports on request only). Answers 400 when the system refuses the configuration, 409 when the name is taken, and 503 with `Retry-After` when the system is throttling or unavailable.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -1206,6 +1208,302 @@ class ContentSourcesApi:
         return self.api_client.param_serialize(
             method='DELETE',
             resource_path='/google-drive-readers/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def discover_content_source_bucket_folders(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        discover_bucket_folders_payload: DiscoverBucketFoldersPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ContentSourceFoldersDiscovery:
+        """List the folders under a prefix of a bucket
+
+        **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param discover_bucket_folders_payload: (required)
+        :type discover_bucket_folders_payload: DiscoverBucketFoldersPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._discover_content_source_bucket_folders_serialize(
+            x_api_version=x_api_version,
+            discover_bucket_folders_payload=discover_bucket_folders_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFoldersDiscovery",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def discover_content_source_bucket_folders_with_http_info(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        discover_bucket_folders_payload: DiscoverBucketFoldersPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ContentSourceFoldersDiscovery]:
+        """List the folders under a prefix of a bucket
+
+        **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param discover_bucket_folders_payload: (required)
+        :type discover_bucket_folders_payload: DiscoverBucketFoldersPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._discover_content_source_bucket_folders_serialize(
+            x_api_version=x_api_version,
+            discover_bucket_folders_payload=discover_bucket_folders_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFoldersDiscovery",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def discover_content_source_bucket_folders_without_preload_content(
+        self,
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        discover_bucket_folders_payload: DiscoverBucketFoldersPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the folders under a prefix of a bucket
+
+        **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param discover_bucket_folders_payload: (required)
+        :type discover_bucket_folders_payload: DiscoverBucketFoldersPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._discover_content_source_bucket_folders_serialize(
+            x_api_version=x_api_version,
+            discover_bucket_folders_payload=discover_bucket_folders_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFoldersDiscovery",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _discover_content_source_bucket_folders_serialize(
+        self,
+        x_api_version,
+        discover_bucket_folders_payload,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+        if discover_bucket_folders_payload is not None:
+            _body_params = discover_bucket_folders_payload
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/content-sources/discover/bucket-folders',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2969,6 +3267,291 @@ class ContentSourcesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/content-sources/{sourceId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_content_source_federation(
+        self,
+        type: Annotated[StrictStr, Field(description="The bucket provider to set up.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ContentSourceFederation:
+        """Read what a bucket must trust
+
+        Returns the issuer, subject and, where Vertesia fixes it, the audience of the tokens this project’s bucket sources of a type are read with. The customer’s AWS role, Google workload identity provider or Microsoft Entra federated credential trusts them; no secret is exchanged.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param type: The bucket provider to set up. (required)
+        :type type: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_content_source_federation_serialize(
+            type=type,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFederation",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_content_source_federation_with_http_info(
+        self,
+        type: Annotated[StrictStr, Field(description="The bucket provider to set up.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ContentSourceFederation]:
+        """Read what a bucket must trust
+
+        Returns the issuer, subject and, where Vertesia fixes it, the audience of the tokens this project’s bucket sources of a type are read with. The customer’s AWS role, Google workload identity provider or Microsoft Entra federated credential trusts them; no secret is exchanged.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param type: The bucket provider to set up. (required)
+        :type type: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_content_source_federation_serialize(
+            type=type,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFederation",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_content_source_federation_without_preload_content(
+        self,
+        type: Annotated[StrictStr, Field(description="The bucket provider to set up.")],
+        x_api_version: Annotated[str, Field(min_length=1, strict=True, description="Required Vertesia API version header. Use `20260803` for the current stable API shape.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Read what a bucket must trust
+
+        Returns the issuer, subject and, where Vertesia fixes it, the audience of the tokens this project’s bucket sources of a type are read with. The customer’s AWS role, Google workload identity provider or Microsoft Entra federated credential trusts them; no secret is exchanged.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+
+        :param type: The bucket provider to set up. (required)
+        :type type: str
+        :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
+        :type x_api_version: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_content_source_federation_serialize(
+            type=type,
+            x_api_version=x_api_version,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ContentSourceFederation",
+            '500': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_content_source_federation_serialize(
+        self,
+        type,
+        x_api_version,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        # process the header parameters
+        if x_api_version is not None:
+            self.api_client._set_header(_header_params, 'x-api-version', x_api_version)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'OAuth2', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/content-sources/federation',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -6294,7 +6877,7 @@ class ContentSourcesApi:
     ) -> ContentSourceStatus:
         """Sync a content source now
 
-        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. A bucket source may name `paths` (keys, and folders ending with `/`, relative to its prefix) for an import of those only; every request to a bucket source is an import, `full` or not. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str
@@ -6371,7 +6954,7 @@ class ContentSourcesApi:
     ) -> ApiResponse[ContentSourceStatus]:
         """Sync a content source now
 
-        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. A bucket source may name `paths` (keys, and folders ending with `/`, relative to its prefix) for an import of those only; every request to a bucket source is an import, `full` or not. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str
@@ -6448,7 +7031,7 @@ class ContentSourcesApi:
     ) -> RESTResponseType:
         """Sync a content source now
 
-        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Starts a sync round without waiting for the schedule: an update round that reads the changes, or, with `full`, an import that lists the whole folder and deletes the documents of files that no longer exist. A source that never synced imports its whole folder, and its schedule runs from then on. A bucket source may name `paths` (keys, and folders ending with `/`, relative to its prefix) for an import of those only; every request to a bucket source is an import, `full` or not. Also hands the sync your credentials, which restarts a sync stopped because its credentials were refused.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str
@@ -6605,7 +7188,7 @@ class ContentSourcesApi:
     ) -> ExternalContentSource:
         """Update a content source
 
-        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400. The bucket and prefix of a bucket source never change: create another source.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str
@@ -6682,7 +7265,7 @@ class ContentSourcesApi:
     ) -> ApiResponse[ExternalContentSource]:
         """Update a content source
 
-        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400. The bucket and prefix of a bucket source never change: create another source.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str
@@ -6759,7 +7342,7 @@ class ContentSourcesApi:
     ) -> RESTResponseType:
         """Update a content source
 
-        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
+        Changes the name, description, sync settings or sample, and, before the first sync, the library and folder to sync (409 afterwards). Saving sync settings also hands the sync your credentials, which restarts a sync stopped because its previous credentials were refused. Changing `sample_percent` or `sample_item_ids` makes the next sync an import; giving both in one request answers 400. The bucket and prefix of a bucket source never change: create another source.  **Required permissions:** Any of `content_source:manage`, `project:settings_write`
 
         :param source_id: (required)
         :type source_id: str

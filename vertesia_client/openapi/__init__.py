@@ -316,6 +316,7 @@ __all__ = [
     "AutonomousRunResponse",
     "AvailableAIModel",
     "AwsConfiguration",
+    "AzureBlobContentSource",
     "AzureBlockBlobUploadSession",
     "AzureConfiguration",
     "AzureFoundryChatOptions",
@@ -450,6 +451,8 @@ __all__ = [
     "ContentSourceColumnType",
     "ContentSourceContentType",
     "ContentSourceContentTypeCount",
+    "ContentSourceCredentials",
+    "ContentSourceFederation",
     "ContentSourceFileDownload",
     "ContentSourceFolder",
     "ContentSourceFoldersDiscovery",
@@ -514,6 +517,7 @@ __all__ = [
     "CreateAppRepoBranchRequest",
     "CreateAppVersionLaunchRequest",
     "CreateAppVersionLaunchResponse",
+    "CreateAzureBlobContentSourcePayload",
     "CreateBoxContentSourcePayload",
     "CreateCollectionPayload",
     "CreateComparisonExperimentPayload",
@@ -529,6 +533,7 @@ __all__ = [
     "CreateEmailRouteResponse",
     "CreateEventIngestChannelPayload",
     "CreateEventSubscriptionPayload",
+    "CreateGcsContentSourcePayload",
     "CreateGoogleDriveContentSourcePayload",
     "CreateInferenceProfilePayload",
     "CreateOAuthClientPayload",
@@ -538,6 +543,7 @@ __all__ = [
     "CreateProcessRunWithDefinitionPayload",
     "CreateProcessTestSuitePayload",
     "CreateRunPayload",
+    "CreateS3ContentSourcePayload",
     "CreateSecretRequest",
     "CreateSharePointContentSourcePayload",
     "CreateSnapshotPayload",
@@ -628,11 +634,15 @@ __all__ = [
     "DeleteFileResult",
     "DeleteOperationResult",
     "DeleteSecretResponse",
+    "DiscoverAzureBlobFoldersPayload",
+    "DiscoverBucketFoldersPayload",
     "DiscoverContentSourceFilePayload",
     "DiscoverContentSourceFoldersPayload",
     "DiscoverContentSourceSamplePayload",
     "DiscoverContentSourceSchemaPayload",
     "DiscoverContentSourceSitePayload",
+    "DiscoverGcsFoldersPayload",
+    "DiscoverS3FoldersPayload",
     "DocAnalyzeRunStatusResponse",
     "DocAnalyzerProgress",
     "DocAnalyzerProgressStatus",
@@ -758,6 +768,7 @@ __all__ = [
     "ForwardEmailRequestAttachmentsInner",
     "ForwardEmailRequestEmail",
     "ForwardEmailResponse",
+    "GcsContentSource",
     "GcsResumableUploadSession",
     "GenerateTestDataPayload",
     "GenerationRunMetadata",
@@ -1207,6 +1218,7 @@ __all__ = [
     "RunSource",
     "RunSourceTypes",
     "RunType",
+    "S3ContentSource",
     "S3MultipartUploadSession",
     "SchemaRef",
     "ScoreAggregationTypes",
@@ -1848,6 +1860,7 @@ from vertesia_client.openapi.models.auth_token_response import AuthTokenResponse
 from vertesia_client.openapi.models.autonomous_run_response import AutonomousRunResponse as AutonomousRunResponse
 from vertesia_client.openapi.models.available_ai_model import AvailableAIModel as AvailableAIModel
 from vertesia_client.openapi.models.aws_configuration import AwsConfiguration as AwsConfiguration
+from vertesia_client.openapi.models.azure_blob_content_source import AzureBlobContentSource as AzureBlobContentSource
 from vertesia_client.openapi.models.azure_block_blob_upload_session import AzureBlockBlobUploadSession as AzureBlockBlobUploadSession
 from vertesia_client.openapi.models.azure_configuration import AzureConfiguration as AzureConfiguration
 from vertesia_client.openapi.models.azure_foundry_chat_options import AzureFoundryChatOptions as AzureFoundryChatOptions
@@ -1982,6 +1995,8 @@ from vertesia_client.openapi.models.content_source_column import ContentSourceCo
 from vertesia_client.openapi.models.content_source_column_type import ContentSourceColumnType as ContentSourceColumnType
 from vertesia_client.openapi.models.content_source_content_type import ContentSourceContentType as ContentSourceContentType
 from vertesia_client.openapi.models.content_source_content_type_count import ContentSourceContentTypeCount as ContentSourceContentTypeCount
+from vertesia_client.openapi.models.content_source_credentials import ContentSourceCredentials as ContentSourceCredentials
+from vertesia_client.openapi.models.content_source_federation import ContentSourceFederation as ContentSourceFederation
 from vertesia_client.openapi.models.content_source_file_download import ContentSourceFileDownload as ContentSourceFileDownload
 from vertesia_client.openapi.models.content_source_folder import ContentSourceFolder as ContentSourceFolder
 from vertesia_client.openapi.models.content_source_folders_discovery import ContentSourceFoldersDiscovery as ContentSourceFoldersDiscovery
@@ -2046,6 +2061,7 @@ from vertesia_client.openapi.models.create_api_key_payload import CreateApiKeyPa
 from vertesia_client.openapi.models.create_app_repo_branch_request import CreateAppRepoBranchRequest as CreateAppRepoBranchRequest
 from vertesia_client.openapi.models.create_app_version_launch_request import CreateAppVersionLaunchRequest as CreateAppVersionLaunchRequest
 from vertesia_client.openapi.models.create_app_version_launch_response import CreateAppVersionLaunchResponse as CreateAppVersionLaunchResponse
+from vertesia_client.openapi.models.create_azure_blob_content_source_payload import CreateAzureBlobContentSourcePayload as CreateAzureBlobContentSourcePayload
 from vertesia_client.openapi.models.create_box_content_source_payload import CreateBoxContentSourcePayload as CreateBoxContentSourcePayload
 from vertesia_client.openapi.models.create_collection_payload import CreateCollectionPayload as CreateCollectionPayload
 from vertesia_client.openapi.models.create_comparison_experiment_payload import CreateComparisonExperimentPayload as CreateComparisonExperimentPayload
@@ -2061,6 +2077,7 @@ from vertesia_client.openapi.models.create_email_route_request import CreateEmai
 from vertesia_client.openapi.models.create_email_route_response import CreateEmailRouteResponse as CreateEmailRouteResponse
 from vertesia_client.openapi.models.create_event_ingest_channel_payload import CreateEventIngestChannelPayload as CreateEventIngestChannelPayload
 from vertesia_client.openapi.models.create_event_subscription_payload import CreateEventSubscriptionPayload as CreateEventSubscriptionPayload
+from vertesia_client.openapi.models.create_gcs_content_source_payload import CreateGcsContentSourcePayload as CreateGcsContentSourcePayload
 from vertesia_client.openapi.models.create_google_drive_content_source_payload import CreateGoogleDriveContentSourcePayload as CreateGoogleDriveContentSourcePayload
 from vertesia_client.openapi.models.create_inference_profile_payload import CreateInferenceProfilePayload as CreateInferenceProfilePayload
 from vertesia_client.openapi.models.create_o_auth_client_payload import CreateOAuthClientPayload as CreateOAuthClientPayload
@@ -2070,6 +2087,7 @@ from vertesia_client.openapi.models.create_process_run_by_id_payload import Crea
 from vertesia_client.openapi.models.create_process_run_with_definition_payload import CreateProcessRunWithDefinitionPayload as CreateProcessRunWithDefinitionPayload
 from vertesia_client.openapi.models.create_process_test_suite_payload import CreateProcessTestSuitePayload as CreateProcessTestSuitePayload
 from vertesia_client.openapi.models.create_run_payload import CreateRunPayload as CreateRunPayload
+from vertesia_client.openapi.models.create_s3_content_source_payload import CreateS3ContentSourcePayload as CreateS3ContentSourcePayload
 from vertesia_client.openapi.models.create_secret_request import CreateSecretRequest as CreateSecretRequest
 from vertesia_client.openapi.models.create_share_point_content_source_payload import CreateSharePointContentSourcePayload as CreateSharePointContentSourcePayload
 from vertesia_client.openapi.models.create_snapshot_payload import CreateSnapshotPayload as CreateSnapshotPayload
@@ -2160,11 +2178,15 @@ from vertesia_client.openapi.models.delete_count_result import DeleteCountResult
 from vertesia_client.openapi.models.delete_file_result import DeleteFileResult as DeleteFileResult
 from vertesia_client.openapi.models.delete_operation_result import DeleteOperationResult as DeleteOperationResult
 from vertesia_client.openapi.models.delete_secret_response import DeleteSecretResponse as DeleteSecretResponse
+from vertesia_client.openapi.models.discover_azure_blob_folders_payload import DiscoverAzureBlobFoldersPayload as DiscoverAzureBlobFoldersPayload
+from vertesia_client.openapi.models.discover_bucket_folders_payload import DiscoverBucketFoldersPayload as DiscoverBucketFoldersPayload
 from vertesia_client.openapi.models.discover_content_source_file_payload import DiscoverContentSourceFilePayload as DiscoverContentSourceFilePayload
 from vertesia_client.openapi.models.discover_content_source_folders_payload import DiscoverContentSourceFoldersPayload as DiscoverContentSourceFoldersPayload
 from vertesia_client.openapi.models.discover_content_source_sample_payload import DiscoverContentSourceSamplePayload as DiscoverContentSourceSamplePayload
 from vertesia_client.openapi.models.discover_content_source_schema_payload import DiscoverContentSourceSchemaPayload as DiscoverContentSourceSchemaPayload
 from vertesia_client.openapi.models.discover_content_source_site_payload import DiscoverContentSourceSitePayload as DiscoverContentSourceSitePayload
+from vertesia_client.openapi.models.discover_gcs_folders_payload import DiscoverGcsFoldersPayload as DiscoverGcsFoldersPayload
+from vertesia_client.openapi.models.discover_s3_folders_payload import DiscoverS3FoldersPayload as DiscoverS3FoldersPayload
 from vertesia_client.openapi.models.doc_analyze_run_status_response import DocAnalyzeRunStatusResponse as DocAnalyzeRunStatusResponse
 from vertesia_client.openapi.models.doc_analyzer_progress import DocAnalyzerProgress as DocAnalyzerProgress
 from vertesia_client.openapi.models.doc_analyzer_progress_status import DocAnalyzerProgressStatus as DocAnalyzerProgressStatus
@@ -2290,6 +2312,7 @@ from vertesia_client.openapi.models.forward_email_request import ForwardEmailReq
 from vertesia_client.openapi.models.forward_email_request_attachments_inner import ForwardEmailRequestAttachmentsInner as ForwardEmailRequestAttachmentsInner
 from vertesia_client.openapi.models.forward_email_request_email import ForwardEmailRequestEmail as ForwardEmailRequestEmail
 from vertesia_client.openapi.models.forward_email_response import ForwardEmailResponse as ForwardEmailResponse
+from vertesia_client.openapi.models.gcs_content_source import GcsContentSource as GcsContentSource
 from vertesia_client.openapi.models.gcs_resumable_upload_session import GcsResumableUploadSession as GcsResumableUploadSession
 from vertesia_client.openapi.models.generate_test_data_payload import GenerateTestDataPayload as GenerateTestDataPayload
 from vertesia_client.openapi.models.generation_run_metadata import GenerationRunMetadata as GenerationRunMetadata
@@ -2739,6 +2762,7 @@ from vertesia_client.openapi.models.run_search_query import RunSearchQuery as Ru
 from vertesia_client.openapi.models.run_source import RunSource as RunSource
 from vertesia_client.openapi.models.run_source_types import RunSourceTypes as RunSourceTypes
 from vertesia_client.openapi.models.run_type import RunType as RunType
+from vertesia_client.openapi.models.s3_content_source import S3ContentSource as S3ContentSource
 from vertesia_client.openapi.models.s3_multipart_upload_session import S3MultipartUploadSession as S3MultipartUploadSession
 from vertesia_client.openapi.models.schema_ref import SchemaRef as SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes as ScoreAggregationTypes

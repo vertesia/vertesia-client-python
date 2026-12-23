@@ -294,6 +294,7 @@ vertesia_client/openapi/models/auth_token_response.py
 vertesia_client/openapi/models/autonomous_run_response.py
 vertesia_client/openapi/models/available_ai_model.py
 vertesia_client/openapi/models/aws_configuration.py
+vertesia_client/openapi/models/azure_blob_content_source.py
 vertesia_client/openapi/models/azure_block_blob_upload_session.py
 vertesia_client/openapi/models/azure_configuration.py
 vertesia_client/openapi/models/azure_foundry_chat_options.py
@@ -428,6 +429,8 @@ vertesia_client/openapi/models/content_source_column.py
 vertesia_client/openapi/models/content_source_column_type.py
 vertesia_client/openapi/models/content_source_content_type.py
 vertesia_client/openapi/models/content_source_content_type_count.py
+vertesia_client/openapi/models/content_source_credentials.py
+vertesia_client/openapi/models/content_source_federation.py
 vertesia_client/openapi/models/content_source_file_download.py
 vertesia_client/openapi/models/content_source_folder.py
 vertesia_client/openapi/models/content_source_folders_discovery.py
@@ -492,6 +495,7 @@ vertesia_client/openapi/models/create_api_key_payload.py
 vertesia_client/openapi/models/create_app_repo_branch_request.py
 vertesia_client/openapi/models/create_app_version_launch_request.py
 vertesia_client/openapi/models/create_app_version_launch_response.py
+vertesia_client/openapi/models/create_azure_blob_content_source_payload.py
 vertesia_client/openapi/models/create_box_content_source_payload.py
 vertesia_client/openapi/models/create_collection_payload.py
 vertesia_client/openapi/models/create_comparison_experiment_payload.py
@@ -507,6 +511,7 @@ vertesia_client/openapi/models/create_email_route_request.py
 vertesia_client/openapi/models/create_email_route_response.py
 vertesia_client/openapi/models/create_event_ingest_channel_payload.py
 vertesia_client/openapi/models/create_event_subscription_payload.py
+vertesia_client/openapi/models/create_gcs_content_source_payload.py
 vertesia_client/openapi/models/create_google_drive_content_source_payload.py
 vertesia_client/openapi/models/create_inference_profile_payload.py
 vertesia_client/openapi/models/create_o_auth_client_payload.py
@@ -516,6 +521,7 @@ vertesia_client/openapi/models/create_process_run_by_id_payload.py
 vertesia_client/openapi/models/create_process_run_with_definition_payload.py
 vertesia_client/openapi/models/create_process_test_suite_payload.py
 vertesia_client/openapi/models/create_run_payload.py
+vertesia_client/openapi/models/create_s3_content_source_payload.py
 vertesia_client/openapi/models/create_secret_request.py
 vertesia_client/openapi/models/create_share_point_content_source_payload.py
 vertesia_client/openapi/models/create_snapshot_payload.py
@@ -595,11 +601,15 @@ vertesia_client/openapi/models/delete_count_result.py
 vertesia_client/openapi/models/delete_file_result.py
 vertesia_client/openapi/models/delete_operation_result.py
 vertesia_client/openapi/models/delete_secret_response.py
+vertesia_client/openapi/models/discover_azure_blob_folders_payload.py
+vertesia_client/openapi/models/discover_bucket_folders_payload.py
 vertesia_client/openapi/models/discover_content_source_file_payload.py
 vertesia_client/openapi/models/discover_content_source_folders_payload.py
 vertesia_client/openapi/models/discover_content_source_sample_payload.py
 vertesia_client/openapi/models/discover_content_source_schema_payload.py
 vertesia_client/openapi/models/discover_content_source_site_payload.py
+vertesia_client/openapi/models/discover_gcs_folders_payload.py
+vertesia_client/openapi/models/discover_s3_folders_payload.py
 vertesia_client/openapi/models/doc_analyze_run_status_response.py
 vertesia_client/openapi/models/doc_analyzer_progress.py
 vertesia_client/openapi/models/doc_analyzer_progress_status.py
@@ -736,6 +746,7 @@ vertesia_client/openapi/models/forward_email_request.py
 vertesia_client/openapi/models/forward_email_request_attachments_inner.py
 vertesia_client/openapi/models/forward_email_request_email.py
 vertesia_client/openapi/models/forward_email_response.py
+vertesia_client/openapi/models/gcs_content_source.py
 vertesia_client/openapi/models/gcs_resumable_upload_session.py
 vertesia_client/openapi/models/generate_test_data_payload.py
 vertesia_client/openapi/models/generation_run_metadata.py
@@ -1185,6 +1196,7 @@ vertesia_client/openapi/models/run_search_query.py
 vertesia_client/openapi/models/run_source.py
 vertesia_client/openapi/models/run_source_types.py
 vertesia_client/openapi/models/run_type.py
+vertesia_client/openapi/models/s3_content_source.py
 vertesia_client/openapi/models/s3_multipart_upload_session.py
 vertesia_client/openapi/models/schema_ref.py
 vertesia_client/openapi/models/score_aggregation_types.py

@@ -19,14 +19,17 @@ from pydantic import field_serializer
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
+from vertesia_client.openapi.models.create_azure_blob_content_source_payload import CreateAzureBlobContentSourcePayload
 from vertesia_client.openapi.models.create_box_content_source_payload import CreateBoxContentSourcePayload
+from vertesia_client.openapi.models.create_gcs_content_source_payload import CreateGcsContentSourcePayload
 from vertesia_client.openapi.models.create_google_drive_content_source_payload import CreateGoogleDriveContentSourcePayload
+from vertesia_client.openapi.models.create_s3_content_source_payload import CreateS3ContentSourcePayload
 from vertesia_client.openapi.models.create_share_point_content_source_payload import CreateSharePointContentSourcePayload
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-CREATECONTENTSOURCEPAYLOAD_ONE_OF_SCHEMAS = ["CreateBoxContentSourcePayload", "CreateGoogleDriveContentSourcePayload", "CreateSharePointContentSourcePayload"]
+CREATECONTENTSOURCEPAYLOAD_ONE_OF_SCHEMAS = ["CreateAzureBlobContentSourcePayload", "CreateBoxContentSourcePayload", "CreateGcsContentSourcePayload", "CreateGoogleDriveContentSourcePayload", "CreateS3ContentSourcePayload", "CreateSharePointContentSourcePayload"]
 
 class CreateContentSourcePayload(BaseModel):
     """
@@ -38,8 +41,14 @@ class CreateContentSourcePayload(BaseModel):
     oneof_schema_2_validator: Optional[CreateBoxContentSourcePayload] = None
     # data type: CreateGoogleDriveContentSourcePayload
     oneof_schema_3_validator: Optional[CreateGoogleDriveContentSourcePayload] = None
-    actual_instance: Optional[Union[CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload]] = None
-    one_of_schemas: Set[str] = { "CreateBoxContentSourcePayload", "CreateGoogleDriveContentSourcePayload", "CreateSharePointContentSourcePayload" }
+    # data type: CreateS3ContentSourcePayload
+    oneof_schema_4_validator: Optional[CreateS3ContentSourcePayload] = None
+    # data type: CreateGcsContentSourcePayload
+    oneof_schema_5_validator: Optional[CreateGcsContentSourcePayload] = None
+    # data type: CreateAzureBlobContentSourcePayload
+    oneof_schema_6_validator: Optional[CreateAzureBlobContentSourcePayload] = None
+    actual_instance: Optional[Union[CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload]] = None
+    one_of_schemas: Set[str] = { "CreateAzureBlobContentSourcePayload", "CreateBoxContentSourcePayload", "CreateGcsContentSourcePayload", "CreateGoogleDriveContentSourcePayload", "CreateS3ContentSourcePayload", "CreateSharePointContentSourcePayload" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -80,12 +89,27 @@ class CreateContentSourcePayload(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `CreateGoogleDriveContentSourcePayload`")
         else:
             match += 1
+        # validate data type: CreateS3ContentSourcePayload
+        if not isinstance(v, CreateS3ContentSourcePayload):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CreateS3ContentSourcePayload`")
+        else:
+            match += 1
+        # validate data type: CreateGcsContentSourcePayload
+        if not isinstance(v, CreateGcsContentSourcePayload):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CreateGcsContentSourcePayload`")
+        else:
+            match += 1
+        # validate data type: CreateAzureBlobContentSourcePayload
+        if not isinstance(v, CreateAzureBlobContentSourcePayload):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CreateAzureBlobContentSourcePayload`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in CreateContentSourcePayload with oneOf schemas: CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in CreateContentSourcePayload with oneOf schemas: CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in CreateContentSourcePayload with oneOf schemas: CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in CreateContentSourcePayload with oneOf schemas: CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -139,7 +163,7 @@ class CreateContentSourcePayload(BaseModel):
         """Returns the object represented by the json string, dispatched on `type`"""
         data = json.loads(json_str)
         tag = data.get('type') if isinstance(data, dict) else None
-        branches = {'sharepoint': CreateSharePointContentSourcePayload, 'box': CreateBoxContentSourcePayload, 'google-drive': CreateGoogleDriveContentSourcePayload}
+        branches = {'sharepoint': CreateSharePointContentSourcePayload, 'box': CreateBoxContentSourcePayload, 'google-drive': CreateGoogleDriveContentSourcePayload, 's3': CreateS3ContentSourcePayload, 'gcs': CreateGcsContentSourcePayload, 'azure-blob': CreateAzureBlobContentSourcePayload}
         if isinstance(tag, str) and tag in branches:
             instance = cls.model_construct()
             instance.actual_instance = branches[tag].from_json(json_str)
@@ -159,7 +183,7 @@ class CreateContentSourcePayload(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], CreateBoxContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateSharePointContentSourcePayload]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], CreateAzureBlobContentSourcePayload, CreateBoxContentSourcePayload, CreateGcsContentSourcePayload, CreateGoogleDriveContentSourcePayload, CreateS3ContentSourcePayload, CreateSharePointContentSourcePayload]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
