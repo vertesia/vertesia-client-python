@@ -62,11 +62,12 @@ class AgentMessageDetails(BaseModel):
     streaming_id_scope: Optional[StrictStr] = None
     chunk_index: Optional[Union[StrictFloat, StrictInt]] = None
     is_final: Optional[StrictBool] = None
+    is_discarded: Optional[StrictBool] = Field(default=None, description="True on the last chunk of an attempt that failed: drop every chunk received with this streaming_id.")
     optimistic: Optional[StrictBool] = Field(default=None, alias="_optimistic")
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -220,6 +221,7 @@ class AgentMessageDetails(BaseModel):
             "streaming_id_scope": obj.get("streaming_id_scope"),
             "chunk_index": obj.get("chunk_index"),
             "is_final": obj.get("is_final"),
+            "is_discarded": obj.get("is_discarded"),
             "_optimistic": obj.get("_optimistic"),
             "_messageId": obj.get("_messageId"),
             "_deliveryStatus": obj.get("_deliveryStatus")
