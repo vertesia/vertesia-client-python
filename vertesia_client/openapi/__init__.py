@@ -759,6 +759,7 @@ __all__ = [
     "FacetSpec",
     "FetchA2AAgentCardPayload",
     "FileBucketResponse",
+    "FileListItem",
     "FileListResponse",
     "FileMetadataResponse",
     "FileMetadataUpdateResult",
@@ -2303,6 +2304,7 @@ from vertesia_client.openapi.models.extraction_validation_error import Extractio
 from vertesia_client.openapi.models.facet_spec import FacetSpec as FacetSpec
 from vertesia_client.openapi.models.fetch_a2_a_agent_card_payload import FetchA2AAgentCardPayload as FetchA2AAgentCardPayload
 from vertesia_client.openapi.models.file_bucket_response import FileBucketResponse as FileBucketResponse
+from vertesia_client.openapi.models.file_list_item import FileListItem as FileListItem
 from vertesia_client.openapi.models.file_list_response import FileListResponse as FileListResponse
 from vertesia_client.openapi.models.file_metadata_response import FileMetadataResponse as FileMetadataResponse
 from vertesia_client.openapi.models.file_metadata_update_result import FileMetadataUpdateResult as FileMetadataUpdateResult

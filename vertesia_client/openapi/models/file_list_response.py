@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from vertesia_client.openapi.models.file_list_item import FileListItem
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,8 +28,9 @@ class FileListResponse(BaseModel):
     """
     FileListResponse
     """ # noqa: E501
-    files: List[StrictStr]
-    __properties: ClassVar[List[str]] = ["files"]
+    files: List[StrictStr] = Field(description="Deprecated: use items, which gives each path with its version. Kept for older clients.")
+    items: Optional[List[FileListItem]] = Field(default=None, description="The listed files, each with its version. An older server omits it; read files then.")
+    __properties: ClassVar[List[str]] = ["files", "items"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -69,6 +71,12 @@ class FileListResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in items (list)
+        _items = []
+        if self.items:
+            for _item_items in self.items:
+                _items.append(_item_items.to_dict() if _item_items is not None else None)
+            _dict['items'] = _items
         return _dict
 
     @classmethod
@@ -81,7 +89,8 @@ class FileListResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "files": obj.get("files")
+            "files": obj.get("files"),
+            "items": [FileListItem.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None
         })
         return _obj
 

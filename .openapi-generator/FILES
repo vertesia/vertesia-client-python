@@ -737,6 +737,7 @@ vertesia_client/openapi/models/extraction_validation_error.py
 vertesia_client/openapi/models/facet_spec.py
 vertesia_client/openapi/models/fetch_a2_a_agent_card_payload.py
 vertesia_client/openapi/models/file_bucket_response.py
+vertesia_client/openapi/models/file_list_item.py
 vertesia_client/openapi/models/file_list_response.py
 vertesia_client/openapi/models/file_metadata_response.py
 vertesia_client/openapi/models/file_metadata_update_result.py

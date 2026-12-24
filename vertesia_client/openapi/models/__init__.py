@@ -692,6 +692,7 @@ from vertesia_client.openapi.models.extraction_validation_error import Extractio
 from vertesia_client.openapi.models.facet_spec import FacetSpec
 from vertesia_client.openapi.models.fetch_a2_a_agent_card_payload import FetchA2AAgentCardPayload
 from vertesia_client.openapi.models.file_bucket_response import FileBucketResponse
+from vertesia_client.openapi.models.file_list_item import FileListItem
 from vertesia_client.openapi.models.file_list_response import FileListResponse
 from vertesia_client.openapi.models.file_metadata_response import FileMetadataResponse
 from vertesia_client.openapi.models.file_metadata_update_result import FileMetadataUpdateResult
