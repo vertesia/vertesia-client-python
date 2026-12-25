@@ -1228,6 +1228,8 @@ __all__ = [
     "SearchEvidencePayload",
     "SearchEvidenceResponse",
     "SearchEvidenceResponseUnavailableInner",
+    "SearchMatchLocation",
+    "SearchMatchLocationType",
     "SecretKind",
     "SecretRecord",
     "SelectAppGithubConnectionRequest",
@@ -2773,6 +2775,8 @@ from vertesia_client.openapi.models.search_diversity import SearchDiversity as S
 from vertesia_client.openapi.models.search_evidence_payload import SearchEvidencePayload as SearchEvidencePayload
 from vertesia_client.openapi.models.search_evidence_response import SearchEvidenceResponse as SearchEvidenceResponse
 from vertesia_client.openapi.models.search_evidence_response_unavailable_inner import SearchEvidenceResponseUnavailableInner as SearchEvidenceResponseUnavailableInner
+from vertesia_client.openapi.models.search_match_location import SearchMatchLocation as SearchMatchLocation
+from vertesia_client.openapi.models.search_match_location_type import SearchMatchLocationType as SearchMatchLocationType
 from vertesia_client.openapi.models.secret_kind import SecretKind as SecretKind
 from vertesia_client.openapi.models.secret_record import SecretRecord as SecretRecord
 from vertesia_client.openapi.models.select_app_github_connection_request import SelectAppGithubConnectionRequest as SelectAppGithubConnectionRequest

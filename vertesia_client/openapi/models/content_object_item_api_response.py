@@ -28,6 +28,7 @@ from vertesia_client.openapi.models.content_object_user_permissions import Conte
 from vertesia_client.openapi.models.content_source import ContentSource
 from vertesia_client.openapi.models.embedding import Embedding
 from vertesia_client.openapi.models.inherited_property_metadata import InheritedPropertyMetadata
+from vertesia_client.openapi.models.search_match_location import SearchMatchLocation
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -57,6 +58,7 @@ class ContentObjectItemApiResponse(BaseModel):
     is_deleted: Optional[StrictBool] = None
     is_locked: Optional[StrictBool] = None
     score: Optional[Union[StrictFloat, StrictInt]] = None
+    matched_locations: Optional[List[SearchMatchLocation]] = Field(default=None, description="Optional location pointers (page, section, sheet, or timecode) where semantic sequence search matched, ordered by relevance. Never contains text snippets.")
     user_permissions: Optional[ContentObjectUserPermissions] = None
     search_type_result: Optional[List[ContentObjectApiResponseSearchTypeResultInner]] = Field(default=None, alias="searchTypeResult")
     text: Optional[StrictStr] = None
@@ -72,7 +74,7 @@ class ContentObjectItemApiResponse(BaseModel):
     shared_root: Optional[StrictBool] = None
     inherited_properties: Optional[List[InheritedPropertyMetadata]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "parent", "location", "status", "type", "content", "external_id", "properties", "metadata", "tokens", "revision", "is_deleted", "is_locked", "score", "user_permissions", "searchTypeResult", "text", "text_etag", "embeddings", "parts", "parts_etag", "transcript", "security", "sensitivity", "compartments", "shared", "shared_root", "inherited_properties"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "tags", "updated_by", "created_by", "created_at", "updated_at", "parent", "location", "status", "type", "content", "external_id", "properties", "metadata", "tokens", "revision", "is_deleted", "is_locked", "score", "matched_locations", "user_permissions", "searchTypeResult", "text", "text_etag", "embeddings", "parts", "parts_etag", "transcript", "security", "sensitivity", "compartments", "shared", "shared_root", "inherited_properties"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -127,6 +129,12 @@ class ContentObjectItemApiResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of revision
         if self.revision:
             _dict['revision'] = self.revision.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in matched_locations (list)
+        _items = []
+        if self.matched_locations:
+            for _item_matched_locations in self.matched_locations:
+                _items.append(_item_matched_locations.to_dict() if _item_matched_locations is not None else None)
+            _dict['matched_locations'] = _items
         # override the default output from pydantic by calling `to_dict()` of user_permissions
         if self.user_permissions:
             _dict['user_permissions'] = self.user_permissions.to_dict()
@@ -201,6 +209,7 @@ class ContentObjectItemApiResponse(BaseModel):
             "is_deleted": obj.get("is_deleted"),
             "is_locked": obj.get("is_locked"),
             "score": obj.get("score"),
+            "matched_locations": [SearchMatchLocation.from_dict(_item) for _item in obj["matched_locations"]] if obj.get("matched_locations") is not None else None,
             "user_permissions": ContentObjectUserPermissions.from_dict(obj["user_permissions"]) if obj.get("user_permissions") is not None else None,
             "searchTypeResult": [ContentObjectApiResponseSearchTypeResultInner.from_dict(_item) for _item in obj["searchTypeResult"]] if obj.get("searchTypeResult") is not None else None,
             "text": obj.get("text"),

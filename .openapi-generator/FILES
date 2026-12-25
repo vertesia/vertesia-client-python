@@ -1206,6 +1206,8 @@ vertesia_client/openapi/models/search_diversity.py
 vertesia_client/openapi/models/search_evidence_payload.py
 vertesia_client/openapi/models/search_evidence_response.py
 vertesia_client/openapi/models/search_evidence_response_unavailable_inner.py
+vertesia_client/openapi/models/search_match_location.py
+vertesia_client/openapi/models/search_match_location_type.py
 vertesia_client/openapi/models/secret_kind.py
 vertesia_client/openapi/models/secret_record.py
 vertesia_client/openapi/models/select_app_github_connection_request.py

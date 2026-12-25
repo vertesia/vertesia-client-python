@@ -31,7 +31,8 @@ class SearchEvidencePayload(BaseModel):
     query: Annotated[str, Field(strict=True)] = Field(description="What to find, in natural language or keywords.")
     object_ids: Annotated[List[Annotated[str, Field(strict=True)]], Field()] = Field(description="The documents to search. Documents the caller cannot read are left out.")
     limit: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Number of blocks to return, best first. Default 20.")
-    __properties: ClassVar[List[str]] = ["query", "object_ids", "limit"]
+    pages: Optional[Annotated[List[Annotated[int, Field(strict=True)]], Field()]] = Field(default=None, description="Optional 1-based page numbers to focus on (for example from search matched_locations). Omit to search all pages.")
+    __properties: ClassVar[List[str]] = ["query", "object_ids", "limit", "pages"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,7 +87,8 @@ class SearchEvidencePayload(BaseModel):
         _obj = cls.model_validate({
             "query": obj.get("query"),
             "object_ids": obj.get("object_ids"),
-            "limit": obj.get("limit")
+            "limit": obj.get("limit"),
+            "pages": obj.get("pages")
         })
         return _obj
 
