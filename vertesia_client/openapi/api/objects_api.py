@@ -5133,6 +5133,7 @@ class ObjectsApi:
         generate_if_missing: Optional[StrictBool] = None,
         max_hw: Optional[Union[StrictFloat, StrictInt]] = None,
         sign_url: Optional[StrictBool] = None,
+        first_page_only: Annotated[Optional[StrictBool], Field(description="For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5164,6 +5165,8 @@ class ObjectsApi:
         :type max_hw: float
         :param sign_url:
         :type sign_url: bool
+        :param first_page_only: For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.
+        :type first_page_only: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5194,6 +5197,7 @@ class ObjectsApi:
             generate_if_missing=generate_if_missing,
             max_hw=max_hw,
             sign_url=sign_url,
+            first_page_only=first_page_only,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5228,6 +5232,7 @@ class ObjectsApi:
         generate_if_missing: Optional[StrictBool] = None,
         max_hw: Optional[Union[StrictFloat, StrictInt]] = None,
         sign_url: Optional[StrictBool] = None,
+        first_page_only: Annotated[Optional[StrictBool], Field(description="For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5259,6 +5264,8 @@ class ObjectsApi:
         :type max_hw: float
         :param sign_url:
         :type sign_url: bool
+        :param first_page_only: For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.
+        :type first_page_only: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5289,6 +5296,7 @@ class ObjectsApi:
             generate_if_missing=generate_if_missing,
             max_hw=max_hw,
             sign_url=sign_url,
+            first_page_only=first_page_only,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5323,6 +5331,7 @@ class ObjectsApi:
         generate_if_missing: Optional[StrictBool] = None,
         max_hw: Optional[Union[StrictFloat, StrictInt]] = None,
         sign_url: Optional[StrictBool] = None,
+        first_page_only: Annotated[Optional[StrictBool], Field(description="For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5354,6 +5363,8 @@ class ObjectsApi:
         :type max_hw: float
         :param sign_url:
         :type sign_url: bool
+        :param first_page_only: For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page.
+        :type first_page_only: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5384,6 +5395,7 @@ class ObjectsApi:
             generate_if_missing=generate_if_missing,
             max_hw=max_hw,
             sign_url=sign_url,
+            first_page_only=first_page_only,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5413,6 +5425,7 @@ class ObjectsApi:
         generate_if_missing,
         max_hw,
         sign_url,
+        first_page_only,
         _request_auth,
         _content_type,
         _headers,
@@ -5454,6 +5467,10 @@ class ObjectsApi:
         if sign_url is not None:
             
             _query_params.append(('sign_url', sign_url))
+            
+        if first_page_only is not None:
+            
+            _query_params.append(('first_page_only', first_page_only))
             
         # process the header parameters
         if x_api_version is not None:

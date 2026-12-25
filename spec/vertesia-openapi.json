@@ -97551,6 +97551,16 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "first_page_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page."
+            },
+            "description": "For a PDF rendered to an image format, generate and return the first page only, as a thumbnail needs. Other content ignores it. Defaults to false: every page."
           }
         ],
         "responses": {
