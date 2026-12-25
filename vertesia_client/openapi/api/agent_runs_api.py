@@ -8384,6 +8384,10 @@ class AgentRunsApi:
     def stream_agent_run_details(
         self,
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
+        skip_history: Annotated[Optional[StrictBool], Field(description="Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.")] = None,
+        signals_only: Annotated[Optional[StrictBool], Field(description="Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="`signals` is the same as `signals_only=true`.")] = None,
+        last_event_id: Annotated[Optional[StrictStr], Field(description="Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8403,6 +8407,14 @@ class AgentRunsApi:
 
         :param agent_run_id: The agent run ID, as 24 hexadecimal characters. (required)
         :type agent_run_id: str
+        :param skip_history: Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.
+        :type skip_history: bool
+        :param signals_only: Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.
+        :type signals_only: bool
+        :param mode: `signals` is the same as `signals_only=true`.
+        :type mode: str
+        :param last_event_id: Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.
+        :type last_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8427,6 +8439,10 @@ class AgentRunsApi:
 
         _param = self._stream_agent_run_details_serialize(
             agent_run_id=agent_run_id,
+            skip_history=skip_history,
+            signals_only=signals_only,
+            mode=mode,
+            last_event_id=last_event_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8453,6 +8469,10 @@ class AgentRunsApi:
     def stream_agent_run_details_with_http_info(
         self,
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
+        skip_history: Annotated[Optional[StrictBool], Field(description="Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.")] = None,
+        signals_only: Annotated[Optional[StrictBool], Field(description="Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="`signals` is the same as `signals_only=true`.")] = None,
+        last_event_id: Annotated[Optional[StrictStr], Field(description="Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8472,6 +8492,14 @@ class AgentRunsApi:
 
         :param agent_run_id: The agent run ID, as 24 hexadecimal characters. (required)
         :type agent_run_id: str
+        :param skip_history: Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.
+        :type skip_history: bool
+        :param signals_only: Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.
+        :type signals_only: bool
+        :param mode: `signals` is the same as `signals_only=true`.
+        :type mode: str
+        :param last_event_id: Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.
+        :type last_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8496,6 +8524,10 @@ class AgentRunsApi:
 
         _param = self._stream_agent_run_details_serialize(
             agent_run_id=agent_run_id,
+            skip_history=skip_history,
+            signals_only=signals_only,
+            mode=mode,
+            last_event_id=last_event_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8522,6 +8554,10 @@ class AgentRunsApi:
     def stream_agent_run_details_without_preload_content(
         self,
         agent_run_id: Annotated[str, Field(strict=True, description="The agent run ID, as 24 hexadecimal characters.")],
+        skip_history: Annotated[Optional[StrictBool], Field(description="Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.")] = None,
+        signals_only: Annotated[Optional[StrictBool], Field(description="Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="`signals` is the same as `signals_only=true`.")] = None,
+        last_event_id: Annotated[Optional[StrictStr], Field(description="Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8541,6 +8577,14 @@ class AgentRunsApi:
 
         :param agent_run_id: The agent run ID, as 24 hexadecimal characters. (required)
         :type agent_run_id: str
+        :param skip_history: Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false.
+        :type skip_history: bool
+        :param signals_only: Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false.
+        :type signals_only: bool
+        :param mode: `signals` is the same as `signals_only=true`.
+        :type mode: str
+        :param last_event_id: Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored.
+        :type last_event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8565,6 +8609,10 @@ class AgentRunsApi:
 
         _param = self._stream_agent_run_details_serialize(
             agent_run_id=agent_run_id,
+            skip_history=skip_history,
+            signals_only=signals_only,
+            mode=mode,
+            last_event_id=last_event_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8586,6 +8634,10 @@ class AgentRunsApi:
     def _stream_agent_run_details_serialize(
         self,
         agent_run_id,
+        skip_history,
+        signals_only,
+        mode,
+        last_event_id,
         _request_auth,
         _content_type,
         _headers,
@@ -8610,6 +8662,22 @@ class AgentRunsApi:
         if agent_run_id is not None:
             _path_params['agentRunId'] = agent_run_id
         # process the query parameters
+        if skip_history is not None:
+            
+            _query_params.append(('skip_history', skip_history))
+            
+        if signals_only is not None:
+            
+            _query_params.append(('signals_only', signals_only))
+            
+        if mode is not None:
+            
+            _query_params.append(('mode', mode))
+            
+        if last_event_id is not None:
+            
+            _query_params.append(('last_event_id', last_event_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

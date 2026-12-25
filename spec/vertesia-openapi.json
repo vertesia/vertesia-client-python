@@ -90111,6 +90111,49 @@
               "description": "The agent run ID, as 24 hexadecimal characters."
             },
             "description": "The agent run ID, as 24 hexadecimal characters."
+          },
+          {
+            "name": "skip_history",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false."
+            },
+            "description": "Stream only the events recorded after the stream opened, without replaying the history of the run. A client that loaded a snapshot before should load it again once the stream is open: an event recorded between the two is in neither. Defaults to false."
+          },
+          {
+            "name": "signals_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false."
+            },
+            "description": "Send compact change notifications (event id, time and type) without decoded activity inputs and results. Defaults to false."
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "signals"
+              ],
+              "description": "`signals` is the same as `signals_only=true`."
+            },
+            "description": "`signals` is the same as `signals_only=true`."
+          },
+          {
+            "name": "last_event_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored."
+            },
+            "description": "Resume after this server-sent event id (`<runId>:<eventId>`): events up to it are not sent again. For clients that cannot set the standard `Last-Event-ID` header, such as a new browser EventSource; the header takes precedence. An id in another format is ignored."
           }
         ],
         "responses": {
