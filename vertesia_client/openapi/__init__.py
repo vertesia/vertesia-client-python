@@ -118,6 +118,7 @@ __all__ = [
     "AgentEventDeliveryTarget",
     "AgentMessageDetails",
     "AgentMessageDetailsFilesInner",
+    "AgentMessageEvent",
     "AgentMessageType",
     "AgentProjectConfiguration",
     "AgentResourceAction",
@@ -265,6 +266,11 @@ __all__ = [
     "AppVersionTarget",
     "AppVersionUrls",
     "AppWidgetInfo",
+    "ApprovalDecidedEvent",
+    "ApprovalDecidedEventEdit",
+    "ApprovalDecidedEventReviewer",
+    "ApprovalDecisionOutcome",
+    "ApprovalRequestedEvent",
     "ApproveA2AConnectionPayload",
     "ApproveSharePointLibraryPayload",
     "ApproveSharePointLibraryPayloadAnyOf",
@@ -320,6 +326,8 @@ __all__ = [
     "AzureBlockBlobUploadSession",
     "AzureConfiguration",
     "AzureFoundryChatOptions",
+    "BatchProgressEvent",
+    "BatchProgressEventItemsInner",
     "BatchQueryPayload",
     "BatchQueryPayloadQueriesInner",
     "BatchQueryResult",
@@ -764,6 +772,7 @@ __all__ = [
     "FileMetadataResponse",
     "FileMetadataUpdateResult",
     "FileProcessingStatus",
+    "FilesUpdatedEvent",
     "FindPayload",
     "ForwardEmailRequest",
     "ForwardEmailRequestAttachmentsInner",
@@ -832,6 +841,10 @@ __all__ = [
     "InferenceProfileUsageEntry",
     "InheritedPropertyMetadata",
     "InitialToolCall",
+    "InputAnswerOutcome",
+    "InputAnsweredEvent",
+    "InputClosedEvent",
+    "InputRequestedEvent",
     "InspectContentSourceFilePayload",
     "InspectContentSourceFoldersPayload",
     "InspectContentSourceSamplePayload",
@@ -1043,6 +1056,9 @@ __all__ = [
     "Permission",
     "Plan",
     "PlanTask",
+    "PlanUpdatedEvent",
+    "PostAgentRunUpdateDetails",
+    "PostAgentRunUpdateDetailsEvent",
     "PostAgentRunUpdatePayload",
     "PostAgentRunUpdateResponse",
     "PreviewViewExperienceRequest",
@@ -1353,10 +1369,16 @@ __all__ = [
     "TokenUpgradeErrorResponse",
     "TokenUpgradeResponse",
     "ToolApprovalGrant",
+    "ToolApprovalOrigin",
+    "ToolApprovalReviewerOutcome",
+    "ToolApprovalRiskLevel",
     "ToolCollectionAuthType",
     "ToolCollectionObject",
+    "ToolCompletedEvent",
     "ToolDefinition",
+    "ToolFailedEvent",
     "ToolInspection",
+    "ToolProgressEvent",
     "ToolReference",
     "ToolResult",
     "ToolResultMeta",
@@ -1364,6 +1386,7 @@ __all__ = [
     "ToolSecretApprovalTargetsResponse",
     "ToolSecretDetails",
     "ToolSource",
+    "ToolStartedEvent",
     "ToolTokenUsage",
     "ToolUsage",
     "ToolUse",
@@ -1665,6 +1688,7 @@ from vertesia_client.openapi.models.agent_delivery_match_mode import AgentDelive
 from vertesia_client.openapi.models.agent_event_delivery_target import AgentEventDeliveryTarget as AgentEventDeliveryTarget
 from vertesia_client.openapi.models.agent_message_details import AgentMessageDetails as AgentMessageDetails
 from vertesia_client.openapi.models.agent_message_details_files_inner import AgentMessageDetailsFilesInner as AgentMessageDetailsFilesInner
+from vertesia_client.openapi.models.agent_message_event import AgentMessageEvent as AgentMessageEvent
 from vertesia_client.openapi.models.agent_message_type import AgentMessageType as AgentMessageType
 from vertesia_client.openapi.models.agent_project_configuration import AgentProjectConfiguration as AgentProjectConfiguration
 from vertesia_client.openapi.models.agent_resource_action import AgentResourceAction as AgentResourceAction
@@ -1812,6 +1836,11 @@ from vertesia_client.openapi.models.app_version_storage import AppVersionStorage
 from vertesia_client.openapi.models.app_version_target import AppVersionTarget as AppVersionTarget
 from vertesia_client.openapi.models.app_version_urls import AppVersionUrls as AppVersionUrls
 from vertesia_client.openapi.models.app_widget_info import AppWidgetInfo as AppWidgetInfo
+from vertesia_client.openapi.models.approval_decided_event import ApprovalDecidedEvent as ApprovalDecidedEvent
+from vertesia_client.openapi.models.approval_decided_event_edit import ApprovalDecidedEventEdit as ApprovalDecidedEventEdit
+from vertesia_client.openapi.models.approval_decided_event_reviewer import ApprovalDecidedEventReviewer as ApprovalDecidedEventReviewer
+from vertesia_client.openapi.models.approval_decision_outcome import ApprovalDecisionOutcome as ApprovalDecisionOutcome
+from vertesia_client.openapi.models.approval_requested_event import ApprovalRequestedEvent as ApprovalRequestedEvent
 from vertesia_client.openapi.models.approve_a2_a_connection_payload import ApproveA2AConnectionPayload as ApproveA2AConnectionPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload import ApproveSharePointLibraryPayload as ApproveSharePointLibraryPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of import ApproveSharePointLibraryPayloadAnyOf as ApproveSharePointLibraryPayloadAnyOf
@@ -1867,6 +1896,8 @@ from vertesia_client.openapi.models.azure_blob_content_source import AzureBlobCo
 from vertesia_client.openapi.models.azure_block_blob_upload_session import AzureBlockBlobUploadSession as AzureBlockBlobUploadSession
 from vertesia_client.openapi.models.azure_configuration import AzureConfiguration as AzureConfiguration
 from vertesia_client.openapi.models.azure_foundry_chat_options import AzureFoundryChatOptions as AzureFoundryChatOptions
+from vertesia_client.openapi.models.batch_progress_event import BatchProgressEvent as BatchProgressEvent
+from vertesia_client.openapi.models.batch_progress_event_items_inner import BatchProgressEventItemsInner as BatchProgressEventItemsInner
 from vertesia_client.openapi.models.batch_query_payload import BatchQueryPayload as BatchQueryPayload
 from vertesia_client.openapi.models.batch_query_payload_queries_inner import BatchQueryPayloadQueriesInner as BatchQueryPayloadQueriesInner
 from vertesia_client.openapi.models.batch_query_result import BatchQueryResult as BatchQueryResult
@@ -2311,6 +2342,7 @@ from vertesia_client.openapi.models.file_list_response import FileListResponse a
 from vertesia_client.openapi.models.file_metadata_response import FileMetadataResponse as FileMetadataResponse
 from vertesia_client.openapi.models.file_metadata_update_result import FileMetadataUpdateResult as FileMetadataUpdateResult
 from vertesia_client.openapi.models.file_processing_status import FileProcessingStatus as FileProcessingStatus
+from vertesia_client.openapi.models.files_updated_event import FilesUpdatedEvent as FilesUpdatedEvent
 from vertesia_client.openapi.models.find_payload import FindPayload as FindPayload
 from vertesia_client.openapi.models.forward_email_request import ForwardEmailRequest as ForwardEmailRequest
 from vertesia_client.openapi.models.forward_email_request_attachments_inner import ForwardEmailRequestAttachmentsInner as ForwardEmailRequestAttachmentsInner
@@ -2379,6 +2411,10 @@ from vertesia_client.openapi.models.inference_profile_usage import InferenceProf
 from vertesia_client.openapi.models.inference_profile_usage_entry import InferenceProfileUsageEntry as InferenceProfileUsageEntry
 from vertesia_client.openapi.models.inherited_property_metadata import InheritedPropertyMetadata as InheritedPropertyMetadata
 from vertesia_client.openapi.models.initial_tool_call import InitialToolCall as InitialToolCall
+from vertesia_client.openapi.models.input_answer_outcome import InputAnswerOutcome as InputAnswerOutcome
+from vertesia_client.openapi.models.input_answered_event import InputAnsweredEvent as InputAnsweredEvent
+from vertesia_client.openapi.models.input_closed_event import InputClosedEvent as InputClosedEvent
+from vertesia_client.openapi.models.input_requested_event import InputRequestedEvent as InputRequestedEvent
 from vertesia_client.openapi.models.inspect_content_source_file_payload import InspectContentSourceFilePayload as InspectContentSourceFilePayload
 from vertesia_client.openapi.models.inspect_content_source_folders_payload import InspectContentSourceFoldersPayload as InspectContentSourceFoldersPayload
 from vertesia_client.openapi.models.inspect_content_source_sample_payload import InspectContentSourceSamplePayload as InspectContentSourceSamplePayload
@@ -2590,6 +2626,9 @@ from vertesia_client.openapi.models.pending_tool_approval_results import Pending
 from vertesia_client.openapi.models.permission import Permission as Permission
 from vertesia_client.openapi.models.plan import Plan as Plan
 from vertesia_client.openapi.models.plan_task import PlanTask as PlanTask
+from vertesia_client.openapi.models.plan_updated_event import PlanUpdatedEvent as PlanUpdatedEvent
+from vertesia_client.openapi.models.post_agent_run_update_details import PostAgentRunUpdateDetails as PostAgentRunUpdateDetails
+from vertesia_client.openapi.models.post_agent_run_update_details_event import PostAgentRunUpdateDetailsEvent as PostAgentRunUpdateDetailsEvent
 from vertesia_client.openapi.models.post_agent_run_update_payload import PostAgentRunUpdatePayload as PostAgentRunUpdatePayload
 from vertesia_client.openapi.models.post_agent_run_update_response import PostAgentRunUpdateResponse as PostAgentRunUpdateResponse
 from vertesia_client.openapi.models.preview_view_experience_request import PreviewViewExperienceRequest as PreviewViewExperienceRequest
@@ -2900,10 +2939,16 @@ from vertesia_client.openapi.models.timer_task import TimerTask as TimerTask
 from vertesia_client.openapi.models.token_upgrade_error_response import TokenUpgradeErrorResponse as TokenUpgradeErrorResponse
 from vertesia_client.openapi.models.token_upgrade_response import TokenUpgradeResponse as TokenUpgradeResponse
 from vertesia_client.openapi.models.tool_approval_grant import ToolApprovalGrant as ToolApprovalGrant
+from vertesia_client.openapi.models.tool_approval_origin import ToolApprovalOrigin as ToolApprovalOrigin
+from vertesia_client.openapi.models.tool_approval_reviewer_outcome import ToolApprovalReviewerOutcome as ToolApprovalReviewerOutcome
+from vertesia_client.openapi.models.tool_approval_risk_level import ToolApprovalRiskLevel as ToolApprovalRiskLevel
 from vertesia_client.openapi.models.tool_collection_auth_type import ToolCollectionAuthType as ToolCollectionAuthType
 from vertesia_client.openapi.models.tool_collection_object import ToolCollectionObject as ToolCollectionObject
+from vertesia_client.openapi.models.tool_completed_event import ToolCompletedEvent as ToolCompletedEvent
 from vertesia_client.openapi.models.tool_definition import ToolDefinition as ToolDefinition
+from vertesia_client.openapi.models.tool_failed_event import ToolFailedEvent as ToolFailedEvent
 from vertesia_client.openapi.models.tool_inspection import ToolInspection as ToolInspection
+from vertesia_client.openapi.models.tool_progress_event import ToolProgressEvent as ToolProgressEvent
 from vertesia_client.openapi.models.tool_reference import ToolReference as ToolReference
 from vertesia_client.openapi.models.tool_result import ToolResult as ToolResult
 from vertesia_client.openapi.models.tool_result_meta import ToolResultMeta as ToolResultMeta
@@ -2911,6 +2956,7 @@ from vertesia_client.openapi.models.tool_secret_approval_target import ToolSecre
 from vertesia_client.openapi.models.tool_secret_approval_targets_response import ToolSecretApprovalTargetsResponse as ToolSecretApprovalTargetsResponse
 from vertesia_client.openapi.models.tool_secret_details import ToolSecretDetails as ToolSecretDetails
 from vertesia_client.openapi.models.tool_source import ToolSource as ToolSource
+from vertesia_client.openapi.models.tool_started_event import ToolStartedEvent as ToolStartedEvent
 from vertesia_client.openapi.models.tool_token_usage import ToolTokenUsage as ToolTokenUsage
 from vertesia_client.openapi.models.tool_usage import ToolUsage as ToolUsage
 from vertesia_client.openapi.models.tool_use import ToolUse as ToolUse

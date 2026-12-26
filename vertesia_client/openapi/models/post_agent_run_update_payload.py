@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional, Union
-from vertesia_client.openapi.models.agent_message_details import AgentMessageDetails
 from vertesia_client.openapi.models.agent_message_type import AgentMessageType
+from vertesia_client.openapi.models.post_agent_run_update_details import PostAgentRunUpdateDetails
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,7 @@ class PostAgentRunUpdatePayload(BaseModel):
     workflow_run_id: Optional[StrictStr] = None
     type: Optional[AgentMessageType] = None
     message: Optional[StrictStr] = None
-    details: Optional[AgentMessageDetails] = None
+    details: Optional[PostAgentRunUpdateDetails] = None
     workstream_id: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["timestamp", "workflow_run_id", "type", "message", "details", "workstream_id"]
 
@@ -95,7 +95,7 @@ class PostAgentRunUpdatePayload(BaseModel):
             "workflow_run_id": obj.get("workflow_run_id"),
             "type": obj.get("type"),
             "message": obj.get("message"),
-            "details": AgentMessageDetails.from_dict(obj["details"]) if obj.get("details") is not None else None,
+            "details": PostAgentRunUpdateDetails.from_dict(obj["details"]) if obj.get("details") is not None else None,
             "workstream_id": obj.get("workstream_id")
         })
         return _obj

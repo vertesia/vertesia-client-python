@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.agent_message_details_files_inner import AgentMessageDetailsFilesInner
+from vertesia_client.openapi.models.agent_message_event import AgentMessageEvent
 from vertesia_client.openapi.models.agent_resource_reference import AgentResourceReference
 from vertesia_client.openapi.models.answer_citation import AnswerCitation
 from vertesia_client.openapi.models.execution_token_usage import ExecutionTokenUsage
@@ -32,6 +33,7 @@ class AgentMessageDetails(BaseModel):
     """
     AgentMessageDetails
     """ # noqa: E501
+    event: Optional[AgentMessageEvent] = None
     ack: Optional[StrictStr] = None
     event_class: Optional[StrictStr] = None
     tool: Optional[StrictStr] = None
@@ -67,7 +69,7 @@ class AgentMessageDetails(BaseModel):
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -142,6 +144,9 @@ class AgentMessageDetails(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of event
+        if self.event:
+            _dict['event'] = self.event.to_dict()
         # override the default output from pydantic by calling `to_dict()` of token_usage
         if self.token_usage:
             _dict['token_usage'] = self.token_usage.to_dict()
@@ -191,6 +196,7 @@ class AgentMessageDetails(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "event": AgentMessageEvent.from_dict(obj["event"]) if obj.get("event") is not None else None,
             "ack": obj.get("ack"),
             "event_class": obj.get("event_class"),
             "tool": obj.get("tool"),

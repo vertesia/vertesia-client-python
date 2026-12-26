@@ -94,6 +94,7 @@ vertesia_client/openapi/models/agent_delivery_match_mode.py
 vertesia_client/openapi/models/agent_event_delivery_target.py
 vertesia_client/openapi/models/agent_message_details.py
 vertesia_client/openapi/models/agent_message_details_files_inner.py
+vertesia_client/openapi/models/agent_message_event.py
 vertesia_client/openapi/models/agent_message_type.py
 vertesia_client/openapi/models/agent_project_configuration.py
 vertesia_client/openapi/models/agent_resource_action.py
@@ -243,6 +244,11 @@ vertesia_client/openapi/models/app_version_storage.py
 vertesia_client/openapi/models/app_version_target.py
 vertesia_client/openapi/models/app_version_urls.py
 vertesia_client/openapi/models/app_widget_info.py
+vertesia_client/openapi/models/approval_decided_event.py
+vertesia_client/openapi/models/approval_decided_event_edit.py
+vertesia_client/openapi/models/approval_decided_event_reviewer.py
+vertesia_client/openapi/models/approval_decision_outcome.py
+vertesia_client/openapi/models/approval_requested_event.py
 vertesia_client/openapi/models/approve_a2_a_connection_payload.py
 vertesia_client/openapi/models/approve_share_point_library_payload.py
 vertesia_client/openapi/models/approve_share_point_library_payload_any_of.py
@@ -298,6 +304,8 @@ vertesia_client/openapi/models/azure_blob_content_source.py
 vertesia_client/openapi/models/azure_block_blob_upload_session.py
 vertesia_client/openapi/models/azure_configuration.py
 vertesia_client/openapi/models/azure_foundry_chat_options.py
+vertesia_client/openapi/models/batch_progress_event.py
+vertesia_client/openapi/models/batch_progress_event_items_inner.py
 vertesia_client/openapi/models/batch_query_payload.py
 vertesia_client/openapi/models/batch_query_payload_queries_inner.py
 vertesia_client/openapi/models/batch_query_result.py
@@ -742,6 +750,7 @@ vertesia_client/openapi/models/file_list_response.py
 vertesia_client/openapi/models/file_metadata_response.py
 vertesia_client/openapi/models/file_metadata_update_result.py
 vertesia_client/openapi/models/file_processing_status.py
+vertesia_client/openapi/models/files_updated_event.py
 vertesia_client/openapi/models/find_payload.py
 vertesia_client/openapi/models/forward_email_request.py
 vertesia_client/openapi/models/forward_email_request_attachments_inner.py
@@ -810,6 +819,10 @@ vertesia_client/openapi/models/inference_profile_usage.py
 vertesia_client/openapi/models/inference_profile_usage_entry.py
 vertesia_client/openapi/models/inherited_property_metadata.py
 vertesia_client/openapi/models/initial_tool_call.py
+vertesia_client/openapi/models/input_answer_outcome.py
+vertesia_client/openapi/models/input_answered_event.py
+vertesia_client/openapi/models/input_closed_event.py
+vertesia_client/openapi/models/input_requested_event.py
 vertesia_client/openapi/models/inspect_content_source_file_payload.py
 vertesia_client/openapi/models/inspect_content_source_folders_payload.py
 vertesia_client/openapi/models/inspect_content_source_sample_payload.py
@@ -1021,6 +1034,9 @@ vertesia_client/openapi/models/pending_tool_approval_results.py
 vertesia_client/openapi/models/permission.py
 vertesia_client/openapi/models/plan.py
 vertesia_client/openapi/models/plan_task.py
+vertesia_client/openapi/models/plan_updated_event.py
+vertesia_client/openapi/models/post_agent_run_update_details.py
+vertesia_client/openapi/models/post_agent_run_update_details_event.py
 vertesia_client/openapi/models/post_agent_run_update_payload.py
 vertesia_client/openapi/models/post_agent_run_update_response.py
 vertesia_client/openapi/models/preview_view_experience_request.py
@@ -1331,10 +1347,16 @@ vertesia_client/openapi/models/timer_task.py
 vertesia_client/openapi/models/token_upgrade_error_response.py
 vertesia_client/openapi/models/token_upgrade_response.py
 vertesia_client/openapi/models/tool_approval_grant.py
+vertesia_client/openapi/models/tool_approval_origin.py
+vertesia_client/openapi/models/tool_approval_reviewer_outcome.py
+vertesia_client/openapi/models/tool_approval_risk_level.py
 vertesia_client/openapi/models/tool_collection_auth_type.py
 vertesia_client/openapi/models/tool_collection_object.py
+vertesia_client/openapi/models/tool_completed_event.py
 vertesia_client/openapi/models/tool_definition.py
+vertesia_client/openapi/models/tool_failed_event.py
 vertesia_client/openapi/models/tool_inspection.py
+vertesia_client/openapi/models/tool_progress_event.py
 vertesia_client/openapi/models/tool_reference.py
 vertesia_client/openapi/models/tool_result.py
 vertesia_client/openapi/models/tool_result_meta.py
@@ -1342,6 +1364,7 @@ vertesia_client/openapi/models/tool_secret_approval_target.py
 vertesia_client/openapi/models/tool_secret_approval_targets_response.py
 vertesia_client/openapi/models/tool_secret_details.py
 vertesia_client/openapi/models/tool_source.py
+vertesia_client/openapi/models/tool_started_event.py
 vertesia_client/openapi/models/tool_token_usage.py
 vertesia_client/openapi/models/tool_usage.py
 vertesia_client/openapi/models/tool_use.py
