@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional, Union
 from vertesia_client.openapi.models.signing_algorithm import SigningAlgorithm
 from typing import Optional, Set
@@ -36,7 +36,8 @@ class UserTokenRequest(BaseModel):
     project_id: Optional[StrictStr] = None
     expires_at: Optional[Union[StrictFloat, StrictInt]] = None
     on_behalf_of: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["type", "audience", "algorithm", "user_id", "account_id", "project_id", "expires_at", "on_behalf_of"]
+    project_selection: Optional[StrictBool] = Field(default=None, description="Set by a sign-in page that can ask the user to choose a project. When the project to open is unavailable or not decided, the answer lists the projects the user can open instead of choosing one. Applies to a sign-in with an identity provider token, and is ignored on a renewal.")
+    __properties: ClassVar[List[str]] = ["type", "audience", "algorithm", "user_id", "account_id", "project_id", "expires_at", "on_behalf_of", "project_selection"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -103,7 +104,8 @@ class UserTokenRequest(BaseModel):
             "account_id": obj.get("account_id"),
             "project_id": obj.get("project_id"),
             "expires_at": obj.get("expires_at"),
-            "on_behalf_of": obj.get("on_behalf_of")
+            "on_behalf_of": obj.get("on_behalf_of"),
+            "project_selection": obj.get("project_selection")
         })
         return _obj
 

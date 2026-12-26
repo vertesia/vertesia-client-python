@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict
+from typing import Any, ClassVar, Dict, Optional
+from vertesia_client.openapi.models.project_selection import ProjectSelection
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +31,8 @@ class IssueTokenForbiddenResponse(BaseModel):
     error: StrictStr
     message: StrictStr
     error_code: StrictStr = Field(alias="errorCode")
-    __properties: ClassVar[List[str]] = ["error", "message", "errorCode"]
+    project_selection: Optional[ProjectSelection] = None
+    __properties: ClassVar[List[str]] = ["error", "message", "errorCode", "project_selection"]
 
     @field_validator('error_code')
     def error_code_validate_enum(cls, value):
@@ -76,6 +78,9 @@ class IssueTokenForbiddenResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of project_selection
+        if self.project_selection:
+            _dict['project_selection'] = self.project_selection.to_dict()
         return _dict
 
     @classmethod
@@ -90,7 +95,8 @@ class IssueTokenForbiddenResponse(BaseModel):
         _obj = cls.model_validate({
             "error": obj.get("error"),
             "message": obj.get("message"),
-            "errorCode": obj.get("errorCode")
+            "errorCode": obj.get("errorCode"),
+            "project_selection": ProjectSelection.from_dict(obj["project_selection"]) if obj.get("project_selection") is not None else None
         })
         return _obj
 

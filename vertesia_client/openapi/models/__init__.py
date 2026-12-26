@@ -833,6 +833,7 @@ from vertesia_client.openapi.models.invite_acceptance_response import InviteAcce
 from vertesia_client.openapi.models.invite_decline_response import InviteDeclineResponse
 from vertesia_client.openapi.models.invite_user_request_payload import InviteUserRequestPayload
 from vertesia_client.openapi.models.invite_user_response_payload import InviteUserResponsePayload
+from vertesia_client.openapi.models.issue_token_conflict_response import IssueTokenConflictResponse
 from vertesia_client.openapi.models.issue_token_forbidden_response import IssueTokenForbiddenResponse
 from vertesia_client.openapi.models.issue_token_request import IssueTokenRequest
 from vertesia_client.openapi.models.issue_token_response import IssueTokenResponse
@@ -1074,6 +1075,7 @@ from vertesia_client.openapi.models.project_ref import ProjectRef
 from vertesia_client.openapi.models.project_search_property_mapping import ProjectSearchPropertyMapping
 from vertesia_client.openapi.models.project_search_property_type import ProjectSearchPropertyType
 from vertesia_client.openapi.models.project_search_tier import ProjectSearchTier
+from vertesia_client.openapi.models.project_selection import ProjectSelection
 from vertesia_client.openapi.models.project_share_point_library_response import ProjectSharePointLibraryResponse
 from vertesia_client.openapi.models.project_token_request import ProjectTokenRequest
 from vertesia_client.openapi.models.project_tool_info import ProjectToolInfo
@@ -1182,6 +1184,8 @@ from vertesia_client.openapi.models.search_match_location_type import SearchMatc
 from vertesia_client.openapi.models.secret_kind import SecretKind
 from vertesia_client.openapi.models.secret_record import SecretRecord
 from vertesia_client.openapi.models.select_app_github_connection_request import SelectAppGithubConnectionRequest
+from vertesia_client.openapi.models.selectable_account import SelectableAccount
+from vertesia_client.openapi.models.selectable_project import SelectableProject
 from vertesia_client.openapi.models.semantic_column_type import SemanticColumnType
 from vertesia_client.openapi.models.semantic_condition_mode import SemanticConditionMode
 from vertesia_client.openapi.models.semantic_condition_on_error import SemanticConditionOnError

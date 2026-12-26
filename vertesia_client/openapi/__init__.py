@@ -900,6 +900,7 @@ __all__ = [
     "InviteDeclineResponse",
     "InviteUserRequestPayload",
     "InviteUserResponsePayload",
+    "IssueTokenConflictResponse",
     "IssueTokenForbiddenResponse",
     "IssueTokenRequest",
     "IssueTokenResponse",
@@ -1141,6 +1142,7 @@ __all__ = [
     "ProjectSearchPropertyMapping",
     "ProjectSearchPropertyType",
     "ProjectSearchTier",
+    "ProjectSelection",
     "ProjectSharePointLibraryResponse",
     "ProjectTokenRequest",
     "ProjectToolInfo",
@@ -1249,6 +1251,8 @@ __all__ = [
     "SecretKind",
     "SecretRecord",
     "SelectAppGithubConnectionRequest",
+    "SelectableAccount",
+    "SelectableProject",
     "SemanticColumnType",
     "SemanticConditionMode",
     "SemanticConditionOnError",
@@ -2470,6 +2474,7 @@ from vertesia_client.openapi.models.invite_acceptance_response import InviteAcce
 from vertesia_client.openapi.models.invite_decline_response import InviteDeclineResponse as InviteDeclineResponse
 from vertesia_client.openapi.models.invite_user_request_payload import InviteUserRequestPayload as InviteUserRequestPayload
 from vertesia_client.openapi.models.invite_user_response_payload import InviteUserResponsePayload as InviteUserResponsePayload
+from vertesia_client.openapi.models.issue_token_conflict_response import IssueTokenConflictResponse as IssueTokenConflictResponse
 from vertesia_client.openapi.models.issue_token_forbidden_response import IssueTokenForbiddenResponse as IssueTokenForbiddenResponse
 from vertesia_client.openapi.models.issue_token_request import IssueTokenRequest as IssueTokenRequest
 from vertesia_client.openapi.models.issue_token_response import IssueTokenResponse as IssueTokenResponse
@@ -2711,6 +2716,7 @@ from vertesia_client.openapi.models.project_ref import ProjectRef as ProjectRef
 from vertesia_client.openapi.models.project_search_property_mapping import ProjectSearchPropertyMapping as ProjectSearchPropertyMapping
 from vertesia_client.openapi.models.project_search_property_type import ProjectSearchPropertyType as ProjectSearchPropertyType
 from vertesia_client.openapi.models.project_search_tier import ProjectSearchTier as ProjectSearchTier
+from vertesia_client.openapi.models.project_selection import ProjectSelection as ProjectSelection
 from vertesia_client.openapi.models.project_share_point_library_response import ProjectSharePointLibraryResponse as ProjectSharePointLibraryResponse
 from vertesia_client.openapi.models.project_token_request import ProjectTokenRequest as ProjectTokenRequest
 from vertesia_client.openapi.models.project_tool_info import ProjectToolInfo as ProjectToolInfo
@@ -2819,6 +2825,8 @@ from vertesia_client.openapi.models.search_match_location_type import SearchMatc
 from vertesia_client.openapi.models.secret_kind import SecretKind as SecretKind
 from vertesia_client.openapi.models.secret_record import SecretRecord as SecretRecord
 from vertesia_client.openapi.models.select_app_github_connection_request import SelectAppGithubConnectionRequest as SelectAppGithubConnectionRequest
+from vertesia_client.openapi.models.selectable_account import SelectableAccount as SelectableAccount
+from vertesia_client.openapi.models.selectable_project import SelectableProject as SelectableProject
 from vertesia_client.openapi.models.semantic_column_type import SemanticColumnType as SemanticColumnType
 from vertesia_client.openapi.models.semantic_condition_mode import SemanticConditionMode as SemanticConditionMode
 from vertesia_client.openapi.models.semantic_condition_on_error import SemanticConditionOnError as SemanticConditionOnError
