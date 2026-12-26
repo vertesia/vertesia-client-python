@@ -30,23 +30,34 @@ class ContentTypeExtractionGroundingPolicy(BaseModel):
     """
     ContentTypeExtractionGroundingPolicy
     """ # noqa: E501
-    enabled: Optional[StrictBool] = Field(default=None, description="Enable PDF block-level citation grounding for property extraction.")
-    interaction: Optional[StrictStr] = Field(default=None, description="Grounded extraction interaction. Defaults to the system grounded extractor.")
+    enabled: Optional[StrictBool] = Field(default=None, description="Enable Opton IDP citation grounding and per-field confidence for property extraction.")
+    tier: Optional[StrictStr] = Field(default=None, description="Opton tier override for grounded IDP extraction (inherits top-level policy opton.tier when omitted).")
+    sovereign: Optional[StrictBool] = Field(default=None, description="Require sovereign in-region execution for Opton IDP extraction (inherits top-level policy opton.sovereign when omitted).")
+    confidence_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Per-field calibrated confidence floor (0..1, default 0.8). Any required or non-null field below this threshold sets the document verdict to needs_review.")
+    interaction: Optional[StrictStr] = Field(default=None, description="Deprecated. Legacy grounded extraction interaction (ignored by Opton IDP).")
     max_pages: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Maximum pages to process.")
-    force_ocr: Optional[StrictBool] = Field(default=None, description="Run OCR on every page even when a text layer exists.")
-    use_vision: Optional[StrictBool] = Field(default=None, description="Attach instrumented page images to the grounded extraction prompt.")
-    raster_mode: Optional[StrictStr] = Field(default=None, description="How to read pages with no digital text layer (scans / image-only pages). 'vision' (default): read them off the page image and skip OCR. 'ocr': legacy path — OCR those pages and block-ground on the (lossy) OCR text.")
-    grid_cell_pt: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="A1 locate-grid cell size in PDF points for vision pages. Smaller = finer grid (more cells, tighter boxes) but can trip weaker models into over-reading; tune per the model in `config`. Default 15.")
-    omit_block_boxes: Optional[StrictBool] = Field(default=None, description="Drop block bounding boxes from the extraction prompt. Only sound with use_vision (layout comes from the image).")
-    window_pages: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Maximum pages per grounded extraction call before windowing.")
+    force_ocr: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy OCR override (Opton auto-detects digital vs scanned pages).")
+    use_vision: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy vision prompt flag (Opton is vision-first by default).")
+    raster_mode: Optional[StrictStr] = Field(default=None, description="Deprecated. Legacy scan handling mode (Opton grounds scans natively).")
+    grid_cell_pt: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy A1 locate-grid cell size in PDF points.")
+    omit_block_boxes: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy block-box prompt flag.")
+    window_pages: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Deprecated. Legacy windowed extraction size.")
     update_properties: Optional[StrictBool] = Field(default=None, description="Update object properties with grounded extraction data. Default true.")
-    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Model execution configuration for the main grounded extraction interaction.")
-    hard_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Model execution configuration used for hard-to-read content.")
-    hardness_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Hardness score at or above which hard_config is used. Default 0.5.")
-    min_citation_density: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Minimum citations-per-leaf-value ratio; completions below it retry with escalation. Default 0.3.")
-    refresh_ocr: Optional[StrictBool] = Field(default=None, description="Re-run OCR instead of restoring durable OCR artifacts (stale pipeline output).")
-    review: Optional[ContentTypeExtractionGroundingReviewPolicy] = Field(default=None, description="Optional post-extraction review pass.")
-    __properties: ClassVar[List[str]] = ["enabled", "interaction", "max_pages", "force_ocr", "use_vision", "raster_mode", "grid_cell_pt", "omit_block_boxes", "window_pages", "update_properties", "config", "hard_config", "hardness_threshold", "min_citation_density", "refresh_ocr", "review"]
+    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated for Opton IDP. Model execution configuration for legacy grounded extraction.")
+    hard_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated for Opton IDP. Legacy escalation model configuration for hard-to-read content.")
+    hardness_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated for Opton IDP. Legacy hardness threshold for hard_config escalation.")
+    min_citation_density: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy citation density floor (unused by Opton IDP).")
+    refresh_ocr: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy OCR cache bypass flag.")
+    review: Optional[ContentTypeExtractionGroundingReviewPolicy] = Field(default=None, description="Deprecated. Legacy post-extraction review pass (ignored by Opton IDP).")
+    __properties: ClassVar[List[str]] = ["enabled", "tier", "sovereign", "confidence_threshold", "interaction", "max_pages", "force_ocr", "use_vision", "raster_mode", "grid_cell_pt", "omit_block_boxes", "window_pages", "update_properties", "config", "hard_config", "hardness_threshold", "min_citation_density", "refresh_ocr", "review"]
+
+    @field_validator('tier')
+    def tier_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
 
     @field_validator('raster_mode')
     def raster_mode_validate_enum(cls, value):
@@ -117,6 +128,9 @@ class ContentTypeExtractionGroundingPolicy(BaseModel):
 
         _obj = cls.model_validate({
             "enabled": obj.get("enabled"),
+            "tier": obj.get("tier"),
+            "sovereign": obj.get("sovereign"),
+            "confidence_threshold": obj.get("confidence_threshold"),
             "interaction": obj.get("interaction"),
             "max_pages": obj.get("max_pages"),
             "force_ocr": obj.get("force_ocr"),

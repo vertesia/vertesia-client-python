@@ -43,7 +43,7 @@ class ContentTypeIntakePolicyExtraction(BaseModel):
     max_pages: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Cap on pages sent to extraction. Default 20.")
     vision: Optional[ContentTypeIntakePolicyExtractionVision] = None
     verification: Optional[ContentTypeIntakePolicyExtractionVerification] = None
-    grounding: Optional[ContentTypeExtractionGroundingPolicy] = Field(default=None, description="Controls PDF block-level citation grounding with annotated proof output.")
+    grounding: Optional[ContentTypeExtractionGroundingPolicy] = Field(default=None, description="Extracts with Opton IDP: every value gets its place in the document and a confidence, and the document a verdict.")
     __properties: ClassVar[List[str]] = ["enabled", "source", "instructions", "interaction", "config", "scope", "page_ranges", "max_pages", "vision", "verification", "grounding"]
 
     @field_validator('source')

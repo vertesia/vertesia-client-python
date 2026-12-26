@@ -28,7 +28,7 @@ class ContentTypeIntakePolicyTextConversionCustom(BaseModel):
     Custom conversion target, used with method: custom. Set interaction; agent conversion is not implemented.
     """ # noqa: E501
     interaction: Optional[StrictStr] = Field(default=None, description="Interaction ID or qualified name to use when method is custom.")
-    agent: Optional[StrictStr] = Field(default=None, description="Reserved custom-agent conversion target. Standard Intake currently supports custom.interaction only.")
+    agent: Optional[StrictStr] = Field(default=None, description="Deprecated. Reserved custom-agent conversion target (not implemented; use custom.interaction).")
     __properties: ClassVar[List[str]] = ["interaction", "agent"]
 
     model_config = ConfigDict(

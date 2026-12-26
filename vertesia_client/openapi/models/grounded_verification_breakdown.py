@@ -25,12 +25,12 @@ from pydantic_core import to_jsonable_python
 
 class GroundedVerificationBreakdown(BaseModel):
     """
-    How each extracted value was verified. Two kinds, both trustworthy: digitally verified (matched the document's text — digital layer or OCR) and AI verified (the reviewer confirmed it against the page image — the primary signal for scanned or handwritten content, which has no text layer to match).
+    How each extracted value was verified. Two kinds, both trustworthy: digitally verified (matched the document's text — digital layer or OCR) and AI verified (a second model confirmed it against the page image — the primary signal for scanned or handwritten content, which has no text layer to match).
     """ # noqa: E501
-    total: Union[StrictFloat, StrictInt] = Field(description="Total number of cited values.")
-    digitally_verified: Union[StrictFloat, StrictInt] = Field(description="Values matched verbatim against the document's text (digital layer or OCR).")
-    ai_verified: Union[StrictFloat, StrictInt] = Field(description="Values the reviewer model confirmed against the page image.")
-    unverified: Union[StrictFloat, StrictInt] = Field(description="Values read from the image but neither text-matched nor reviewer-confirmed.")
+    total: Union[StrictFloat, StrictInt] = Field(description="Number of extracted values. Fields left empty do not count.")
+    digitally_verified: Union[StrictFloat, StrictInt] = Field(description="Values matched against the document's text (digital layer or OCR), or set by a person in the review.")
+    ai_verified: Union[StrictFloat, StrictInt] = Field(description="Values a second model confirmed against the page image.")
+    unverified: Union[StrictFloat, StrictInt] = Field(description="Values read from the document but neither text-matched nor confirmed.")
     __properties: ClassVar[List[str]] = ["total", "digitally_verified", "ai_verified", "unverified"]
 
     model_config = ConfigDict(

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from vertesia_client.openapi.models.interaction_execution_configuration import InteractionExecutionConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,31 +31,42 @@ class GroundedExtractionRequest(BaseModel):
     """ # noqa: E501
     var_schema: Optional[Dict[str, Any]] = Field(default=None, description="JSON schema describing the data to extract. Takes precedence over type_ref.", alias="schema")
     type_ref: Optional[StrictStr] = Field(default=None, description="Content type id or catalog ref whose object_schema drives the extraction.")
-    interaction_name: Optional[StrictStr] = Field(default=None, description="Interaction to use. Defaults to sys:ExtractInformationGrounded.")
+    interaction_name: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored: Opton IDP does not run an interaction.")
     max_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Maximum number of pages to process.")
-    force_ocr: Optional[StrictBool] = Field(default=None, description="Run OCR on every page even when a text layer exists.")
-    refresh_ocr: Optional[StrictBool] = Field(default=None, description="Re-run OCR on pages that need it instead of restoring the stored OCR result.")
-    use_vision: Optional[StrictBool] = Field(default=None, description="Attach clean page images for layout/semantic context; direct-vision pages also receive checkerboards.")
-    grid_cell_pt: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A1 locate-grid cell size in PDF points for vision pages (drives both the drawn grid and cell→box resolution). Smaller = finer grid / more cells. Default: 14.")
-    raster_mode: Optional[StrictStr] = Field(default=None, description="How to read pages that have no digital text layer (scans / image-only pages). 'vision' (default): read them off the page image with the extraction model, skipping OCR entirely. 'ocr': legacy path — OCR those pages and block-ground on the (lossy) OCR text. Set to 'ocr' to revert to the pre-vision behavior.")
-    window_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Maximum pages per extraction call; larger documents are split into sequential windows.")
-    agentic_extraction: Optional[StrictBool] = Field(default=None, description="Extract with an autonomous agent (views the whole document at once) instead of the deterministic windowed pipeline. Sidesteps window-boundary splits on long documents. The workflow stages the artifacts into an agent space, runs a conversation agent that writes the extraction, then folds it back.")
-    extract_agent: Optional[StrictStr] = Field(default=None, description="Agent interaction for agentic_extraction. Defaults to sys:GeneralAgent.")
+    force_ocr: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP detects the pages that need OCR.")
+    refresh_ocr: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP reads the document again on each run.")
+    use_vision: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP always reads the page images.")
+    grid_cell_pt: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: Opton IDP locates values without a grid.")
+    raster_mode: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored: Opton IDP reads scans from the page image.")
+    window_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: Opton IDP splits long documents on its own.")
+    agentic_extraction: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP reads long documents without an agent.")
+    extract_agent: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored: Opton IDP does not run an agent.")
     update_properties: Optional[StrictBool] = Field(default=None, description="Update the object's properties with the extracted data. Default: true.")
-    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="LLM execution configuration (model, environment, ...) for the main pass.")
-    hard_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Execution configuration used instead of `config` on hard content (scans, handwriting).")
-    hardness_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Hardness score (0..1) at or above which `hard_config` is used. Default: 0.5.")
-    review_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Execution configuration for the post-extraction review pass. No review runs when absent.")
-    review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Hardness score (0..1) at or above which the review runs. Defaults to hardness_threshold.")
-    coverage_review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Review triggers when any page's citation coverage falls below this floor. Default: 0.2.")
-    force_review: Optional[StrictBool] = Field(default=None, description="Run the model review even when every citation was digitally verified. Requires review_config.")
-    operator_instructions: Optional[StrictStr] = Field(default=None, description="Free-text operator guidance folded into the extraction prompt to steer a (re-)extraction, e.g. \"part numbers are in the third column; some line items wrap onto the next row\".")
-    user_prompt: Optional[StrictStr] = Field(default=None, description="Interactive assistant only: the operator's opening message for the assistant conversation.")
+    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: use opton_tier to choose the model.")
+    hard_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: use opton_tier to choose the model.")
+    hardness_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
+    review_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: Opton IDP verifies its own output.")
+    review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
+    coverage_review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
+    force_review: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP verifies its own output.")
+    operator_instructions: Optional[StrictStr] = Field(default=None, description="Free-text guidance that steers the extraction, e.g. \"part numbers are in the third column; some line items wrap onto the next row\".")
+    user_prompt: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored: the interactive assistant was removed.")
+    opton_tier: Optional[StrictStr] = Field(default=None, description="Opton tier that reads the document. Default: standard.")
+    sovereign: Optional[StrictBool] = Field(default=None, description="Require sovereign in-region execution, with no fallback outside the region.")
+    confidence_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Per-field calibrated confidence floor (0..1, default 0.8) below which the document verdict becomes needs_review.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["schema", "type_ref", "interaction_name", "max_pages", "force_ocr", "refresh_ocr", "use_vision", "grid_cell_pt", "raster_mode", "window_pages", "agentic_extraction", "extract_agent", "update_properties", "config", "hard_config", "hardness_threshold", "review_config", "review_threshold", "coverage_review_threshold", "force_review", "operator_instructions", "user_prompt"]
+    __properties: ClassVar[List[str]] = ["schema", "type_ref", "interaction_name", "max_pages", "force_ocr", "refresh_ocr", "use_vision", "grid_cell_pt", "raster_mode", "window_pages", "agentic_extraction", "extract_agent", "update_properties", "config", "hard_config", "hardness_threshold", "review_config", "review_threshold", "coverage_review_threshold", "force_review", "operator_instructions", "user_prompt", "opton_tier", "sovereign", "confidence_threshold"]
 
     @field_validator('raster_mode')
     def raster_mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
+
+    @field_validator('opton_tier')
+    def opton_tier_validate_enum(cls, value):
         """Validates the enum"""
         if value is None:
             return value
@@ -149,7 +161,10 @@ class GroundedExtractionRequest(BaseModel):
             "coverage_review_threshold": obj.get("coverage_review_threshold"),
             "force_review": obj.get("force_review"),
             "operator_instructions": obj.get("operator_instructions"),
-            "user_prompt": obj.get("user_prompt")
+            "user_prompt": obj.get("user_prompt"),
+            "opton_tier": obj.get("opton_tier"),
+            "sovereign": obj.get("sovereign"),
+            "confidence_threshold": obj.get("confidence_threshold")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

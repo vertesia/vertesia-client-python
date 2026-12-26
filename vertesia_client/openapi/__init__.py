@@ -492,6 +492,7 @@ __all__ = [
     "ContentTypeIntakePolicyExtractionVision",
     "ContentTypeIntakePolicyIdentification",
     "ContentTypeIntakePolicyLocate",
+    "ContentTypeIntakePolicyOpton",
     "ContentTypeIntakePolicyTextConversion",
     "ContentTypeIntakePolicyTextConversionCustom",
     "ContentTypeIntakePolicyTextLayout",
@@ -803,11 +804,13 @@ __all__ = [
     "GoogleDriveReaderConfig",
     "GoogleDriveSelection",
     "GroqOptions",
-    "GroundedAssistantResponse",
+    "GroundedExtractionField",
     "GroundedExtractionRequest",
     "GroundedExtractionResultResponse",
     "GroundedExtractionResultResponseReview",
     "GroundedExtractionVerdict",
+    "GroundedFieldEvidence",
+    "GroundedFieldProvenance",
     "GroundedVerificationBreakdown",
     "HeldMcpReconnect",
     "HttpTimeoutOptions",
@@ -2066,6 +2069,7 @@ from vertesia_client.openapi.models.content_type_intake_policy_extraction_verifi
 from vertesia_client.openapi.models.content_type_intake_policy_extraction_vision import ContentTypeIntakePolicyExtractionVision as ContentTypeIntakePolicyExtractionVision
 from vertesia_client.openapi.models.content_type_intake_policy_identification import ContentTypeIntakePolicyIdentification as ContentTypeIntakePolicyIdentification
 from vertesia_client.openapi.models.content_type_intake_policy_locate import ContentTypeIntakePolicyLocate as ContentTypeIntakePolicyLocate
+from vertesia_client.openapi.models.content_type_intake_policy_opton import ContentTypeIntakePolicyOpton as ContentTypeIntakePolicyOpton
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion import ContentTypeIntakePolicyTextConversion as ContentTypeIntakePolicyTextConversion
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion_custom import ContentTypeIntakePolicyTextConversionCustom as ContentTypeIntakePolicyTextConversionCustom
 from vertesia_client.openapi.models.content_type_intake_policy_text_layout import ContentTypeIntakePolicyTextLayout as ContentTypeIntakePolicyTextLayout
@@ -2377,11 +2381,13 @@ from vertesia_client.openapi.models.google_drive_reader import GoogleDriveReader
 from vertesia_client.openapi.models.google_drive_reader_config import GoogleDriveReaderConfig as GoogleDriveReaderConfig
 from vertesia_client.openapi.models.google_drive_selection import GoogleDriveSelection as GoogleDriveSelection
 from vertesia_client.openapi.models.groq_options import GroqOptions as GroqOptions
-from vertesia_client.openapi.models.grounded_assistant_response import GroundedAssistantResponse as GroundedAssistantResponse
+from vertesia_client.openapi.models.grounded_extraction_field import GroundedExtractionField as GroundedExtractionField
 from vertesia_client.openapi.models.grounded_extraction_request import GroundedExtractionRequest as GroundedExtractionRequest
 from vertesia_client.openapi.models.grounded_extraction_result_response import GroundedExtractionResultResponse as GroundedExtractionResultResponse
 from vertesia_client.openapi.models.grounded_extraction_result_response_review import GroundedExtractionResultResponseReview as GroundedExtractionResultResponseReview
 from vertesia_client.openapi.models.grounded_extraction_verdict import GroundedExtractionVerdict as GroundedExtractionVerdict
+from vertesia_client.openapi.models.grounded_field_evidence import GroundedFieldEvidence as GroundedFieldEvidence
+from vertesia_client.openapi.models.grounded_field_provenance import GroundedFieldProvenance as GroundedFieldProvenance
 from vertesia_client.openapi.models.grounded_verification_breakdown import GroundedVerificationBreakdown as GroundedVerificationBreakdown
 from vertesia_client.openapi.models.held_mcp_reconnect import HeldMcpReconnect as HeldMcpReconnect
 from vertesia_client.openapi.models.http_timeout_options import HttpTimeoutOptions as HttpTimeoutOptions

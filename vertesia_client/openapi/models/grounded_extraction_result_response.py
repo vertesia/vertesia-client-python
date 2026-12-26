@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from vertesia_client.openapi.models.grounded_extraction_field import GroundedExtractionField
 from vertesia_client.openapi.models.grounded_extraction_result_response_review import GroundedExtractionResultResponseReview
 from vertesia_client.openapi.models.grounded_extraction_verdict import GroundedExtractionVerdict
 from vertesia_client.openapi.models.grounded_verification_breakdown import GroundedVerificationBreakdown
@@ -28,18 +30,23 @@ from pydantic_core import to_jsonable_python
 
 class GroundedExtractionResultResponse(BaseModel):
     """
-    Completed grounded extraction result: the extracted data with its trust verdict and verification breakdown, plus a download URL for the full citations artifact.
+    Completed grounded extraction result: the extracted data with its trust verdict, the confidence and places of each field, and a download URL for the full artifact.
     """ # noqa: E501
     object_id: StrictStr
     data: Dict[str, Any] = Field(description="The extracted data, shaped by the requested schema.")
     verdict: Optional[GroundedExtractionVerdict] = Field(default=None, description="Document-level trust verdict.")
     verdict_reason: Optional[StrictStr] = Field(default=None, description="One-sentence rationale for the verdict.")
-    confidence: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Mean citation confidence in [0,1].")
+    confidence: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Mean confidence of the fields in [0,1].")
+    confidence_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Confidence below which a field needs a review.")
+    tier: Optional[StrictStr] = Field(default=None, description="Opton tier that read the document.")
+    generated_at: Optional[datetime] = Field(default=None, description="When the document was extracted.")
+    review_fields: Optional[List[StrictStr]] = Field(default=None, description="JSON pointers (RFC 6901) of the fields to review, including required fields the document did not give.")
+    fields: Optional[Dict[str, GroundedExtractionField]] = Field(default=None, description="Confidence, origin and places of every extracted field, by JSON pointer (RFC 6901) into data. Absent for a document extracted before Opton IDP.")
     verification: GroundedVerificationBreakdown = Field(description="Per-value verification breakdown.")
     review: Optional[GroundedExtractionResultResponseReview] = None
     result_url: Optional[StrictStr] = Field(default=None, description="Signed download URL for the full grounded-extraction.json (data + citations + boxes).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["object_id", "data", "verdict", "verdict_reason", "confidence", "verification", "review", "result_url"]
+    __properties: ClassVar[List[str]] = ["object_id", "data", "verdict", "verdict_reason", "confidence", "confidence_threshold", "tier", "generated_at", "review_fields", "fields", "verification", "review", "result_url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +89,12 @@ class GroundedExtractionResultResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each value in fields (dict)
+        _field_dict = {}
+        if self.fields:
+            for _key_fields in self.fields:
+                _field_dict[_key_fields] = self.fields[_key_fields].to_dict() if self.fields[_key_fields] is not None else None
+            _dict['fields'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of verification
         if self.verification:
             _dict['verification'] = self.verification.to_dict()
@@ -115,6 +128,16 @@ class GroundedExtractionResultResponse(BaseModel):
             "verdict": obj.get("verdict"),
             "verdict_reason": obj.get("verdict_reason"),
             "confidence": obj.get("confidence"),
+            "confidence_threshold": obj.get("confidence_threshold"),
+            "tier": obj.get("tier"),
+            "generated_at": obj.get("generated_at"),
+            "review_fields": obj.get("review_fields"),
+            "fields": dict(
+                (_k, GroundedExtractionField.from_dict(_v))
+                for _k, _v in obj["fields"].items()
+            )
+            if obj.get("fields") is not None
+            else None,
             "verification": GroundedVerificationBreakdown.from_dict(obj["verification"]) if obj.get("verification") is not None else None,
             "review": GroundedExtractionResultResponseReview.from_dict(obj["review"]) if obj.get("review") is not None else None,
             "result_url": obj.get("result_url")

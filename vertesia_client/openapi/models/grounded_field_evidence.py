@@ -17,20 +17,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class GroundedAssistantResponse(BaseModel):
+class GroundedFieldEvidence(BaseModel):
     """
-    Response from starting the interactive grounded extraction assistant. The agent run + conversation workflow are launched server-side (recordRun -> stage the document into the agent space -> launch the interactive conversation); the client renders the conversation with `agent_run_id`.
+    A place in the document that supports an extracted value.
     """ # noqa: E501
-    agent_run_id: StrictStr = Field(description="The AgentRun id to stream/render the conversation.")
-    workflow_id: StrictStr = Field(description="The conversation workflow id backing the run.")
-    object_id: StrictStr = Field(description="The object the assistant is scoped to.")
-    __properties: ClassVar[List[str]] = ["agent_run_id", "workflow_id", "object_id"]
+    page: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Page the value is on, from 1.")
+    bb_norm: Optional[Annotated[List[Union[StrictFloat, StrictInt]], Field()]] = Field(default=None, description="Place of the value on the page: [x, y, width, height] from its top left corner, as fractions of its width and height.")
+    excerpt: Optional[StrictStr] = Field(default=None, description="Text of the document at this place.")
+    __properties: ClassVar[List[str]] = ["page", "bb_norm", "excerpt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +51,7 @@ class GroundedAssistantResponse(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of GroundedAssistantResponse from a JSON string"""
+        """Create an instance of GroundedFieldEvidence from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,7 +76,7 @@ class GroundedAssistantResponse(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of GroundedAssistantResponse from a dict"""
+        """Create an instance of GroundedFieldEvidence from a dict"""
         if obj is None:
             return None
 
@@ -83,9 +84,9 @@ class GroundedAssistantResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "agent_run_id": obj.get("agent_run_id"),
-            "workflow_id": obj.get("workflow_id"),
-            "object_id": obj.get("object_id")
+            "page": obj.get("page"),
+            "bb_norm": obj.get("bb_norm"),
+            "excerpt": obj.get("excerpt")
         })
         return _obj
 

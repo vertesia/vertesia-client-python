@@ -29,11 +29,11 @@ class ContentTypeExtractionGroundingReviewPolicy(BaseModel):
     """
     ContentTypeExtractionGroundingReviewPolicy
     """ # noqa: E501
-    enabled: Optional[StrictBool] = Field(default=None, description="Set false to disable an inherited grounding review pass for this type.")
-    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Model execution configuration for the review interaction.")
-    threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Hardness score at or above which review runs. Defaults to hardness_threshold.")
-    coverage_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Review also runs when any page's citation coverage falls below this floor (evidence of missed content). Default 0.2.")
-    force: Optional[StrictBool] = Field(default=None, description="Run review regardless of hardness.")
+    enabled: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy review switch (ignored by Opton IDP, which verifies on its own).")
+    config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated. Legacy review model configuration (ignored by Opton IDP).")
+    threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy hardness threshold (ignored by Opton IDP; use grounding.confidence_threshold).")
+    coverage_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy page citation coverage floor (ignored by Opton IDP; use grounding.confidence_threshold).")
+    force: Optional[StrictBool] = Field(default=None, description="Deprecated. Run legacy review regardless of hardness.")
     __properties: ClassVar[List[str]] = ["enabled", "config", "threshold", "coverage_threshold", "force"]
 
     model_config = ConfigDict(

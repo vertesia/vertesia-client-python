@@ -29,7 +29,7 @@ class EmbeddingTypeEnabledMap(BaseModel):
     """ # noqa: E501
     text: Optional[StrictBool] = Field(default=None, description="Generate embeddings from object text. False disables this step; true still requires text embeddings to be enabled in the project.")
     image: Optional[StrictBool] = Field(default=None, description="Generate image embeddings when applicable. False disables this step; true still requires image embeddings to be enabled in the project.")
-    properties: Optional[StrictBool] = Field(default=None, description="Generate embeddings from extracted properties. False disables this step; true still requires property embeddings to be enabled in the project.")
+    properties: Optional[StrictBool] = Field(default=None, description="Deprecated. Separate property embeddings are retired; non-null properties are embedded inside the Document Identity text vector.")
     __properties: ClassVar[List[str]] = ["text", "image", "properties"]
 
     model_config = ConfigDict(

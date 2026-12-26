@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class GroundedExtractionResultResponseReview(BaseModel):
     """
-    Review outcome, when a review pass ran.
+    Deprecated. Outcome of the legacy review pass. Only documents extracted before Opton IDP have it.
     """ # noqa: E501
     assessment: StrictStr
     summary: Optional[StrictStr] = None

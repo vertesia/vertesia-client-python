@@ -470,6 +470,7 @@ vertesia_client/openapi/models/content_type_intake_policy_extraction_verificatio
 vertesia_client/openapi/models/content_type_intake_policy_extraction_vision.py
 vertesia_client/openapi/models/content_type_intake_policy_identification.py
 vertesia_client/openapi/models/content_type_intake_policy_locate.py
+vertesia_client/openapi/models/content_type_intake_policy_opton.py
 vertesia_client/openapi/models/content_type_intake_policy_text_conversion.py
 vertesia_client/openapi/models/content_type_intake_policy_text_conversion_custom.py
 vertesia_client/openapi/models/content_type_intake_policy_text_layout.py
@@ -781,11 +782,13 @@ vertesia_client/openapi/models/google_drive_reader.py
 vertesia_client/openapi/models/google_drive_reader_config.py
 vertesia_client/openapi/models/google_drive_selection.py
 vertesia_client/openapi/models/groq_options.py
-vertesia_client/openapi/models/grounded_assistant_response.py
+vertesia_client/openapi/models/grounded_extraction_field.py
 vertesia_client/openapi/models/grounded_extraction_request.py
 vertesia_client/openapi/models/grounded_extraction_result_response.py
 vertesia_client/openapi/models/grounded_extraction_result_response_review.py
 vertesia_client/openapi/models/grounded_extraction_verdict.py
+vertesia_client/openapi/models/grounded_field_evidence.py
+vertesia_client/openapi/models/grounded_field_provenance.py
 vertesia_client/openapi/models/grounded_verification_breakdown.py
 vertesia_client/openapi/models/held_mcp_reconnect.py
 vertesia_client/openapi/models/http_timeout_options.py

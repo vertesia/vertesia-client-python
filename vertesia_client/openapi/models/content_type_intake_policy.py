@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.content_type_intake_policy_extraction import ContentTypeIntakePolicyExtraction
 from vertesia_client.openapi.models.content_type_intake_policy_identification import ContentTypeIntakePolicyIdentification
 from vertesia_client.openapi.models.content_type_intake_policy_locate import ContentTypeIntakePolicyLocate
+from vertesia_client.openapi.models.content_type_intake_policy_opton import ContentTypeIntakePolicyOpton
 from vertesia_client.openapi.models.content_type_intake_policy_text_conversion import ContentTypeIntakePolicyTextConversion
 from vertesia_client.openapi.models.content_type_intake_policy_text_layout import ContentTypeIntakePolicyTextLayout
 from vertesia_client.openapi.models.embedding_type_enabled_map import EmbeddingTypeEnabledMap
@@ -34,6 +35,7 @@ class ContentTypeIntakePolicy(BaseModel):
     """
     Shared intake processing policy. Workflow parameters override content-type policy, which overrides project defaults. Omitted processing fields inherit from the next layer.
     """ # noqa: E501
+    opton: Optional[ContentTypeIntakePolicyOpton] = None
     media_analysis: Optional[IntakeMediaAnalysisOverrides] = Field(default=None, description="Media analysis defaults. Subscription settings override the content type, which overrides project defaults.")
     mode: Optional[StrictStr] = Field(default=None, description="Intake orchestration: programmatic runs the standard processing pipeline; agentic delegates processing to the intake agent. Omit to inherit; platform default programmatic.")
     identification: Optional[ContentTypeIntakePolicyIdentification] = None
@@ -46,7 +48,7 @@ class ContentTypeIntakePolicy(BaseModel):
     generate_toc: Optional[StrictBool] = Field(default=None, description="Whether intake should generate a table of contents for matching documents.")
     default_view: Optional[StrictStr] = Field(default=None, description="Preferred first view for objects of this type.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["media_analysis", "mode", "identification", "locate", "text_conversion", "text_layout", "extraction", "rendering_template", "embeddings", "generate_toc", "default_view"]
+    __properties: ClassVar[List[str]] = ["opton", "media_analysis", "mode", "identification", "locate", "text_conversion", "text_layout", "extraction", "rendering_template", "embeddings", "generate_toc", "default_view"]
 
     @field_validator('mode')
     def mode_validate_enum(cls, value):
@@ -105,6 +107,9 @@ class ContentTypeIntakePolicy(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of opton
+        if self.opton:
+            _dict['opton'] = self.opton.to_dict()
         # override the default output from pydantic by calling `to_dict()` of media_analysis
         if self.media_analysis:
             _dict['media_analysis'] = self.media_analysis.to_dict()
@@ -143,6 +148,7 @@ class ContentTypeIntakePolicy(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "opton": ContentTypeIntakePolicyOpton.from_dict(obj["opton"]) if obj.get("opton") is not None else None,
             "media_analysis": IntakeMediaAnalysisOverrides.from_dict(obj["media_analysis"]) if obj.get("media_analysis") is not None else None,
             "mode": obj.get("mode"),
             "identification": ContentTypeIntakePolicyIdentification.from_dict(obj["identification"]) if obj.get("identification") is not None else None,
