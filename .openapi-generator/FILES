@@ -34,6 +34,7 @@ vertesia_client/openapi/api/o_auth_grants_api.py
 vertesia_client/openapi/api/o_auth_providers_api.py
 vertesia_client/openapi/api/objects_api.py
 vertesia_client/openapi/api/oidc_federation_api.py
+vertesia_client/openapi/api/ontology_api.py
 vertesia_client/openapi/api/pending_asks_api.py
 vertesia_client/openapi/api/processes_api.py
 vertesia_client/openapi/api/projects_api.py
@@ -370,6 +371,7 @@ vertesia_client/openapi/models/comparison_experiment_scorecard.py
 vertesia_client/openapi/models/comparison_run_metrics.py
 vertesia_client/openapi/models/comparison_verdict_outcome.py
 vertesia_client/openapi/models/comparison_verdict_record.py
+vertesia_client/openapi/models/compartment_definition.py
 vertesia_client/openapi/models/complete_interactive_share_point_link_payload.py
 vertesia_client/openapi/models/complete_share_point_organization_link_payload.py
 vertesia_client/openapi/models/complete_task_payload.py
@@ -1008,6 +1010,15 @@ vertesia_client/openapi/models/object_search_response.py
 vertesia_client/openapi/models/oidc_federation_connection.py
 vertesia_client/openapi/models/oidc_federation_connection_payload.py
 vertesia_client/openapi/models/onboarding_progress.py
+vertesia_client/openapi/models/ontology_document_counts.py
+vertesia_client/openapi/models/ontology_document_counts_by_sensitivity_inner.py
+vertesia_client/openapi/models/ontology_field_known_values.py
+vertesia_client/openapi/models/ontology_known_value.py
+vertesia_client/openapi/models/ontology_known_values_response.py
+vertesia_client/openapi/models/ontology_mode.py
+vertesia_client/openapi/models/ontology_summary_classification.py
+vertesia_client/openapi/models/ontology_summary_response.py
+vertesia_client/openapi/models/ontology_summary_type.py
 vertesia_client/openapi/models/open_ai_audio_options.py
 vertesia_client/openapi/models/open_ai_compatible_api.py
 vertesia_client/openapi/models/open_ai_dalle_options.py
@@ -1242,6 +1253,7 @@ vertesia_client/openapi/models/semantic_evaluation_status.py
 vertesia_client/openapi/models/semantic_evaluator.py
 vertesia_client/openapi/models/send_email_request.py
 vertesia_client/openapi/models/send_email_response.py
+vertesia_client/openapi/models/sensitivity_level_definition.py
 vertesia_client/openapi/models/serper_configuration.py
 vertesia_client/openapi/models/serper_configuration_input.py
 vertesia_client/openapi/models/service_account_token_request.py

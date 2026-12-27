@@ -51,6 +51,7 @@ __all__ = [
     "OAuthProvidersApi",
     "OIDCFederationApi",
     "ObjectsApi",
+    "OntologyApi",
     "PendingAsksApi",
     "ProcessesApi",
     "ProjectsApi",
@@ -392,6 +393,7 @@ __all__ = [
     "ComparisonRunMetrics",
     "ComparisonVerdictOutcome",
     "ComparisonVerdictRecord",
+    "CompartmentDefinition",
     "CompleteInteractiveSharePointLinkPayload",
     "CompleteSharePointOrganizationLinkPayload",
     "CompleteTaskPayload",
@@ -1030,6 +1032,15 @@ __all__ = [
     "OidcFederationConnection",
     "OidcFederationConnectionPayload",
     "OnboardingProgress",
+    "OntologyDocumentCounts",
+    "OntologyDocumentCountsBySensitivityInner",
+    "OntologyFieldKnownValues",
+    "OntologyKnownValue",
+    "OntologyKnownValuesResponse",
+    "OntologyMode",
+    "OntologySummaryClassification",
+    "OntologySummaryResponse",
+    "OntologySummaryType",
     "OpenAICompatibleApi",
     "OpenAiAudioOptions",
     "OpenAiDalleOptions",
@@ -1264,6 +1275,7 @@ __all__ = [
     "SemanticEvaluator",
     "SendEmailRequest",
     "SendEmailResponse",
+    "SensitivityLevelDefinition",
     "SerperConfiguration",
     "SerperConfigurationInput",
     "ServiceAccountTokenRequest",
@@ -1624,6 +1636,7 @@ from vertesia_client.openapi.api.o_auth_grants_api import OAuthGrantsApi as OAut
 from vertesia_client.openapi.api.o_auth_providers_api import OAuthProvidersApi as OAuthProvidersApi
 from vertesia_client.openapi.api.oidc_federation_api import OIDCFederationApi as OIDCFederationApi
 from vertesia_client.openapi.api.objects_api import ObjectsApi as ObjectsApi
+from vertesia_client.openapi.api.ontology_api import OntologyApi as OntologyApi
 from vertesia_client.openapi.api.pending_asks_api import PendingAsksApi as PendingAsksApi
 from vertesia_client.openapi.api.processes_api import ProcessesApi as ProcessesApi
 from vertesia_client.openapi.api.projects_api import ProjectsApi as ProjectsApi
@@ -1969,6 +1982,7 @@ from vertesia_client.openapi.models.comparison_experiment_scorecard import Compa
 from vertesia_client.openapi.models.comparison_run_metrics import ComparisonRunMetrics as ComparisonRunMetrics
 from vertesia_client.openapi.models.comparison_verdict_outcome import ComparisonVerdictOutcome as ComparisonVerdictOutcome
 from vertesia_client.openapi.models.comparison_verdict_record import ComparisonVerdictRecord as ComparisonVerdictRecord
+from vertesia_client.openapi.models.compartment_definition import CompartmentDefinition as CompartmentDefinition
 from vertesia_client.openapi.models.complete_interactive_share_point_link_payload import CompleteInteractiveSharePointLinkPayload as CompleteInteractiveSharePointLinkPayload
 from vertesia_client.openapi.models.complete_share_point_organization_link_payload import CompleteSharePointOrganizationLinkPayload as CompleteSharePointOrganizationLinkPayload
 from vertesia_client.openapi.models.complete_task_payload import CompleteTaskPayload as CompleteTaskPayload
@@ -2607,6 +2621,15 @@ from vertesia_client.openapi.models.object_search_response import ObjectSearchRe
 from vertesia_client.openapi.models.oidc_federation_connection import OidcFederationConnection as OidcFederationConnection
 from vertesia_client.openapi.models.oidc_federation_connection_payload import OidcFederationConnectionPayload as OidcFederationConnectionPayload
 from vertesia_client.openapi.models.onboarding_progress import OnboardingProgress as OnboardingProgress
+from vertesia_client.openapi.models.ontology_document_counts import OntologyDocumentCounts as OntologyDocumentCounts
+from vertesia_client.openapi.models.ontology_document_counts_by_sensitivity_inner import OntologyDocumentCountsBySensitivityInner as OntologyDocumentCountsBySensitivityInner
+from vertesia_client.openapi.models.ontology_field_known_values import OntologyFieldKnownValues as OntologyFieldKnownValues
+from vertesia_client.openapi.models.ontology_known_value import OntologyKnownValue as OntologyKnownValue
+from vertesia_client.openapi.models.ontology_known_values_response import OntologyKnownValuesResponse as OntologyKnownValuesResponse
+from vertesia_client.openapi.models.ontology_mode import OntologyMode as OntologyMode
+from vertesia_client.openapi.models.ontology_summary_classification import OntologySummaryClassification as OntologySummaryClassification
+from vertesia_client.openapi.models.ontology_summary_response import OntologySummaryResponse as OntologySummaryResponse
+from vertesia_client.openapi.models.ontology_summary_type import OntologySummaryType as OntologySummaryType
 from vertesia_client.openapi.models.open_ai_compatible_api import OpenAICompatibleApi as OpenAICompatibleApi
 from vertesia_client.openapi.models.open_ai_audio_options import OpenAiAudioOptions as OpenAiAudioOptions
 from vertesia_client.openapi.models.open_ai_dalle_options import OpenAiDalleOptions as OpenAiDalleOptions
@@ -2841,6 +2864,7 @@ from vertesia_client.openapi.models.semantic_evaluation_status import SemanticEv
 from vertesia_client.openapi.models.semantic_evaluator import SemanticEvaluator as SemanticEvaluator
 from vertesia_client.openapi.models.send_email_request import SendEmailRequest as SendEmailRequest
 from vertesia_client.openapi.models.send_email_response import SendEmailResponse as SendEmailResponse
+from vertesia_client.openapi.models.sensitivity_level_definition import SensitivityLevelDefinition as SensitivityLevelDefinition
 from vertesia_client.openapi.models.serper_configuration import SerperConfiguration as SerperConfiguration
 from vertesia_client.openapi.models.serper_configuration_input import SerperConfigurationInput as SerperConfigurationInput
 from vertesia_client.openapi.models.service_account_token_request import ServiceAccountTokenRequest as ServiceAccountTokenRequest

@@ -9951,6 +9951,32 @@ components:
       type: array
       items:
         $ref: "#/components/schemas/ComparisonVerdictRecord"
+    CompartmentDefinition:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 64
+          pattern: ^[a-z0-9]+(?:[-_][a-z0-9]+)*$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 1000
+        aliases:
+          maxItems: 20
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+      required:
+        - slug
+        - label
+        - description
+      additionalProperties: false
     CompleteInteractiveSharePointLinkPayload:
       type: object
       properties:
@@ -28363,6 +28389,177 @@ components:
         - environments
         - default_environment_defined
       additionalProperties: false
+    OntologyDocumentCounts:
+      type: object
+      properties:
+        total:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        untyped:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        by_sensitivity:
+          type: array
+          items:
+            type: object
+            properties:
+              level:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+                description: Omitted for unclassified documents.
+              count:
+                type: integer
+                minimum: 0
+                maximum: 9007199254740991
+            required:
+              - count
+            additionalProperties: false
+        compartments:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologyKnownValue"
+      required:
+        - total
+        - untyped
+        - by_sensitivity
+        - compartments
+      additionalProperties: false
+    OntologyFieldKnownValues:
+      type: object
+      properties:
+        field:
+          type: string
+        cardinality:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        values:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologyKnownValue"
+      required:
+        - field
+        - cardinality
+        - values
+      additionalProperties: false
+    OntologyKnownValue:
+      type: object
+      properties:
+        value:
+          type: string
+        count:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      required:
+        - value
+        - count
+      additionalProperties: false
+    OntologyKnownValuesResponse:
+      type: object
+      properties:
+        type_id:
+          type: string
+        type_name:
+          type: string
+        max_sensitivity:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        document_count:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        fields:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologyFieldKnownValues"
+        compartments:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologyKnownValue"
+        generated_at:
+          type: string
+      required:
+        - document_count
+        - fields
+        - compartments
+        - generated_at
+      additionalProperties: false
+    OntologyMode:
+      type: string
+      enum:
+        - onboarding
+        - ongoing
+        - paused
+      description: onboarding applies safe discoveries on its own, ongoing only queues
+        proposals, paused does neither. Nothing runs in any mode while curation
+        is disabled.
+    OntologySummaryClassification:
+      type: object
+      properties:
+        sensitivity_levels:
+          minItems: 1
+          maxItems: 20
+          type: array
+          items:
+            $ref: "#/components/schemas/SensitivityLevelDefinition"
+        compartments:
+          maxItems: 200
+          type: array
+          items:
+            $ref: "#/components/schemas/CompartmentDefinition"
+          description: Compartments visible to the caller. Restricted callers see only
+            compartments present in documents they may read.
+      required:
+        - sensitivity_levels
+        - compartments
+      additionalProperties: false
+    OntologySummaryResponse:
+      type: object
+      properties:
+        mode:
+          $ref: "#/components/schemas/OntologyMode"
+        documents:
+          $ref: "#/components/schemas/OntologyDocumentCounts"
+        types:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologySummaryType"
+        classification:
+          $ref: "#/components/schemas/OntologySummaryClassification"
+      required:
+        - mode
+        - documents
+        - types
+        - classification
+      additionalProperties: false
+    OntologySummaryType:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        document_count:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        known_values:
+          type: array
+          items:
+            $ref: "#/components/schemas/OntologyFieldKnownValues"
+      required:
+        - id
+        - name
+        - document_count
+        - known_values
+      additionalProperties: false
     OpenAICompatibleApi:
       type: string
       enum:
@@ -34246,6 +34443,30 @@ components:
           type: string
       required:
         - success
+      additionalProperties: false
+    SensitivityLevelDefinition:
+      type: object
+      properties:
+        level:
+          type: integer
+          minimum: 0
+          maximum: 100
+        key:
+          type: string
+          maxLength: 64
+          pattern: ^[a-z0-9]+(?:[-_][a-z0-9]+)*$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 1000
+      required:
+        - level
+        - key
+        - label
+        - description
       additionalProperties: false
     SerperConfiguration:
       type: object
@@ -75437,6 +75658,197 @@ paths:
         description: Required Vertesia API version header. Use `20260803` for the
           current stable API shape.
         x-vertesia-global-header: true
+  /ontology/summary:
+    get:
+      operationId: GetOntologySummary
+      tags:
+        - Ontology
+      summary: Read a summary of the project ontology
+      description: >-
+        Content types with their document count and observed categorical values,
+        document counts by sensitivity and compartment, and the sensitivity
+        levels and compartments visible to the caller.
+
+
+        **Required permissions:** `content:read`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+      parameters: []
+      responses:
+        "200":
+          description: The ontology summary as it is now.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OntologySummaryResponse"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/ontology.ts
+        className: OntologyResource
+        methodName: getOntologySummary
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /ontology/known-values:
+    get:
+      operationId: GetOntologyKnownValues
+      tags:
+        - Ontology
+      summary: Read the values documents already use
+      description: >-
+        Values of the categorical fields of a content type and the compartments
+        of the project, read from the search index. Only documents the caller
+        may read are counted. What a caller who can read every document gets is
+        kept for a minute.
+
+
+        **Required permissions:** `content:read`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+      parameters:
+        - name: type_id
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+            description: Content type to read the field values of. Omit it to read the
+              project compartments only.
+          description: Content type to read the field values of. Omit it to read the
+            project compartments only.
+        - name: max_sensitivity
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 100
+            description: Read values from documents classified at this sensitivity level or
+              below. Documents not yet classified are left out, unless
+              include_unclassified is true.
+          description: Read values from documents classified at this sensitivity level or
+            below. Documents not yet classified are left out, unless
+            include_unclassified is true.
+        - name: include_unclassified
+          in: query
+          required: false
+          schema:
+            type: boolean
+            description: With max_sensitivity, also read values from documents not yet
+              classified.
+          description: With max_sensitivity, also read values from documents not yet
+            classified.
+        - name: compartments
+          in: query
+          required: false
+          schema:
+            maxItems: 200
+            type: array
+            items:
+              type: string
+              minLength: 1
+              maxLength: 200
+            description: "Read values only from documents without compartments, or whose
+              compartments include all of these: the ones every reader of a
+              document with these compartments may read too. Passing an empty
+              array through @vertesia/client maps to exclude_compartments=true
+              so compartmented documents are excluded."
+          description: "Read values only from documents without compartments, or whose
+            compartments include all of these: the ones every reader of a
+            document with these compartments may read too. Passing an empty
+            array through @vertesia/client maps to exclude_compartments=true so
+            compartmented documents are excluded."
+          style: form
+          explode: true
+        - name: exclude_compartments
+          in: query
+          required: false
+          schema:
+            type: boolean
+            description: Leave out every document that has a compartment.
+          description: Leave out every document that has a compartment.
+      responses:
+        "200":
+          description: Known values.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OntologyKnownValuesResponse"
+        "404":
+          description: No such content type in the project.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/ontology.ts
+        className: OntologyResource
+        methodName: getKnownValues
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
   /workflows/subscription-catalog:
     get:
       operationId: ListSubscriptionWorkflowCatalog
@@ -86309,6 +86721,10 @@ tags:
   - name: Content Object Types
     description: Content object types define schema, layout, and metadata structure
       for content objects.
+  - name: Ontology
+    description: Ontology endpoints expose the project's content types,
+      classification policy, document counts, and observed categorical field
+      values.
   - name: Objects
     description: Content objects represent documents, files, images, and extracted
       data stored in Vertesia Content. Use these endpoints to search and
@@ -86409,6 +86825,7 @@ x-tagGroups:
   - name: Content
     tags:
       - Content Object Types
+      - Ontology
       - Objects
       - Collections
       - Files
