@@ -88978,7 +88978,7 @@
           "Agent Runs"
         ],
         "summary": "Signal an agent run",
-        "description": "Sends a named signal to an agent run.\n\n**Required permissions:** `workflow:run`",
+        "description": "Sends a named signal to an agent run. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).\n\n**Required permissions:** `workflow:run`",
         "security": [
           {
             "bearerAuth": []
@@ -96242,7 +96242,7 @@
           "Tasks"
         ],
         "summary": "Complete a task",
-        "description": "Completes a durable task and signals the backing agent or process workflow with the submitted result. Answers 409 when the task was already given a different answer or its run has ended. A tool approval task (`source.node: tool_approval`) takes `{ decision, feedback? }` where decision is `allow_once`, `allow_for_run`, `deny` or `deny_with_feedback` (which needs feedback); completing it again with the same decision returns the task without signalling the run twice.",
+        "description": "Completes a durable task and signals the backing agent or process workflow with the submitted result. Answers 409 when the task was already given a different answer or its run has ended. A tool approval task (`source.node: tool_approval`) takes `{ decision, feedback? }` where decision is `allow_once`, `allow_for_run`, `deny` or `deny_with_feedback` (which needs feedback); completing it again with the same decision returns the task without signalling the run twice. The token of an agent run or a service account cannot complete it (403): a person decides.",
         "security": [
           {
             "bearerAuth": []
@@ -101936,7 +101936,7 @@
           "Workflow Runs"
         ],
         "summary": "Signal a workflow run",
-        "description": "Sends a named signal to a running workflow.\n\n**Required permissions:** `workflow:run`",
+        "description": "Sends a named signal to a running workflow. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).\n\n**Required permissions:** `workflow:run`",
         "security": [
           {
             "bearerAuth": []

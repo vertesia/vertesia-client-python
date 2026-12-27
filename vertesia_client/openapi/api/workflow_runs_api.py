@@ -2878,7 +2878,7 @@ class WorkflowRunsApi:
     ) -> SignalAgentResponse:
         """Signal a workflow run
 
-        Sends a named signal to a running workflow.  **Required permissions:** `workflow:run`
+        Sends a named signal to a running workflow. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).  **Required permissions:** `workflow:run`
 
         :param workflow_id: (required)
         :type workflow_id: str
@@ -2964,7 +2964,7 @@ class WorkflowRunsApi:
     ) -> ApiResponse[SignalAgentResponse]:
         """Signal a workflow run
 
-        Sends a named signal to a running workflow.  **Required permissions:** `workflow:run`
+        Sends a named signal to a running workflow. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).  **Required permissions:** `workflow:run`
 
         :param workflow_id: (required)
         :type workflow_id: str
@@ -3050,7 +3050,7 @@ class WorkflowRunsApi:
     ) -> RESTResponseType:
         """Signal a workflow run
 
-        Sends a named signal to a running workflow.  **Required permissions:** `workflow:run`
+        Sends a named signal to a running workflow. Input sent with the token of an agent run or a service account never answers a tool approval. Such a token cannot change the tool approval mode (403).  **Required permissions:** `workflow:run`
 
         :param workflow_id: (required)
         :type workflow_id: str

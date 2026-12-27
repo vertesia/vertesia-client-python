@@ -67002,8 +67002,11 @@ paths:
       tags:
         - Agent Runs
       summary: Signal an agent run
-      description: |-
-        Sends a named signal to an agent run.
+      description: >-
+        Sends a named signal to an agent run. Input sent with the token of an
+        agent run or a service account never answers a tool approval. Such a
+        token cannot change the tool approval mode (403).
+
 
         **Required permissions:** `workflow:run`
       security:
@@ -72180,7 +72183,9 @@ paths:
         task (`source.node: tool_approval`) takes `{ decision, feedback? }`
         where decision is `allow_once`, `allow_for_run`, `deny` or
         `deny_with_feedback` (which needs feedback); completing it again with
-        the same decision returns the task without signalling the run twice."
+        the same decision returns the task without signalling the run twice. The
+        token of an agent run or a service account cannot complete it (403): a
+        person decides."
       security:
         - bearerAuth: []
         - OAuth2: []
@@ -76131,8 +76136,11 @@ paths:
       tags:
         - Workflow Runs
       summary: Signal a workflow run
-      description: |-
-        Sends a named signal to a running workflow.
+      description: >-
+        Sends a named signal to a running workflow. Input sent with the token of
+        an agent run or a service account never answers a tool approval. Such a
+        token cannot change the tool approval mode (403).
+
 
         **Required permissions:** `workflow:run`
       security:
