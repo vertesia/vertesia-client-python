@@ -1577,6 +1577,7 @@ vertesia_client/openapi/models/workflow_usage_class_backlog.py
 vertesia_client/openapi/models/workflow_usage_class_occupancy.py
 vertesia_client/openapi/models/workflow_usage_class_start_window.py
 vertesia_client/openapi/models/workflow_usage_standing.py
+vertesia_client/openapi/models/workstream_canceling_event.py
 vertesia_client/openapi/models/xai_grok_image_options.py
 vertesia_client/openapi/py.typed
 vertesia_client/openapi/rest.py

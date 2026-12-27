@@ -31,11 +31,12 @@ from vertesia_client.openapi.models.tool_completed_event import ToolCompletedEve
 from vertesia_client.openapi.models.tool_failed_event import ToolFailedEvent
 from vertesia_client.openapi.models.tool_progress_event import ToolProgressEvent
 from vertesia_client.openapi.models.tool_started_event import ToolStartedEvent
+from vertesia_client.openapi.models.workstream_canceling_event import WorkstreamCancelingEvent
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-AGENTMESSAGEEVENT_ONE_OF_SCHEMAS = ["ApprovalDecidedEvent", "ApprovalRequestedEvent", "BatchProgressEvent", "FilesUpdatedEvent", "InputAnsweredEvent", "InputClosedEvent", "InputRequestedEvent", "PlanUpdatedEvent", "ToolCompletedEvent", "ToolFailedEvent", "ToolProgressEvent", "ToolStartedEvent"]
+AGENTMESSAGEEVENT_ONE_OF_SCHEMAS = ["ApprovalDecidedEvent", "ApprovalRequestedEvent", "BatchProgressEvent", "FilesUpdatedEvent", "InputAnsweredEvent", "InputClosedEvent", "InputRequestedEvent", "PlanUpdatedEvent", "ToolCompletedEvent", "ToolFailedEvent", "ToolProgressEvent", "ToolStartedEvent", "WorkstreamCancelingEvent"]
 
 class AgentMessageEvent(BaseModel):
     """
@@ -65,8 +66,10 @@ class AgentMessageEvent(BaseModel):
     oneof_schema_11_validator: Optional[BatchProgressEvent] = None
     # data type: FilesUpdatedEvent
     oneof_schema_12_validator: Optional[FilesUpdatedEvent] = None
-    actual_instance: Optional[Union[ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent]] = None
-    one_of_schemas: Set[str] = { "ApprovalDecidedEvent", "ApprovalRequestedEvent", "BatchProgressEvent", "FilesUpdatedEvent", "InputAnsweredEvent", "InputClosedEvent", "InputRequestedEvent", "PlanUpdatedEvent", "ToolCompletedEvent", "ToolFailedEvent", "ToolProgressEvent", "ToolStartedEvent" }
+    # data type: WorkstreamCancelingEvent
+    oneof_schema_13_validator: Optional[WorkstreamCancelingEvent] = None
+    actual_instance: Optional[Union[ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent]] = None
+    one_of_schemas: Set[str] = { "ApprovalDecidedEvent", "ApprovalRequestedEvent", "BatchProgressEvent", "FilesUpdatedEvent", "InputAnsweredEvent", "InputClosedEvent", "InputRequestedEvent", "PlanUpdatedEvent", "ToolCompletedEvent", "ToolFailedEvent", "ToolProgressEvent", "ToolStartedEvent", "WorkstreamCancelingEvent" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -152,12 +155,17 @@ class AgentMessageEvent(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `FilesUpdatedEvent`")
         else:
             match += 1
+        # validate data type: WorkstreamCancelingEvent
+        if not isinstance(v, WorkstreamCancelingEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `WorkstreamCancelingEvent`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in AgentMessageEvent with oneOf schemas: ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -211,7 +219,7 @@ class AgentMessageEvent(BaseModel):
         """Returns the object represented by the json string, dispatched on `type`"""
         data = json.loads(json_str)
         tag = data.get('type') if isinstance(data, dict) else None
-        branches = {'approval.requested': ApprovalRequestedEvent, 'approval.decided': ApprovalDecidedEvent, 'input.requested': InputRequestedEvent, 'input.answered': InputAnsweredEvent, 'input.closed': InputClosedEvent, 'tool.started': ToolStartedEvent, 'tool.progress': ToolProgressEvent, 'tool.completed': ToolCompletedEvent, 'tool.failed': ToolFailedEvent, 'plan.updated': PlanUpdatedEvent, 'batch.progress': BatchProgressEvent, 'files.updated': FilesUpdatedEvent}
+        branches = {'approval.requested': ApprovalRequestedEvent, 'approval.decided': ApprovalDecidedEvent, 'input.requested': InputRequestedEvent, 'input.answered': InputAnsweredEvent, 'input.closed': InputClosedEvent, 'tool.started': ToolStartedEvent, 'tool.progress': ToolProgressEvent, 'tool.completed': ToolCompletedEvent, 'tool.failed': ToolFailedEvent, 'plan.updated': PlanUpdatedEvent, 'batch.progress': BatchProgressEvent, 'files.updated': FilesUpdatedEvent, 'workstream.canceling': WorkstreamCancelingEvent}
         if isinstance(tag, str) and tag in branches:
             instance = cls.model_construct()
             instance.actual_instance = branches[tag].from_json(json_str)
@@ -231,7 +239,7 @@ class AgentMessageEvent(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ApprovalDecidedEvent, ApprovalRequestedEvent, BatchProgressEvent, FilesUpdatedEvent, InputAnsweredEvent, InputClosedEvent, InputRequestedEvent, PlanUpdatedEvent, ToolCompletedEvent, ToolFailedEvent, ToolProgressEvent, ToolStartedEvent, WorkstreamCancelingEvent]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

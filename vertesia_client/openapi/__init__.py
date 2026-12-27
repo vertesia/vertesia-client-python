@@ -1599,6 +1599,7 @@ __all__ = [
     "WorkflowUsageClassOccupancy",
     "WorkflowUsageClassStartWindow",
     "WorkflowUsageStanding",
+    "WorkstreamCancelingEvent",
     "XAIGrokImageOptions",
 ]
 
@@ -3188,5 +3189,6 @@ from vertesia_client.openapi.models.workflow_usage_class_backlog import Workflow
 from vertesia_client.openapi.models.workflow_usage_class_occupancy import WorkflowUsageClassOccupancy as WorkflowUsageClassOccupancy
 from vertesia_client.openapi.models.workflow_usage_class_start_window import WorkflowUsageClassStartWindow as WorkflowUsageClassStartWindow
 from vertesia_client.openapi.models.workflow_usage_standing import WorkflowUsageStanding as WorkflowUsageStanding
+from vertesia_client.openapi.models.workstream_canceling_event import WorkstreamCancelingEvent as WorkstreamCancelingEvent
 from vertesia_client.openapi.models.xai_grok_image_options import XAIGrokImageOptions as XAIGrokImageOptions
 

@@ -60,6 +60,10 @@ class PostAgentRunUpdateDetails(BaseModel):
     files: Optional[List[AgentMessageDetailsFilesInner]] = None
     plan: Optional[List[PlanTask]] = None
     resources: Optional[List[AgentResourceReference]] = Field(default=None, description="Deep-linkable references to resources a tool created/updated/deleted (see AgentResourceReference).")
+    launch_tool_use_id: Optional[StrictStr] = Field(default=None, description="On a message about the launch, resume or end of a sub-agent: the tool call that launched or resumed it. An error with it and no `launch_id` says that the launch failed.")
+    resume_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="On a message about the launch, resume or end of a sub-agent: how many times it was resumed. It keeps its `launch_id`, so the highest count is the current one. Absent on its first run.")
+    deadline_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="On a message about the launch, resume or end of a sub-agent: how long it may run, in milliseconds from that launch or resume.")
+    reports_end: Optional[StrictBool] = Field(default=None, description="On the launch of a sub-agent: its end is posted when it happens, not once the agent reads it, so there is no need to poll for it.")
     streaming_id: Optional[StrictStr] = None
     streaming_id_scope: Optional[StrictStr] = None
     chunk_index: Optional[Union[StrictFloat, StrictInt]] = None
@@ -69,7 +73,7 @@ class PostAgentRunUpdateDetails(BaseModel):
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -223,6 +227,10 @@ class PostAgentRunUpdateDetails(BaseModel):
             "files": [AgentMessageDetailsFilesInner.from_dict(_item) for _item in obj["files"]] if obj.get("files") is not None else None,
             "plan": [PlanTask.from_dict(_item) for _item in obj["plan"]] if obj.get("plan") is not None else None,
             "resources": [AgentResourceReference.from_dict(_item) for _item in obj["resources"]] if obj.get("resources") is not None else None,
+            "launch_tool_use_id": obj.get("launch_tool_use_id"),
+            "resume_count": obj.get("resume_count"),
+            "deadline_ms": obj.get("deadline_ms"),
+            "reports_end": obj.get("reports_end"),
             "streaming_id": obj.get("streaming_id"),
             "streaming_id_scope": obj.get("streaming_id_scope"),
             "chunk_index": obj.get("chunk_index"),
