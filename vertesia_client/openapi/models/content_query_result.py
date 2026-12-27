@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.content_query_result_columns_inner import ContentQueryResultColumnsInner
 from vertesia_client.openapi.models.content_query_result_hits_inner import ContentQueryResultHitsInner
@@ -35,10 +35,11 @@ class ContentQueryResult(BaseModel):
     hits: Optional[List[ContentQueryResultHitsInner]] = None
     total: Optional[Union[StrictFloat, StrictInt]] = None
     aggregations: Optional[Dict[str, Any]] = None
-    cursor: Optional[StrictStr] = None
+    cursor: Optional[StrictStr] = Field(default=None, description="Deprecated. No longer populated; check `truncated` instead.")
+    truncated: Optional[StrictBool] = Field(default=None, description="True when the backend truncated tabular results before returning (for example SQL fetch_size or ES|QL is_partial).")
     took: Optional[Union[StrictFloat, StrictInt]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "columns", "rows", "hits", "total", "aggregations", "cursor", "took"]
+    __properties: ClassVar[List[str]] = ["type", "columns", "rows", "hits", "total", "aggregations", "cursor", "truncated", "took"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -127,6 +128,7 @@ class ContentQueryResult(BaseModel):
             "total": obj.get("total"),
             "aggregations": obj.get("aggregations"),
             "cursor": obj.get("cursor"),
+            "truncated": obj.get("truncated"),
             "took": obj.get("took")
         })
         # store additional fields in additional_properties

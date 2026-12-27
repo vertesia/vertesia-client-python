@@ -31,7 +31,7 @@ class DashboardElasticsearchDsl(BaseModel):
     aggs: Optional[Dict[str, Any]] = None
     size: Optional[Union[StrictFloat, StrictInt]] = None
     var_from: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="from")
-    sort: Optional[List[Dict[str, Any]]] = None
+    sort: Optional[List[Optional[Dict[str, Any]]]] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["query", "aggs", "size", "from", "sort"]
 

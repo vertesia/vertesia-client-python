@@ -453,6 +453,7 @@ __all__ = [
     "ContentObjectUserPermissions",
     "ContentQueryPayload",
     "ContentQueryPayloadDsl",
+    "ContentQueryPayloadDslSource",
     "ContentQueryResult",
     "ContentQueryResultColumnsInner",
     "ContentQueryResultHitsInner",
@@ -2043,6 +2044,7 @@ from vertesia_client.openapi.models.content_object_type_status import ContentObj
 from vertesia_client.openapi.models.content_object_user_permissions import ContentObjectUserPermissions as ContentObjectUserPermissions
 from vertesia_client.openapi.models.content_query_payload import ContentQueryPayload as ContentQueryPayload
 from vertesia_client.openapi.models.content_query_payload_dsl import ContentQueryPayloadDsl as ContentQueryPayloadDsl
+from vertesia_client.openapi.models.content_query_payload_dsl_source import ContentQueryPayloadDslSource as ContentQueryPayloadDslSource
 from vertesia_client.openapi.models.content_query_result import ContentQueryResult as ContentQueryResult
 from vertesia_client.openapi.models.content_query_result_columns_inner import ContentQueryResultColumnsInner as ContentQueryResultColumnsInner
 from vertesia_client.openapi.models.content_query_result_hits_inner import ContentQueryResultHitsInner as ContentQueryResultHitsInner

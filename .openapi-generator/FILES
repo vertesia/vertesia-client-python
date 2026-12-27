@@ -431,6 +431,7 @@ vertesia_client/openapi/models/content_object_type_status.py
 vertesia_client/openapi/models/content_object_user_permissions.py
 vertesia_client/openapi/models/content_query_payload.py
 vertesia_client/openapi/models/content_query_payload_dsl.py
+vertesia_client/openapi/models/content_query_payload_dsl_source.py
 vertesia_client/openapi/models/content_query_result.py
 vertesia_client/openapi/models/content_query_result_columns_inner.py
 vertesia_client/openapi/models/content_query_result_hits_inner.py

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.content_query_payload_dsl import ContentQueryPayloadDsl
 from typing import Optional, Set
@@ -26,15 +26,16 @@ from pydantic_core import to_jsonable_python
 
 class ContentQueryPayload(BaseModel):
     """
-    Exactly one of `sql`, `esql` or `dsl`. An empty `sql` or `esql` counts as absent.
+    Query the project content index. Provide `dsl` (recommended Elasticsearch Query DSL subset), or the deprecated `sql` or `esql` string. Exactly one of `dsl`, `sql`, or `esql` must be provided; an empty `sql` or `esql` counts as absent.
     """ # noqa: E501
-    sql: Optional[StrictStr] = None
-    esql: Optional[StrictStr] = None
+    sql: Optional[StrictStr] = Field(default=None, description="Deprecated. SQL query against the project index (`FROM content`). Prefer `dsl`.")
+    esql: Optional[StrictStr] = Field(default=None, description="Deprecated. ES|QL query against the project index (`FROM content`). Prefer `dsl`.")
     dsl: Optional[ContentQueryPayloadDsl] = None
-    format: Optional[StrictStr] = None
+    format: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored by the server.")
     collection_id: Optional[StrictStr] = Field(default=None, description="Optional collection ID to restrict a DSL query to the collection members (static or dynamic).")
+    all_revisions: Optional[StrictBool] = Field(default=None, description="Include superseded document revisions across all query modes. Defaults to false (head revisions only).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["sql", "esql", "dsl", "format", "collection_id"]
+    __properties: ClassVar[List[str]] = ["sql", "esql", "dsl", "format", "collection_id", "all_revisions"]
 
     @field_validator('format')
     def format_validate_enum(cls, value):
@@ -109,7 +110,8 @@ class ContentQueryPayload(BaseModel):
             "esql": obj.get("esql"),
             "dsl": ContentQueryPayloadDsl.from_dict(obj["dsl"]) if obj.get("dsl") is not None else None,
             "format": obj.get("format"),
-            "collection_id": obj.get("collection_id")
+            "collection_id": obj.get("collection_id"),
+            "all_revisions": obj.get("all_revisions")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

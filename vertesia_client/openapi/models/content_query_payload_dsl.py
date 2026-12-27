@@ -19,20 +19,22 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from vertesia_client.openapi.models.content_query_payload_dsl_source import ContentQueryPayloadDslSource
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ContentQueryPayloadDsl(BaseModel):
     """
-    ContentQueryPayloadDsl
+    Elasticsearch Query DSL subset supporting `query`, `aggs`, `size`, `from`, `sort`, and `_source`.
     """ # noqa: E501
-    query: Optional[Dict[str, Any]] = None
-    aggs: Optional[Dict[str, Any]] = None
-    size: Optional[Union[StrictFloat, StrictInt]] = None
-    var_from: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="from")
-    sort: Optional[List[Optional[Dict[str, Any]]]] = None
-    __properties: ClassVar[List[str]] = ["query", "aggs", "size", "from", "sort"]
+    query: Optional[Dict[str, Any]] = Field(default=None, description="Elasticsearch query clause (for example `{ \"match_all\": {} }`).")
+    aggs: Optional[Dict[str, Any]] = Field(default=None, description="Elasticsearch aggregations object.")
+    size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Maximum number of hits to return (default 100). `from + size` must be at most 10000.")
+    var_from: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Pagination offset (default 0). `from + size` must be at most 10000.", alias="from")
+    sort: Optional[List[Optional[Dict[str, Any]]]] = Field(default=None, description="Sort clauses (for example `[{ \"created_at\": \"desc\" }]`).")
+    source: Optional[ContentQueryPayloadDslSource] = Field(default=None, alias="_source")
+    __properties: ClassVar[List[str]] = ["query", "aggs", "size", "from", "sort", "_source"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,16 +75,9 @@ class ContentQueryPayloadDsl(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if query (nullable) is None
-        # and model_fields_set contains the field
-        if self.query is None and "query" in self.model_fields_set:
-            _dict['query'] = None
-
-        # set to None if aggs (nullable) is None
-        # and model_fields_set contains the field
-        if self.aggs is None and "aggs" in self.model_fields_set:
-            _dict['aggs'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of source
+        if self.source:
+            _dict['_source'] = self.source.to_dict()
         return _dict
 
     @classmethod
@@ -99,7 +94,8 @@ class ContentQueryPayloadDsl(BaseModel):
             "aggs": obj.get("aggs"),
             "size": obj.get("size"),
             "from": obj.get("from"),
-            "sort": obj.get("sort")
+            "sort": obj.get("sort"),
+            "_source": ContentQueryPayloadDslSource.from_dict(obj["_source"]) if obj.get("_source") is not None else None
         })
         return _obj
 
