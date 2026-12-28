@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.environment_spend_limit_mode import EnvironmentSpendLimitMode
 from vertesia_client.openapi.models.environment_spend_limit_reason import EnvironmentSpendLimitReason
 from vertesia_client.openapi.models.environment_vertesia_spend_limit import EnvironmentVertesiaSpendLimit
 from typing import Optional, Set
@@ -33,12 +34,18 @@ class EnvironmentSpendStatus(BaseModel):
     environment_id: StrictStr
     month: StrictStr = Field(description="The current calendar month, `YYYY-MM` (UTC).")
     month_spent_usd: Union[StrictFloat, StrictInt] = Field(description="Spend this month since a limit was first set: provider-reported cost, else an estimate at list price.")
-    monthly_limit_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The monthly limit, when one is set.")
+    monthly_limit_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The account's monthly limit, when one is set.")
+    monthly_limit_mode: Optional[EnvironmentSpendLimitMode] = Field(default=None, description="Enforcement mode of the account's monthly limit (`hard` blocks, `soft` warns only).")
+    monthly_limit_exceeded: Optional[StrictBool] = Field(default=None, description="True when this month's spend has reached the account's monthly limit.")
+    platform_monthly_limit_usd: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Platform monthly postpaid credit ceiling on a Vertesia-managed Stripe environment, when active.")
+    platform_monthly_limit_mode: Optional[EnvironmentSpendLimitMode] = Field(default=None, description="Enforcement mode of the platform monthly credit ceiling (`hard` blocks, `soft` warns only).")
+    platform_monthly_limit_exceeded: Optional[StrictBool] = Field(default=None, description="True when this month's spend has reached the platform monthly credit ceiling.")
     vertesia_limit: Optional[EnvironmentVertesiaSpendLimit] = None
     unpriced_calls: Annotated[int, Field(strict=True)] = Field(description="Calls whose cost could not be measured, for example a call that failed mid-generation.")
-    limit_reached: StrictBool = Field(description="True when inference on the environment is refused.")
+    limit_reached: StrictBool = Field(description="True when a hard limit refuses inference on the environment.")
     reached_limit: Optional[EnvironmentSpendLimitReason] = None
-    __properties: ClassVar[List[str]] = ["environment_id", "month", "month_spent_usd", "monthly_limit_usd", "vertesia_limit", "unpriced_calls", "limit_reached", "reached_limit"]
+    soft_limit_reached: Optional[StrictBool] = Field(default=None, description="True when a soft spend limit has been exceeded while inference remains allowed.")
+    __properties: ClassVar[List[str]] = ["environment_id", "month", "month_spent_usd", "monthly_limit_usd", "monthly_limit_mode", "monthly_limit_exceeded", "platform_monthly_limit_usd", "platform_monthly_limit_mode", "platform_monthly_limit_exceeded", "vertesia_limit", "unpriced_calls", "limit_reached", "reached_limit", "soft_limit_reached"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,10 +105,16 @@ class EnvironmentSpendStatus(BaseModel):
             "month": obj.get("month"),
             "month_spent_usd": obj.get("month_spent_usd"),
             "monthly_limit_usd": obj.get("monthly_limit_usd"),
+            "monthly_limit_mode": obj.get("monthly_limit_mode"),
+            "monthly_limit_exceeded": obj.get("monthly_limit_exceeded"),
+            "platform_monthly_limit_usd": obj.get("platform_monthly_limit_usd"),
+            "platform_monthly_limit_mode": obj.get("platform_monthly_limit_mode"),
+            "platform_monthly_limit_exceeded": obj.get("platform_monthly_limit_exceeded"),
             "vertesia_limit": EnvironmentVertesiaSpendLimit.from_dict(obj["vertesia_limit"]) if obj.get("vertesia_limit") is not None else None,
             "unpriced_calls": obj.get("unpriced_calls"),
             "limit_reached": obj.get("limit_reached"),
-            "reached_limit": obj.get("reached_limit")
+            "reached_limit": obj.get("reached_limit"),
+            "soft_limit_reached": obj.get("soft_limit_reached")
         })
         return _obj
 

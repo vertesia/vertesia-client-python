@@ -29,6 +29,7 @@ class AccountType(str, Enum):
     VERTESIA = 'vertesia'
     PARTNER = 'partner'
     FREE = 'free'
+    ONDEMAND = 'ondemand'
     CUSTOMER = 'customer'
     PROSPECT = 'prospect'
     UNKNOWN = 'unknown'

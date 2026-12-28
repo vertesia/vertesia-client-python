@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, Optional, Union
+from vertesia_client.openapi.models.environment_spend_limit_mode import EnvironmentSpendLimitMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +31,9 @@ class EnvironmentVertesiaSpendLimit(BaseModel):
     """ # noqa: E501
     limit_usd: Union[StrictFloat, StrictInt] = Field(description="The most Vertesia lets the environment spend, in US dollars.")
     spent_usd: Union[StrictFloat, StrictInt] = Field(description="What the environment spent against that limit.")
+    mode: Optional[EnvironmentSpendLimitMode] = None
     expires_at: Optional[datetime] = Field(default=None, description="When inference stops whatever the spend.")
-    __properties: ClassVar[List[str]] = ["limit_usd", "spent_usd", "expires_at"]
+    __properties: ClassVar[List[str]] = ["limit_usd", "spent_usd", "mode", "expires_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +88,7 @@ class EnvironmentVertesiaSpendLimit(BaseModel):
         _obj = cls.model_validate({
             "limit_usd": obj.get("limit_usd"),
             "spent_usd": obj.get("spent_usd"),
+            "mode": obj.get("mode"),
             "expires_at": obj.get("expires_at")
         })
         return _obj

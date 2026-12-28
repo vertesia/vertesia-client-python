@@ -689,6 +689,7 @@ __all__ = [
     "EmbeddingsStatusResponseVectorIndex",
     "EmbeddingsTokenUsage",
     "EnableEnvironmentModelPayload",
+    "EnvironmentSpendLimitMode",
     "EnvironmentSpendLimitPayload",
     "EnvironmentSpendLimitReason",
     "EnvironmentSpendStatus",
@@ -2281,6 +2282,7 @@ from vertesia_client.openapi.models.embeddings_status_response import Embeddings
 from vertesia_client.openapi.models.embeddings_status_response_vector_index import EmbeddingsStatusResponseVectorIndex as EmbeddingsStatusResponseVectorIndex
 from vertesia_client.openapi.models.embeddings_token_usage import EmbeddingsTokenUsage as EmbeddingsTokenUsage
 from vertesia_client.openapi.models.enable_environment_model_payload import EnableEnvironmentModelPayload as EnableEnvironmentModelPayload
+from vertesia_client.openapi.models.environment_spend_limit_mode import EnvironmentSpendLimitMode as EnvironmentSpendLimitMode
 from vertesia_client.openapi.models.environment_spend_limit_payload import EnvironmentSpendLimitPayload as EnvironmentSpendLimitPayload
 from vertesia_client.openapi.models.environment_spend_limit_reason import EnvironmentSpendLimitReason as EnvironmentSpendLimitReason
 from vertesia_client.openapi.models.environment_spend_status import EnvironmentSpendStatus as EnvironmentSpendStatus

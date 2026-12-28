@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class EnvironmentSpendLimitReason(str, Enum):
     """
-    Which limit stops inference: `monthly`, the limit set by the account; `vertesia`, the limit Vertesia set on a managed environment; `expired`, the end date of that limit.
+    Which hard limit stops inference: `monthly`, the limit set by the account; `vertesia`, the limit or postpaid credit ceiling Vertesia set on a managed environment; `expired`, the end date of that limit.
     """
 
     """

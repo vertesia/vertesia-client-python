@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, Union
+from typing import Any, ClassVar, Dict, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.environment_spend_limit_mode import EnvironmentSpendLimitMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +30,8 @@ class EnvironmentSpendLimitPayload(BaseModel):
     Set the account's monthly spend limit.
     """ # noqa: E501
     monthly_limit_usd: Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]] = Field(description="The most the environment may spend in a calendar month (UTC), in US dollars.")
-    __properties: ClassVar[List[str]] = ["monthly_limit_usd"]
+    mode: Optional[EnvironmentSpendLimitMode] = Field(default=None, description="Enforcement mode: `hard` blocks inference (HTTP 402), `soft` warns without blocking. Defaults to `hard` when omitted.")
+    __properties: ClassVar[List[str]] = ["monthly_limit_usd", "mode"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +84,8 @@ class EnvironmentSpendLimitPayload(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "monthly_limit_usd": obj.get("monthly_limit_usd")
+            "monthly_limit_usd": obj.get("monthly_limit_usd"),
+            "mode": obj.get("mode")
         })
         return _obj
 
