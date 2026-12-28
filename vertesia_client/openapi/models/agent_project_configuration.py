@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, Optional
 from vertesia_client.openapi.models.agent_budget_configuration import AgentBudgetConfiguration
 from vertesia_client.openapi.models.agent_checkpoint_configuration import AgentCheckpointConfiguration
@@ -30,9 +30,10 @@ class AgentProjectConfiguration(BaseModel):
     Agent runtime configuration, scoped under project configuration so agent settings have one home (`configuration.agent`).
     """ # noqa: E501
     evaluation_policy: Optional[StrictStr] = Field(default=None, description="LLM evaluation policy. Defaults to always_on when omitted. disabled prevents evaluation even when requested; opt_in requires evaluate=true on the run; always_on evaluates every eligible run without sampling. Deterministic diagnostics are unaffected.")
+    show_tool_arguments: Optional[StrictBool] = Field(default=None, description="Show the arguments of every tool call to everyone who can read the conversation. Off when omitted: arguments can hold personal data and document text, and only common secrets are redacted. Applies to runs started after the change.")
     checkpoint: Optional[AgentCheckpointConfiguration] = Field(default=None, description="Conversation checkpoint (context compaction) tuning.")
     budget: Optional[AgentBudgetConfiguration] = Field(default=None, description="Default token budget for agent runs in this project. Field-wise overridden by the interaction's `agent_runner_options.budget` and the per-run `budget`.")
-    __properties: ClassVar[List[str]] = ["evaluation_policy", "checkpoint", "budget"]
+    __properties: ClassVar[List[str]] = ["evaluation_policy", "show_tool_arguments", "checkpoint", "budget"]
 
     @field_validator('evaluation_policy')
     def evaluation_policy_validate_enum(cls, value):
@@ -100,6 +101,7 @@ class AgentProjectConfiguration(BaseModel):
 
         _obj = cls.model_validate({
             "evaluation_policy": obj.get("evaluation_policy"),
+            "show_tool_arguments": obj.get("show_tool_arguments"),
             "checkpoint": AgentCheckpointConfiguration.from_dict(obj["checkpoint"]) if obj.get("checkpoint") is not None else None,
             "budget": AgentBudgetConfiguration.from_dict(obj["budget"]) if obj.get("budget") is not None else None
         })

@@ -49,6 +49,8 @@ class AgentMessageDetails(BaseModel):
     tool_run_id: Optional[StrictStr] = None
     tool_use_id: Optional[StrictStr] = None
     tool_status: Optional[StrictStr] = None
+    input: Optional[Any] = Field(default=None, description="The arguments of the tool call. Sent for a call that was refused, and for every call when the project setting `agent.show_tool_arguments` is on. Common secrets are redacted, not all of them.")
+    input_truncated: Optional[StrictBool] = Field(default=None, description="Some arguments are shortened in `input`, or `input` is left out as too large.")
     tool_iteration: Optional[Union[StrictFloat, StrictInt]] = None
     message_to_human: Optional[StrictStr] = None
     duration_ms: Optional[Union[StrictFloat, StrictInt]] = None
@@ -81,7 +83,7 @@ class AgentMessageDetails(BaseModel):
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "status_reason", "outcome", "error_code", "error_message", "retryable", "turn_usage", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "input", "input_truncated", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "status_reason", "outcome", "error_code", "error_message", "retryable", "turn_usage", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -197,6 +199,11 @@ class AgentMessageDetails(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if input (nullable) is None
+        # and model_fields_set contains the field
+        if self.input is None and "input" in self.model_fields_set:
+            _dict['input'] = None
+
         # set to None if observation (nullable) is None
         # and model_fields_set contains the field
         if self.observation is None and "observation" in self.model_fields_set:
@@ -228,6 +235,8 @@ class AgentMessageDetails(BaseModel):
             "tool_run_id": obj.get("tool_run_id"),
             "tool_use_id": obj.get("tool_use_id"),
             "tool_status": obj.get("tool_status"),
+            "input": obj.get("input"),
+            "input_truncated": obj.get("input_truncated"),
             "tool_iteration": obj.get("tool_iteration"),
             "message_to_human": obj.get("message_to_human"),
             "duration_ms": obj.get("duration_ms"),
