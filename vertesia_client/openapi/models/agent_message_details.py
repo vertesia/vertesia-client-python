@@ -70,7 +70,10 @@ class AgentMessageDetails(BaseModel):
     reports_end: Optional[StrictBool] = Field(default=None, description="On the launch of a sub-agent: its end is posted when it happens, not once the agent reads it, so there is no need to poll for it.")
     streaming_id: Optional[StrictStr] = None
     streaming_id_scope: Optional[StrictStr] = None
-    chunk_index: Optional[Union[StrictFloat, StrictInt]] = None
+    reasoning_streaming_id: Optional[StrictStr] = Field(default=None, description="On the stored reasoning of an answer: the streaming_id its chunks had. It replaces only the `reasoning` parts of that stream, whose text stays until the answer itself is stored.")
+    chunk_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="On a streaming chunk: its position among the chunks of its streaming_id, from 0. A chunk at or below the last position received was already delivered.")
+    part_id: Optional[StrictStr] = Field(default=None, description="On a streaming chunk: the part of the generated message it extends, unique within its streaming_id. Absent from servers that do not separate the parts.")
+    part_type: Optional[StrictStr] = Field(default=None, description="On a streaming chunk: what its part holds. `text` is the answer, `reasoning` is what the model thinks before or between it. Ignore a part whose type you do not know.")
     is_final: Optional[StrictBool] = None
     is_discarded: Optional[StrictBool] = Field(default=None, description="True on the last chunk of an attempt that failed: drop every chunk received with this streaming_id.")
     status_reason: Optional[StrictStr] = Field(default=None, description="Why the run posted this status, such as `user_stopped` or `awaiting_budget`.")
@@ -83,7 +86,7 @@ class AgentMessageDetails(BaseModel):
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "input", "input_truncated", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "status_reason", "outcome", "error_code", "error_message", "retryable", "turn_usage", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "input", "input_truncated", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "reasoning_streaming_id", "chunk_index", "part_id", "part_type", "is_final", "is_discarded", "status_reason", "outcome", "error_code", "error_message", "retryable", "turn_usage", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -256,7 +259,10 @@ class AgentMessageDetails(BaseModel):
             "reports_end": obj.get("reports_end"),
             "streaming_id": obj.get("streaming_id"),
             "streaming_id_scope": obj.get("streaming_id_scope"),
+            "reasoning_streaming_id": obj.get("reasoning_streaming_id"),
             "chunk_index": obj.get("chunk_index"),
+            "part_id": obj.get("part_id"),
+            "part_type": obj.get("part_type"),
             "is_final": obj.get("is_final"),
             "is_discarded": obj.get("is_discarded"),
             "status_reason": obj.get("status_reason"),
