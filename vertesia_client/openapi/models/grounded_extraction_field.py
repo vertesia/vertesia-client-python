@@ -32,11 +32,10 @@ class GroundedExtractionField(BaseModel):
     path: StrictStr = Field(description="Readable path of the field, e.g. line_items[2].unit_price.")
     confidence: Union[StrictFloat, StrictInt] = Field(description="Calibrated confidence in [0,1].")
     provenance: GroundedFieldProvenance
-    needs_review: Optional[StrictBool] = Field(default=None, description="True when a person should check this field.")
     disputed: Optional[StrictBool] = Field(default=None, description="True when two readings of the field disagreed.")
     reviewed: Optional[StrictBool] = Field(default=None, description="True when a second model or a person confirmed or corrected the value.")
     evidence: List[GroundedFieldEvidence]
-    __properties: ClassVar[List[str]] = ["path", "confidence", "provenance", "needs_review", "disputed", "reviewed", "evidence"]
+    __properties: ClassVar[List[str]] = ["path", "confidence", "provenance", "disputed", "reviewed", "evidence"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,7 +97,6 @@ class GroundedExtractionField(BaseModel):
             "path": obj.get("path"),
             "confidence": obj.get("confidence"),
             "provenance": obj.get("provenance"),
-            "needs_review": obj.get("needs_review"),
             "disputed": obj.get("disputed"),
             "reviewed": obj.get("reviewed"),
             "evidence": [GroundedFieldEvidence.from_dict(_item) for _item in obj["evidence"]] if obj.get("evidence") is not None else None

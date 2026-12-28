@@ -813,7 +813,6 @@ __all__ = [
     "GroundedExtractionRequest",
     "GroundedExtractionResultResponse",
     "GroundedExtractionResultResponseReview",
-    "GroundedExtractionVerdict",
     "GroundedFieldEvidence",
     "GroundedFieldProvenance",
     "GroundedVerificationBreakdown",
@@ -2407,7 +2406,6 @@ from vertesia_client.openapi.models.grounded_extraction_field import GroundedExt
 from vertesia_client.openapi.models.grounded_extraction_request import GroundedExtractionRequest as GroundedExtractionRequest
 from vertesia_client.openapi.models.grounded_extraction_result_response import GroundedExtractionResultResponse as GroundedExtractionResultResponse
 from vertesia_client.openapi.models.grounded_extraction_result_response_review import GroundedExtractionResultResponseReview as GroundedExtractionResultResponseReview
-from vertesia_client.openapi.models.grounded_extraction_verdict import GroundedExtractionVerdict as GroundedExtractionVerdict
 from vertesia_client.openapi.models.grounded_field_evidence import GroundedFieldEvidence as GroundedFieldEvidence
 from vertesia_client.openapi.models.grounded_field_provenance import GroundedFieldProvenance as GroundedFieldProvenance
 from vertesia_client.openapi.models.grounded_verification_breakdown import GroundedVerificationBreakdown as GroundedVerificationBreakdown

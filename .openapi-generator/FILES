@@ -791,7 +791,6 @@ vertesia_client/openapi/models/grounded_extraction_field.py
 vertesia_client/openapi/models/grounded_extraction_request.py
 vertesia_client/openapi/models/grounded_extraction_result_response.py
 vertesia_client/openapi/models/grounded_extraction_result_response_review.py
-vertesia_client/openapi/models/grounded_extraction_verdict.py
 vertesia_client/openapi/models/grounded_field_evidence.py
 vertesia_client/openapi/models/grounded_field_provenance.py
 vertesia_client/openapi/models/grounded_verification_breakdown.py

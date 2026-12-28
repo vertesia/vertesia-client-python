@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class ContentTypeIntakePolicyExtractionVerification(BaseModel):
     """
-    Deprecated. Reserved verification configuration (not executed by Standard Intake; use Opton IDP grounding.confidence_threshold).
+    Deprecated. Reserved verification configuration (not executed by Standard Intake).
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=None, description="Reserved verification switch. Standard Intake does not currently execute this verification pass; use grounding.review for implemented grounded-extraction review.")
     model: Optional[StrictStr] = Field(default=None, description="Reserved model name for the verification pass; not currently used by Standard Intake.")

@@ -33,7 +33,7 @@ class ContentTypeExtractionGroundingPolicy(BaseModel):
     enabled: Optional[StrictBool] = Field(default=None, description="Enable Opton IDP citation grounding and per-field confidence for property extraction.")
     tier: Optional[StrictStr] = Field(default=None, description="Opton tier override for grounded IDP extraction (inherits top-level policy opton.tier when omitted).")
     sovereign: Optional[StrictBool] = Field(default=None, description="Require sovereign in-region execution for Opton IDP extraction (inherits top-level policy opton.sovereign when omitted).")
-    confidence_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Per-field calibrated confidence floor (0..1, default 0.8). Any required or non-null field below this threshold sets the document verdict to needs_review.")
+    confidence_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated and ignored by Opton IDP. Opton emits calibrated per-field confidence; apply thresholds in your UI, ProcessDefinition, or Event Bus rules.")
     interaction: Optional[StrictStr] = Field(default=None, description="Deprecated. Legacy grounded extraction interaction (ignored by Opton IDP).")
     max_pages: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Maximum pages to process.")
     force_ocr: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy OCR override (Opton auto-detects digital vs scanned pages).")

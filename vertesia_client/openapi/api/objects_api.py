@@ -4262,7 +4262,7 @@ class ObjectsApi:
     ) -> GroundedExtractionResultResponse:
         """Get grounded extraction result
 
-        Returns the extracted data, its trust verdict, the confidence and places of each field, and the artifact URL.  **Required permissions:** `content:read`
+        Returns the extracted data, per-field calibrated confidence and document places, and the artifact URL.  **Required permissions:** `content:read`
 
         :param object_id: (required)
         :type object_id: str
@@ -4335,7 +4335,7 @@ class ObjectsApi:
     ) -> ApiResponse[GroundedExtractionResultResponse]:
         """Get grounded extraction result
 
-        Returns the extracted data, its trust verdict, the confidence and places of each field, and the artifact URL.  **Required permissions:** `content:read`
+        Returns the extracted data, per-field calibrated confidence and document places, and the artifact URL.  **Required permissions:** `content:read`
 
         :param object_id: (required)
         :type object_id: str
@@ -4408,7 +4408,7 @@ class ObjectsApi:
     ) -> RESTResponseType:
         """Get grounded extraction result
 
-        Returns the extracted data, its trust verdict, the confidence and places of each field, and the artifact URL.  **Required permissions:** `content:read`
+        Returns the extracted data, per-field calibrated confidence and document places, and the artifact URL.  **Required permissions:** `content:read`
 
         :param object_id: (required)
         :type object_id: str

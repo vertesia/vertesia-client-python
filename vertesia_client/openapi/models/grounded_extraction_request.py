@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from typing_extensions import Annotated
 from vertesia_client.openapi.models.interaction_execution_configuration import InteractionExecutionConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
@@ -44,18 +43,17 @@ class GroundedExtractionRequest(BaseModel):
     update_properties: Optional[StrictBool] = Field(default=None, description="Update the object's properties with the extracted data. Default: true.")
     config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: use opton_tier to choose the model.")
     hard_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: use opton_tier to choose the model.")
-    hardness_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
+    hardness_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: Opton IDP routes models automatically.")
     review_config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated and ignored: Opton IDP verifies its own output.")
-    review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
-    coverage_review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: use confidence_threshold.")
+    review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: apply confidence thresholds in your app or UI.")
+    coverage_review_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Deprecated and ignored: apply confidence thresholds in your app or UI.")
     force_review: Optional[StrictBool] = Field(default=None, description="Deprecated and ignored: Opton IDP verifies its own output.")
     operator_instructions: Optional[StrictStr] = Field(default=None, description="Free-text guidance that steers the extraction, e.g. \"part numbers are in the third column; some line items wrap onto the next row\".")
     user_prompt: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored: the interactive assistant was removed.")
     opton_tier: Optional[StrictStr] = Field(default=None, description="Opton tier that reads the document. Default: standard.")
     sovereign: Optional[StrictBool] = Field(default=None, description="Require sovereign in-region execution, with no fallback outside the region.")
-    confidence_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Per-field calibrated confidence floor (0..1, default 0.8) below which the document verdict becomes needs_review.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["schema", "type_ref", "interaction_name", "max_pages", "force_ocr", "refresh_ocr", "use_vision", "grid_cell_pt", "raster_mode", "window_pages", "agentic_extraction", "extract_agent", "update_properties", "config", "hard_config", "hardness_threshold", "review_config", "review_threshold", "coverage_review_threshold", "force_review", "operator_instructions", "user_prompt", "opton_tier", "sovereign", "confidence_threshold"]
+    __properties: ClassVar[List[str]] = ["schema", "type_ref", "interaction_name", "max_pages", "force_ocr", "refresh_ocr", "use_vision", "grid_cell_pt", "raster_mode", "window_pages", "agentic_extraction", "extract_agent", "update_properties", "config", "hard_config", "hardness_threshold", "review_config", "review_threshold", "coverage_review_threshold", "force_review", "operator_instructions", "user_prompt", "opton_tier", "sovereign"]
 
     @field_validator('raster_mode')
     def raster_mode_validate_enum(cls, value):
@@ -163,8 +161,7 @@ class GroundedExtractionRequest(BaseModel):
             "operator_instructions": obj.get("operator_instructions"),
             "user_prompt": obj.get("user_prompt"),
             "opton_tier": obj.get("opton_tier"),
-            "sovereign": obj.get("sovereign"),
-            "confidence_threshold": obj.get("confidence_threshold")
+            "sovereign": obj.get("sovereign")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

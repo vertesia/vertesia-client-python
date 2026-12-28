@@ -31,8 +31,8 @@ class ContentTypeExtractionGroundingReviewPolicy(BaseModel):
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=None, description="Deprecated. Legacy review switch (ignored by Opton IDP, which verifies on its own).")
     config: Optional[InteractionExecutionConfiguration] = Field(default=None, description="Deprecated. Legacy review model configuration (ignored by Opton IDP).")
-    threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy hardness threshold (ignored by Opton IDP; use grounding.confidence_threshold).")
-    coverage_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy page citation coverage floor (ignored by Opton IDP; use grounding.confidence_threshold).")
+    threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy hardness threshold (ignored by Opton IDP).")
+    coverage_threshold: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Deprecated. Legacy page citation coverage floor (ignored by Opton IDP).")
     force: Optional[StrictBool] = Field(default=None, description="Deprecated. Run legacy review regardless of hardness.")
     __properties: ClassVar[List[str]] = ["enabled", "config", "threshold", "coverage_threshold", "force"]
 
