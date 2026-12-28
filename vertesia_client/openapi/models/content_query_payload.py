@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.content_query_payload_dsl import ContentQueryPayloadDsl
 from typing import Optional, Set
@@ -26,24 +26,13 @@ from pydantic_core import to_jsonable_python
 
 class ContentQueryPayload(BaseModel):
     """
-    Query the project content index. Provide `dsl` (recommended Elasticsearch Query DSL subset), or the deprecated `sql` or `esql` string. Exactly one of `dsl`, `sql`, or `esql` must be provided; an empty `sql` or `esql` counts as absent.
+    Query the project content index using Vertesia Elasticsearch Query DSL (`dsl`).
     """ # noqa: E501
-    sql: Optional[StrictStr] = Field(default=None, description="Deprecated. SQL query against the project index (`FROM content`). Prefer `dsl`.")
-    esql: Optional[StrictStr] = Field(default=None, description="Deprecated. ES|QL query against the project index (`FROM content`). Prefer `dsl`.")
-    dsl: Optional[ContentQueryPayloadDsl] = None
-    format: Optional[StrictStr] = Field(default=None, description="Deprecated and ignored by the server.")
+    dsl: ContentQueryPayloadDsl
     collection_id: Optional[StrictStr] = Field(default=None, description="Optional collection ID to restrict a DSL query to the collection members (static or dynamic).")
-    all_revisions: Optional[StrictBool] = Field(default=None, description="Include superseded document revisions across all query modes. Defaults to false (head revisions only).")
+    all_revisions: Optional[StrictBool] = Field(default=None, description="Include superseded document revisions. Defaults to false (head revisions only).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["sql", "esql", "dsl", "format", "collection_id", "all_revisions"]
-
-    @field_validator('format')
-    def format_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        return value
+    __properties: ClassVar[List[str]] = ["dsl", "collection_id", "all_revisions"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,10 +95,7 @@ class ContentQueryPayload(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "sql": obj.get("sql"),
-            "esql": obj.get("esql"),
             "dsl": ContentQueryPayloadDsl.from_dict(obj["dsl"]) if obj.get("dsl") is not None else None,
-            "format": obj.get("format"),
             "collection_id": obj.get("collection_id"),
             "all_revisions": obj.get("all_revisions")
         })

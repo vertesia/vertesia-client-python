@@ -457,7 +457,6 @@ __all__ = [
     "ContentQueryPayloadDsl",
     "ContentQueryPayloadDslSource",
     "ContentQueryResult",
-    "ContentQueryResultColumnsInner",
     "ContentQueryResultHitsInner",
     "ContentSource",
     "ContentSourceColumn",
@@ -2050,7 +2049,6 @@ from vertesia_client.openapi.models.content_query_payload import ContentQueryPay
 from vertesia_client.openapi.models.content_query_payload_dsl import ContentQueryPayloadDsl as ContentQueryPayloadDsl
 from vertesia_client.openapi.models.content_query_payload_dsl_source import ContentQueryPayloadDslSource as ContentQueryPayloadDslSource
 from vertesia_client.openapi.models.content_query_result import ContentQueryResult as ContentQueryResult
-from vertesia_client.openapi.models.content_query_result_columns_inner import ContentQueryResultColumnsInner as ContentQueryResultColumnsInner
 from vertesia_client.openapi.models.content_query_result_hits_inner import ContentQueryResultHitsInner as ContentQueryResultHitsInner
 from vertesia_client.openapi.models.content_source import ContentSource as ContentSource
 from vertesia_client.openapi.models.content_source_column import ContentSourceColumn as ContentSourceColumn

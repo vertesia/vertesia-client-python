@@ -56,9 +56,9 @@ class ContentQueryApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ContentQueryResult:
-        """Execute a SQL, ES|QL, or Elasticsearch DSL content query
+        """Execute an Elasticsearch DSL content query
 
-        Execute a query against the project's Elasticsearch index  Security filtering is automatically applied based on the authenticated user's principals. SQL and ES|QL may only read the project index (`FROM content`). For DSL, a filter clause is added.  **Required permissions:** `content:read`
+        Execute an Elasticsearch DSL query against the project's content index.  Security filtering is automatically applied based on the authenticated user's principals.  **Required permissions:** `content:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -129,9 +129,9 @@ class ContentQueryApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ContentQueryResult]:
-        """Execute a SQL, ES|QL, or Elasticsearch DSL content query
+        """Execute an Elasticsearch DSL content query
 
-        Execute a query against the project's Elasticsearch index  Security filtering is automatically applied based on the authenticated user's principals. SQL and ES|QL may only read the project index (`FROM content`). For DSL, a filter clause is added.  **Required permissions:** `content:read`
+        Execute an Elasticsearch DSL query against the project's content index.  Security filtering is automatically applied based on the authenticated user's principals.  **Required permissions:** `content:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -202,9 +202,9 @@ class ContentQueryApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Execute a SQL, ES|QL, or Elasticsearch DSL content query
+        """Execute an Elasticsearch DSL content query
 
-        Execute a query against the project's Elasticsearch index  Security filtering is automatically applied based on the authenticated user's principals. SQL and ES|QL may only read the project index (`FROM content`). For DSL, a filter clause is added.  **Required permissions:** `content:read`
+        Execute an Elasticsearch DSL query against the project's content index.  Security filtering is automatically applied based on the authenticated user's principals.  **Required permissions:** `content:read`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str

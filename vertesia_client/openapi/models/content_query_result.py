@@ -17,9 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from vertesia_client.openapi.models.content_query_result_columns_inner import ContentQueryResultColumnsInner
 from vertesia_client.openapi.models.content_query_result_hits_inner import ContentQueryResultHitsInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,16 +29,12 @@ class ContentQueryResult(BaseModel):
     ContentQueryResult
     """ # noqa: E501
     type: StrictStr
-    columns: Optional[List[ContentQueryResultColumnsInner]] = None
-    rows: Optional[List[List[Any]]] = None
     hits: Optional[List[ContentQueryResultHitsInner]] = None
     total: Optional[Union[StrictFloat, StrictInt]] = None
     aggregations: Optional[Dict[str, Any]] = None
-    cursor: Optional[StrictStr] = Field(default=None, description="Deprecated. No longer populated; check `truncated` instead.")
-    truncated: Optional[StrictBool] = Field(default=None, description="True when the backend truncated tabular results before returning (for example SQL fetch_size or ES|QL is_partial).")
     took: Optional[Union[StrictFloat, StrictInt]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "columns", "rows", "hits", "total", "aggregations", "cursor", "truncated", "took"]
+    __properties: ClassVar[List[str]] = ["type", "hits", "total", "aggregations", "took"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -87,12 +82,6 @@ class ContentQueryResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in columns (list)
-        _items = []
-        if self.columns:
-            for _item_columns in self.columns:
-                _items.append(_item_columns.to_dict() if _item_columns is not None else None)
-            _dict['columns'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in hits (list)
         _items = []
         if self.hits:
@@ -122,13 +111,9 @@ class ContentQueryResult(BaseModel):
 
         _obj = cls.model_validate({
             "type": obj.get("type"),
-            "columns": [ContentQueryResultColumnsInner.from_dict(_item) for _item in obj["columns"]] if obj.get("columns") is not None else None,
-            "rows": obj.get("rows"),
             "hits": [ContentQueryResultHitsInner.from_dict(_item) for _item in obj["hits"]] if obj.get("hits") is not None else None,
             "total": obj.get("total"),
             "aggregations": obj.get("aggregations"),
-            "cursor": obj.get("cursor"),
-            "truncated": obj.get("truncated"),
             "took": obj.get("took")
         })
         # store additional fields in additional_properties
