@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from vertesia_client.openapi.models.json_schema import JSONSchema
 from vertesia_client.openapi.models.task_field import TaskField
 from vertesia_client.openapi.models.user_channel import UserChannel
 from typing import Optional, Set
@@ -37,8 +38,9 @@ class RegisterPendingAskRequest(BaseModel):
     timeout_hours: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = Field(default=None, description="Hours before the question expires; more than 0. Defaults to 48.", alias="timeoutHours")
     user_channels: List[UserChannel] = Field(alias="userChannels")
     task_fields: Optional[List[TaskField]] = Field(default=None, alias="taskFields")
+    response_schema: Optional[JSONSchema] = Field(default=None, description="The form that describes the answer: a JSON Schema for one flat object, with the keywords of an MCP elicitation form. Each property is a string (`minLength`, `maxLength`, `format` of email, uri, date or date-time), a number or integer (`minimum`, `maximum`), a boolean, one choice (`enum`, or `oneOf` of `{const, title}`) or several (an array whose `items` have `enum` or `anyOf`, with `minItems` and `maxItems`). Any other keyword is refused.", alias="responseSchema")
     request_id: Optional[StrictStr] = Field(default=None, alias="requestId")
-    __properties: ClassVar[List[str]] = ["runId", "workflowId", "agentName", "questions", "timeoutHours", "userChannels", "taskFields", "requestId"]
+    __properties: ClassVar[List[str]] = ["runId", "workflowId", "agentName", "questions", "timeoutHours", "userChannels", "taskFields", "responseSchema", "requestId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,9 @@ class RegisterPendingAskRequest(BaseModel):
             for _item_task_fields in self.task_fields:
                 _items.append(_item_task_fields.to_dict() if _item_task_fields is not None else None)
             _dict['taskFields'] = _items
+        # override the default output from pydantic by calling `to_dict()` of response_schema
+        if self.response_schema:
+            _dict['responseSchema'] = self.response_schema.to_dict()
         return _dict
 
     @classmethod
@@ -110,6 +115,7 @@ class RegisterPendingAskRequest(BaseModel):
             "timeoutHours": obj.get("timeoutHours"),
             "userChannels": [UserChannel.from_dict(_item) for _item in obj["userChannels"]] if obj.get("userChannels") is not None else None,
             "taskFields": [TaskField.from_dict(_item) for _item in obj["taskFields"]] if obj.get("taskFields") is not None else None,
+            "responseSchema": JSONSchema.from_dict(obj["responseSchema"]) if obj.get("responseSchema") is not None else None,
             "requestId": obj.get("requestId")
         })
         return _obj

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,17 @@ class CompleteTaskPayload(BaseModel):
     CompleteTaskPayload
     """ # noqa: E501
     result: Optional[Dict[str, Any]]
+    action: Optional[StrictStr] = Field(default=None, description="For a task with a `response_schema`: `decline` tells the agent that the person refuses to answer, and `result` is then ignored. Defaults to `accept`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["result"]
+    __properties: ClassVar[List[str]] = ["result", "action"]
+
+    @field_validator('action')
+    def action_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,7 +103,8 @@ class CompleteTaskPayload(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "result": obj.get("result")
+            "result": obj.get("result"),
+            "action": obj.get("action")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

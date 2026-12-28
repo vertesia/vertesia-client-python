@@ -1210,6 +1210,7 @@ vertesia_client/openapi/models/resolved_interaction_execution_info.py
 vertesia_client/openapi/models/resolved_runtime_config.py
 vertesia_client/openapi/models/resource_ref.py
 vertesia_client/openapi/models/resource_visibility.py
+vertesia_client/openapi/models/response_action.py
 vertesia_client/openapi/models/restart_agent_run_payload.py
 vertesia_client/openapi/models/result_storage_options.py
 vertesia_client/openapi/models/retry_process_node_payload.py

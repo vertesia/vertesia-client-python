@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.pending_ask_delivery import PendingAskDelivery
+from vertesia_client.openapi.models.response_action import ResponseAction
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,9 +29,12 @@ class ResolvePendingAskRequest(BaseModel):
     """
     ResolvePendingAskRequest
     """ # noqa: E501
-    response: StrictStr
+    response: StrictStr = Field(description="The answer as text. With `content` or a declined question it can be empty: the server then writes the text itself.")
+    action: Optional[ResponseAction] = None
+    content: Optional[Dict[str, Any]] = Field(default=None, description="The answer as the response schema of the question describes it. Refused for a question without one.")
     delivery: Optional[PendingAskDelivery] = None
-    __properties: ClassVar[List[str]] = ["response", "delivery"]
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["response", "action", "content", "delivery"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -62,8 +66,10 @@ class ResolvePendingAskRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -71,6 +77,11 @@ class ResolvePendingAskRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
@@ -84,8 +95,15 @@ class ResolvePendingAskRequest(BaseModel):
 
         _obj = cls.model_validate({
             "response": obj.get("response"),
+            "action": obj.get("action"),
+            "content": obj.get("content"),
             "delivery": obj.get("delivery")
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

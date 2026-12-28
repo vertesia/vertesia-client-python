@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from vertesia_client.openapi.models.durable_task_status import DurableTaskStatus
+from vertesia_client.openapi.models.json_schema import JSONSchema
 from vertesia_client.openapi.models.task_field import TaskField
 from vertesia_client.openapi.models.task_source import TaskSource
 from typing import Optional, Set
@@ -40,6 +41,7 @@ class Task(BaseModel):
     status: DurableTaskStatus
     assignee: Optional[StrictStr] = None
     fields: List[TaskField]
+    response_schema: Optional[JSONSchema] = Field(default=None, description="The JSON Schema the result must match, for the question of an agent that described its answer. `fields` holds the closest field list, for clients that do not read it.")
     result: Optional[Dict[str, Any]] = None
     source: TaskSource
     due_at: Optional[datetime] = None
@@ -49,7 +51,7 @@ class Task(BaseModel):
     completed_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "account", "project", "title", "description", "status", "assignee", "fields", "result", "source", "due_at", "assignment_rev", "assigned_at", "created_at", "completed_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "account", "project", "title", "description", "status", "assignee", "fields", "response_schema", "result", "source", "due_at", "assignment_rev", "assigned_at", "created_at", "completed_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,6 +100,9 @@ class Task(BaseModel):
             for _item_fields in self.fields:
                 _items.append(_item_fields.to_dict() if _item_fields is not None else None)
             _dict['fields'] = _items
+        # override the default output from pydantic by calling `to_dict()` of response_schema
+        if self.response_schema:
+            _dict['response_schema'] = self.response_schema.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source
         if self.source:
             _dict['source'] = self.source.to_dict()
@@ -131,6 +136,7 @@ class Task(BaseModel):
             "status": obj.get("status"),
             "assignee": obj.get("assignee"),
             "fields": [TaskField.from_dict(_item) for _item in obj["fields"]] if obj.get("fields") is not None else None,
+            "response_schema": JSONSchema.from_dict(obj["response_schema"]) if obj.get("response_schema") is not None else None,
             "result": obj.get("result"),
             "source": TaskSource.from_dict(obj["source"]) if obj.get("source") is not None else None,
             "due_at": obj.get("due_at"),
