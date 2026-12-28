@@ -52,6 +52,7 @@ from vertesia_client.openapi.models.agent_event_delivery_target import AgentEven
 from vertesia_client.openapi.models.agent_message_details import AgentMessageDetails
 from vertesia_client.openapi.models.agent_message_details_files_inner import AgentMessageDetailsFilesInner
 from vertesia_client.openapi.models.agent_message_event import AgentMessageEvent
+from vertesia_client.openapi.models.agent_message_outcome import AgentMessageOutcome
 from vertesia_client.openapi.models.agent_message_type import AgentMessageType
 from vertesia_client.openapi.models.agent_project_configuration import AgentProjectConfiguration
 from vertesia_client.openapi.models.agent_resource_action import AgentResourceAction
@@ -84,6 +85,7 @@ from vertesia_client.openapi.models.agent_semantic_evaluator import AgentSemanti
 from vertesia_client.openapi.models.agent_task import AgentTask
 from vertesia_client.openapi.models.agent_task_error import AgentTaskError
 from vertesia_client.openapi.models.agent_token_request import AgentTokenRequest
+from vertesia_client.openapi.models.agent_token_usage import AgentTokenUsage
 from vertesia_client.openapi.models.agent_tool_approval_class import AgentToolApprovalClass
 from vertesia_client.openapi.models.agent_tool_approval_mode import AgentToolApprovalMode
 from vertesia_client.openapi.models.agent_tool_definition import AgentToolDefinition

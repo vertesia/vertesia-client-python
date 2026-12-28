@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.agent_message_details_files_inner import AgentMessageDetailsFilesInner
 from vertesia_client.openapi.models.agent_resource_reference import AgentResourceReference
+from vertesia_client.openapi.models.agent_token_usage import AgentTokenUsage
 from vertesia_client.openapi.models.answer_citation import AnswerCitation
 from vertesia_client.openapi.models.execution_token_usage import ExecutionTokenUsage
 from vertesia_client.openapi.models.plan_task import PlanTask
@@ -69,11 +70,17 @@ class PostAgentRunUpdateDetails(BaseModel):
     chunk_index: Optional[Union[StrictFloat, StrictInt]] = None
     is_final: Optional[StrictBool] = None
     is_discarded: Optional[StrictBool] = Field(default=None, description="True on the last chunk of an attempt that failed: drop every chunk received with this streaming_id.")
+    status_reason: Optional[StrictStr] = Field(default=None, description="Why the run posted this status, such as `user_stopped` or `awaiting_budget`.")
+    outcome: Optional[StrictStr] = Field(default=None, description="How the turn or the run ended; see `AgentMessageOutcome` for the known values.")
+    error_code: Optional[StrictStr] = Field(default=None, description="Why the turn or run failed. An open list; expect new values. Known: `rate_limit`, `timeout`, `sandbox_unavailable`, `provider_unavailable`, `provider_rejected`, `permission`, `not_found`, `validation`, `contract_rejection`, `context_too_long`, `output_limit`, `max_iterations`, `budget_exhausted`, `tool_loop`, `invalid_tools`, `tool_failure_budget`, `content_filter`, `agent_failure`, `tool_runtime`, `unknown`.")
+    error_message: Optional[StrictStr] = Field(default=None, description="A description of the failure that is safe to show to anyone. It never contains the raw cause, which `message`, `original_error` and `root_cause` may.")
+    retryable: Optional[StrictBool] = Field(default=None, description="Whether the same request, sent again unchanged, may succeed. Absent when it is not known.")
+    turn_usage: Optional[List[AgentTokenUsage]] = Field(default=None, description="Tokens used since the previous turn ended, one entry per provider and model. Work delegated to another workstream is reported there. `token_usage` is the last model call only.")
     optimistic: Optional[StrictBool] = Field(default=None, alias="_optimistic")
     message_id: Optional[StrictStr] = Field(default=None, alias="_messageId")
     delivery_status: Optional[StrictStr] = Field(default=None, alias="_deliveryStatus")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "_optimistic", "_messageId", "_deliveryStatus"]
+    __properties: ClassVar[List[str]] = ["event", "ack", "event_class", "tool", "tools", "tool_event", "streamed", "display_role", "activity_id", "activity_group_id", "batch_id", "tool_run_id", "tool_use_id", "tool_status", "tool_iteration", "message_to_human", "duration_ms", "observation", "token_usage", "checkpoint_at", "checkpoint_threshold", "workflow_run_id", "citations", "outputFiles", "files", "plan", "resources", "launch_tool_use_id", "resume_count", "deadline_ms", "reports_end", "streaming_id", "streaming_id_scope", "chunk_index", "is_final", "is_discarded", "status_reason", "outcome", "error_code", "error_message", "retryable", "turn_usage", "_optimistic", "_messageId", "_deliveryStatus"]
 
     @field_validator('tool_event')
     def tool_event_validate_enum(cls, value):
@@ -178,6 +185,12 @@ class PostAgentRunUpdateDetails(BaseModel):
             for _item_resources in self.resources:
                 _items.append(_item_resources.to_dict() if _item_resources is not None else None)
             _dict['resources'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in turn_usage (list)
+        _items = []
+        if self.turn_usage:
+            for _item_turn_usage in self.turn_usage:
+                _items.append(_item_turn_usage.to_dict() if _item_turn_usage is not None else None)
+            _dict['turn_usage'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -236,6 +249,12 @@ class PostAgentRunUpdateDetails(BaseModel):
             "chunk_index": obj.get("chunk_index"),
             "is_final": obj.get("is_final"),
             "is_discarded": obj.get("is_discarded"),
+            "status_reason": obj.get("status_reason"),
+            "outcome": obj.get("outcome"),
+            "error_code": obj.get("error_code"),
+            "error_message": obj.get("error_message"),
+            "retryable": obj.get("retryable"),
+            "turn_usage": [AgentTokenUsage.from_dict(_item) for _item in obj["turn_usage"]] if obj.get("turn_usage") is not None else None,
             "_optimistic": obj.get("_optimistic"),
             "_messageId": obj.get("_messageId"),
             "_deliveryStatus": obj.get("_deliveryStatus")
