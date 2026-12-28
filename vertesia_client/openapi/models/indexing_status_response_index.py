@@ -34,7 +34,9 @@ class IndexingStatusResponseIndex(BaseModel):
     created_at: Optional[StrictStr] = Field(description="When the current index was created")
     document_count: Union[StrictFloat, StrictInt] = Field(description="Number of documents in the index")
     size_bytes: Union[StrictFloat, StrictInt] = Field(description="Index size in bytes")
-    __properties: ClassVar[List[str]] = ["exists", "alias_name", "index_name", "version", "created_at", "document_count", "size_bytes"]
+    field_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of mapped fields currently defined in the index")
+    field_limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Configured Elasticsearch total_fields limit for the index")
+    __properties: ClassVar[List[str]] = ["exists", "alias_name", "index_name", "version", "created_at", "document_count", "size_bytes", "field_count", "field_limit"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,7 +100,9 @@ class IndexingStatusResponseIndex(BaseModel):
             "version": obj.get("version"),
             "created_at": obj.get("created_at"),
             "document_count": obj.get("document_count"),
-            "size_bytes": obj.get("size_bytes")
+            "size_bytes": obj.get("size_bytes"),
+            "field_count": obj.get("field_count"),
+            "field_limit": obj.get("field_limit")
         })
         return _obj
 
