@@ -4297,7 +4297,7 @@ class EnvironmentsApi:
     ) -> ExecutionEnvironment:
         """Update an environment
 
-        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned.  **Required permissions:** `environment:admin`
+        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned. Changing the provider or the endpoint URL of an environment that has an API key requires `apiKey` in the same request: the key to use, or an empty string to remove it. Changing only the region of an Amazon Bedrock, Amazon Bedrock Mantle or Vertex AI environment does not. The masked key returned in responses is not a key: sending it back leaves the stored key unchanged.  **Required permissions:** `environment:admin`
 
         :param env_id: (required)
         :type env_id: str
@@ -4374,7 +4374,7 @@ class EnvironmentsApi:
     ) -> ApiResponse[ExecutionEnvironment]:
         """Update an environment
 
-        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned.  **Required permissions:** `environment:admin`
+        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned. Changing the provider or the endpoint URL of an environment that has an API key requires `apiKey` in the same request: the key to use, or an empty string to remove it. Changing only the region of an Amazon Bedrock, Amazon Bedrock Mantle or Vertex AI environment does not. The masked key returned in responses is not a key: sending it back leaves the stored key unchanged.  **Required permissions:** `environment:admin`
 
         :param env_id: (required)
         :type env_id: str
@@ -4451,7 +4451,7 @@ class EnvironmentsApi:
     ) -> RESTResponseType:
         """Update an environment
 
-        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned.  **Required permissions:** `environment:admin`
+        Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned. Changing the provider or the endpoint URL of an environment that has an API key requires `apiKey` in the same request: the key to use, or an empty string to remove it. Changing only the region of an Amazon Bedrock, Amazon Bedrock Mantle or Vertex AI environment does not. The masked key returned in responses is not a key: sending it back leaves the stored key unchanged.  **Required permissions:** `environment:admin`
 
         :param env_id: (required)
         :type env_id: str

@@ -60019,7 +60019,7 @@
           "Environments"
         ],
         "summary": "Update an environment",
-        "description": "Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned.\n\n**Required permissions:** `environment:admin`",
+        "description": "Updates mutable environment fields such as provider configuration, endpoint URL, enabled models, and API key metadata. Raw API keys are stored in the encrypted secret store and are not returned. Changing the provider or the endpoint URL of an environment that has an API key requires `apiKey` in the same request: the key to use, or an empty string to remove it. Changing only the region of an Amazon Bedrock, Amazon Bedrock Mantle or Vertex AI environment does not. The masked key returned in responses is not a key: sending it back leaves the stored key unchanged.\n\n**Required permissions:** `environment:admin`",
         "security": [
           {
             "bearerAuth": []
