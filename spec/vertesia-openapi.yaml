@@ -16247,7 +16247,7 @@ components:
             account. Cycles and ABAC roles are not allowed. Changes to a base
             role apply to newly minted tokens.
         permissions:
-          maxItems: 50
+          maxItems: 57
           type: array
           items:
             $ref: "#/components/schemas/Permission"
@@ -29539,6 +29539,13 @@ components:
         - agent_run:read
         - task:read
         - task:manage
+        - records:propose
+        - records:manage
+        - records:classify
+        - records:dispose
+        - records:purge
+        - records:export
+        - hold:manage
         - iam:impersonate
         - studio:access
     PermissionArray:
@@ -38634,7 +38641,7 @@ components:
             account. Cycles and ABAC roles are not allowed. Changes to a base
             role apply to newly minted tokens.
         permissions:
-          maxItems: 50
+          maxItems: 57
           type: array
           items:
             $ref: "#/components/schemas/Permission"

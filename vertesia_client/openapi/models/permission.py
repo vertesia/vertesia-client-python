@@ -74,6 +74,13 @@ class Permission(str, Enum):
     AGENT_RUN_COLON_READ = 'agent_run:read'
     TASK_COLON_READ = 'task:read'
     TASK_COLON_MANAGE = 'task:manage'
+    RECORDS_COLON_PROPOSE = 'records:propose'
+    RECORDS_COLON_MANAGE = 'records:manage'
+    RECORDS_COLON_CLASSIFY = 'records:classify'
+    RECORDS_COLON_DISPOSE = 'records:dispose'
+    RECORDS_COLON_PURGE = 'records:purge'
+    RECORDS_COLON_EXPORT = 'records:export'
+    HOLD_COLON_MANAGE = 'hold:manage'
     IAM_COLON_IMPERSONATE = 'iam:impersonate'
     STUDIO_COLON_ACCESS = 'studio:access'
 
