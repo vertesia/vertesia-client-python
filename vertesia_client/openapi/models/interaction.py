@@ -58,7 +58,7 @@ class Interaction(BaseModel):
     output_modality: Optional[Modalities] = Field(default=None, description="Deprecated: This is deprecated. Use CompletionResult.type information instead.")
     status: InteractionStatus
     parent: Optional[StrictStr] = None
-    visibility: InteractionVisibility
+    visibility: InteractionVisibility = Field(description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     version: Union[StrictFloat, StrictInt]
     test_data: Optional[Dict[str, Any]] = None
     interaction_schema: Optional[InteractionResultSchema] = None

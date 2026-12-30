@@ -39,7 +39,7 @@ class InteractionUpdatePayload(BaseModel):
     InteractionUpdatePayload
     """ # noqa: E501
     expected_edit_revision: Optional[Annotated[int, Field(strict=True)]] = Field(default=None, description="Edit revision returned by the last read. Stale revisions are rejected with HTTP 409. Omit for legacy last-write-wins behavior.")
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     test_data: Optional[Dict[str, Any]] = None
     interaction_schema: Optional[InteractionResultSchema] = None
     cache_policy: Optional[CachePolicy] = None

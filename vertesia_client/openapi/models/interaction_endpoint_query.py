@@ -33,7 +33,7 @@ class InteractionEndpointQuery(BaseModel):
     limit: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = None
     offset: Optional[Union[Annotated[float, Field(strict=True)], Annotated[int, Field(strict=True)]]] = None
     status: Optional[InteractionStatus] = None
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     version: Optional[Union[StrictFloat, StrictInt]] = None
     tags: Optional[List[StrictStr]] = None
     includes: Optional[List[StrictStr]] = Field(default=None, description="Filter by interaction endpoint name to include only the specified endpoints * If both includes and excludes are specified then only the includes filter will be used.")

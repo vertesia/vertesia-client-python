@@ -56,7 +56,7 @@ class InteractionCreatePayload(BaseModel):
     store_media_results: Optional[StrictBool] = None
     restriction: Optional[RunDataStorageLevel] = None
     output_modality: Optional[Modalities] = Field(default=None, description="Deprecated: This is deprecated. Use CompletionResult.type information instead.")
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     tags: Optional[List[StrictStr]] = None
     __properties: ClassVar[List[str]] = ["status", "test_data", "interaction_schema", "cache_policy", "prompts", "last_published_at", "name", "description", "agent_runner_options", "result_schema", "environment", "model", "model_options", "inference_profile", "store_media_results", "restriction", "output_modality", "visibility", "tags"]
 

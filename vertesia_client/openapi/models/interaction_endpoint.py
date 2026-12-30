@@ -37,7 +37,7 @@ class InteractionEndpoint(BaseModel):
     endpoint: StrictStr
     description: Optional[StrictStr] = None
     status: InteractionStatus
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     version: Union[StrictFloat, StrictInt]
     tags: List[StrictStr]
     agent_runner_options: Optional[AgentRunnerOptions] = None

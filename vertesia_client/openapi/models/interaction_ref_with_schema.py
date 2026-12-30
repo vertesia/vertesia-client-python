@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from vertesia_client.openapi.models.agent_runner_options import AgentRunnerOptions
 from vertesia_client.openapi.models.interaction_status import InteractionStatus
@@ -40,7 +40,7 @@ class InteractionRefWithSchema(BaseModel):
     model: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     status: InteractionStatus
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     version: Union[StrictFloat, StrictInt]
     tags: List[StrictStr]
     agent_runner_options: Optional[AgentRunnerOptions] = None

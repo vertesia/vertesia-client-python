@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from vertesia_client.openapi.models.interaction_visibility import InteractionVisibility
 from typing import Optional, Set
@@ -28,7 +28,7 @@ class InteractionPublishPayload(BaseModel):
     """
     InteractionPublishPayload
     """ # noqa: E501
-    visibility: Optional[InteractionVisibility] = None
+    visibility: Optional[InteractionVisibility] = Field(default=None, description="Deprecated: Interaction visibility is deprecated; all interactions are private to their project.")
     tags: Optional[List[StrictStr]] = None
     __properties: ClassVar[List[str]] = ["visibility", "tags"]
 
