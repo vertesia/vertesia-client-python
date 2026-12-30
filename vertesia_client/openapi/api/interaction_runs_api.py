@@ -1980,7 +1980,7 @@ class InteractionRunsApi:
     ) -> ExecutionRunRef:
         """Update a run
 
-        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution.  **Required permissions:** `run:write`
+        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution. The environment, interaction, prompt and result schema of the execution are not changed: they are accepted and ignored.  **Required permissions:** `run:write`
 
         :param run_id: (required)
         :type run_id: str
@@ -2057,7 +2057,7 @@ class InteractionRunsApi:
     ) -> ApiResponse[ExecutionRunRef]:
         """Update a run
 
-        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution.  **Required permissions:** `run:write`
+        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution. The environment, interaction, prompt and result schema of the execution are not changed: they are accepted and ignored.  **Required permissions:** `run:write`
 
         :param run_id: (required)
         :type run_id: str
@@ -2134,7 +2134,7 @@ class InteractionRunsApi:
     ) -> RESTResponseType:
         """Update a run
 
-        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution.  **Required permissions:** `run:write`
+        Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution. The environment, interaction, prompt and result schema of the execution are not changed: they are accepted and ignored.  **Required permissions:** `run:write`
 
         :param run_id: (required)
         :type run_id: str

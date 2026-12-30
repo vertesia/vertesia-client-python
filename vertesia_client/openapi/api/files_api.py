@@ -1263,7 +1263,7 @@ class FilesApi:
     ) -> DeleteFileResult:
         """Delete a file or file prefix
 
-        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
+        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes. Deleting the files of a document requires `content:delete` on that document, except for a single file made by processing.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
 
         :param path: (required)
         :type path: str
@@ -1340,7 +1340,7 @@ class FilesApi:
     ) -> ApiResponse[DeleteFileResult]:
         """Delete a file or file prefix
 
-        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
+        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes. Deleting the files of a document requires `content:delete` on that document, except for a single file made by processing.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
 
         :param path: (required)
         :type path: str
@@ -1417,7 +1417,7 @@ class FilesApi:
     ) -> RESTResponseType:
         """Delete a file or file prefix
 
-        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
+        Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes. Deleting the files of a document requires `content:delete` on that document, except for a single file made by processing.  **Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`
 
         :param path: (required)
         :type path: str

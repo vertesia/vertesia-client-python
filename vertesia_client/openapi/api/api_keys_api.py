@@ -923,7 +923,7 @@ class APIKeysApi:
     ) -> AuthTokenResponse:
         """Get an API key token
 
-        Returns a generated auth token derived from a retrievable API key value.  **Required permissions:** `api_key:secret_read`
+        Returns a generated auth token derived from a retrievable API key value. The caller must be allowed to grant the project roles and the security attributes of the key.  **Required permissions:** `api_key:secret_read`
 
         :param key_id: (required)
         :type key_id: str
@@ -996,7 +996,7 @@ class APIKeysApi:
     ) -> ApiResponse[AuthTokenResponse]:
         """Get an API key token
 
-        Returns a generated auth token derived from a retrievable API key value.  **Required permissions:** `api_key:secret_read`
+        Returns a generated auth token derived from a retrievable API key value. The caller must be allowed to grant the project roles and the security attributes of the key.  **Required permissions:** `api_key:secret_read`
 
         :param key_id: (required)
         :type key_id: str
@@ -1069,7 +1069,7 @@ class APIKeysApi:
     ) -> RESTResponseType:
         """Get an API key token
 
-        Returns a generated auth token derived from a retrievable API key value.  **Required permissions:** `api_key:secret_read`
+        Returns a generated auth token derived from a retrievable API key value. The caller must be allowed to grant the project roles and the security attributes of the key.  **Required permissions:** `api_key:secret_read`
 
         :param key_id: (required)
         :type key_id: str

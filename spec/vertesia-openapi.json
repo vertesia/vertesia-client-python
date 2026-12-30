@@ -64173,7 +64173,7 @@
           "Interactions"
         ],
         "summary": "Fork an interaction",
-        "description": "Creates a draft copy of an interaction, optionally for another accessible project and with prompt templates forked alongside it. Without `newName`, a fork into another project keeps the source name; otherwise, or when that endpoint is taken, it gets the first of `<name> (fork)`, `<name> (fork 2)`, ... whose endpoint is free in the target project. A copy keeps its environment and model when the target project can use that environment. Otherwise it keeps the model in another environment of the target project that enables it, or takes the target project's default model: its agent default for an agent, then its base default. A copy into another project gets the environment, model and options of its source's inference profile, because profiles belong to their project.\n\n**Required permissions:** `interaction:write`",
+        "description": "Creates a draft copy of an interaction, optionally in another project where the caller can also write interactions, and with prompt templates forked alongside it. Without `newName`, a fork into another project keeps the source name; otherwise, or when that endpoint is taken, it gets the first of `<name> (fork)`, `<name> (fork 2)`, ... whose endpoint is free in the target project. A copy keeps its environment and model when the target project can use that environment. Otherwise it keeps the model in another environment of the target project that enables it, or takes the target project's default model: its agent default for an agent, then its base default. A copy into another project gets the environment, model and options of its source's inference profile, because profiles belong to their project.\n\n**Required permissions:** `interaction:write`",
         "security": [
           {
             "bearerAuth": []
@@ -65325,7 +65325,7 @@
           "Prompt Templates"
         ],
         "summary": "Fork a prompt",
-        "description": "Creates a draft copy of a prompt template, optionally in another accessible project.\n\n**Required permissions:** `interaction:write`",
+        "description": "Creates a draft copy of a prompt template, optionally in another project where the caller can also write interactions.\n\n**Required permissions:** `interaction:write`",
         "security": [
           {
             "bearerAuth": []
@@ -66265,7 +66265,7 @@
           "Interaction Runs"
         ],
         "summary": "Update a run",
-        "description": "Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution.\n\n**Required permissions:** `run:write`",
+        "description": "Updates mutable fields on an execution run. Use this for run metadata or status updates rather than starting or resuming execution. The environment, interaction, prompt and result schema of the execution are not changed: they are accepted and ignored.\n\n**Required permissions:** `run:write`",
         "security": [
           {
             "bearerAuth": []
@@ -68975,7 +68975,7 @@
           "API Keys"
         ],
         "summary": "Get an API key token",
-        "description": "Returns a generated auth token derived from a retrievable API key value.\n\n**Required permissions:** `api_key:secret_read`",
+        "description": "Returns a generated auth token derived from a retrievable API key value. The caller must be allowed to grant the project roles and the security attributes of the key.\n\n**Required permissions:** `api_key:secret_read`",
         "security": [
           {
             "bearerAuth": []
@@ -107714,7 +107714,7 @@
           "Files"
         ],
         "summary": "Delete a file or file prefix",
-        "description": "Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes.\n\n**Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`",
+        "description": "Deletes a single file or, with `prefix=true`, all files under the provided relative project path prefix. The path must contain at least one `/`, so a top-level object cannot be deleted; it may be sent percent-encoded (`cache%2Fthumb.png`) or with literal slashes. Deleting the files of a document requires `content:delete` on that document, except for a single file made by processing.\n\n**Required permissions:** Any of `content:write`, `content:delete`, `content:superadmin`",
         "security": [
           {
             "bearerAuth": []

@@ -946,7 +946,7 @@ class PromptTemplatesApi:
     ) -> PromptTemplate:
         """Fork a prompt
 
-        Creates a draft copy of a prompt template, optionally in another accessible project.  **Required permissions:** `interaction:write`
+        Creates a draft copy of a prompt template, optionally in another project where the caller can also write interactions.  **Required permissions:** `interaction:write`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1023,7 +1023,7 @@ class PromptTemplatesApi:
     ) -> ApiResponse[PromptTemplate]:
         """Fork a prompt
 
-        Creates a draft copy of a prompt template, optionally in another accessible project.  **Required permissions:** `interaction:write`
+        Creates a draft copy of a prompt template, optionally in another project where the caller can also write interactions.  **Required permissions:** `interaction:write`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1100,7 +1100,7 @@ class PromptTemplatesApi:
     ) -> RESTResponseType:
         """Fork a prompt
 
-        Creates a draft copy of a prompt template, optionally in another accessible project.  **Required permissions:** `interaction:write`
+        Creates a draft copy of a prompt template, optionally in another project where the caller can also write interactions.  **Required permissions:** `interaction:write`
 
         :param pt_id: (required)
         :type pt_id: str
