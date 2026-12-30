@@ -51401,18 +51401,20 @@ paths:
         - Interaction Runs
       summary: Stream a run
       description: >-
-        Opens a Server-Sent Events stream for an existing run. The stream is
-        authenticated with the `access_token` query parameter and emits
+        Starts a run that was created to be streamed, and follows it with
+        Server-Sent Events. A run that has already begun answers 400. The stream
+        is authenticated with the `access_token` query parameter and emits
         execution chunks and completion events as the run progresses. No
         x-api-version header is required because native EventSource cannot send
         custom headers.
 
 
-        **Required permissions:** `run:read`
+        **Required permissions:** `run:read`, and `interaction:execute`
       security:
         - bearerAuth: []
         - OAuth2:
             - run:read
+            - interaction:execute
       parameters:
         - name: runId
           in: path
@@ -51467,6 +51469,9 @@ paths:
             console.log(events);
       x-vertesia-permissions:
         - run:read
+      x-vertesia-permission-groups:
+        - - run:read
+        - - interaction:execute
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/runs.ts
         className: InteractionRunResource

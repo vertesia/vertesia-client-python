@@ -1709,7 +1709,7 @@ class InteractionRunsApi:
     ) -> str:
         """Stream a run
 
-        Opens a Server-Sent Events stream for an existing run. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`
+        Starts a run that was created to be streamed, and follows it with Server-Sent Events. A run that has already begun answers 400. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`, and `interaction:execute`
 
         :param run_id: (required)
         :type run_id: str
@@ -1778,7 +1778,7 @@ class InteractionRunsApi:
     ) -> ApiResponse[str]:
         """Stream a run
 
-        Opens a Server-Sent Events stream for an existing run. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`
+        Starts a run that was created to be streamed, and follows it with Server-Sent Events. A run that has already begun answers 400. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`, and `interaction:execute`
 
         :param run_id: (required)
         :type run_id: str
@@ -1847,7 +1847,7 @@ class InteractionRunsApi:
     ) -> RESTResponseType:
         """Stream a run
 
-        Opens a Server-Sent Events stream for an existing run. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`
+        Starts a run that was created to be streamed, and follows it with Server-Sent Events. A run that has already begun answers 400. The stream is authenticated with the `access_token` query parameter and emits execution chunks and completion events as the run progresses. No x-api-version header is required because native EventSource cannot send custom headers.  **Required permissions:** `run:read`, and `interaction:execute`
 
         :param run_id: (required)
         :type run_id: str
