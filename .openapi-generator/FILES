@@ -43,6 +43,7 @@ vertesia_client/openapi/api/quota_api.py
 vertesia_client/openapi/api/remote_mcp_connections_api.py
 vertesia_client/openapi/api/rendering_api.py
 vertesia_client/openapi/api/roles_api.py
+vertesia_client/openapi/api/schedules_api.py
 vertesia_client/openapi/api/secrets_api.py
 vertesia_client/openapi/api/share_point_onboarding_api.py
 vertesia_client/openapi/api/tasks_api.py
@@ -1234,6 +1235,11 @@ vertesia_client/openapi/models/run_source_types.py
 vertesia_client/openapi/models/run_type.py
 vertesia_client/openapi/models/s3_content_source.py
 vertesia_client/openapi/models/s3_multipart_upload_session.py
+vertesia_client/openapi/models/schedule_list_item.py
+vertesia_client/openapi/models/schedule_run_as.py
+vertesia_client/openapi/models/schedule_run_as_creator.py
+vertesia_client/openapi/models/schedule_run_as_user.py
+vertesia_client/openapi/models/schedule_target.py
 vertesia_client/openapi/models/schema_ref.py
 vertesia_client/openapi/models/score_aggregation_types.py
 vertesia_client/openapi/models/search_agent_runs_response.py

@@ -34334,6 +34334,116 @@ components:
         - part_size
         - upload_id
       additionalProperties: false
+    ScheduleListItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        target:
+          $ref: "#/components/schemas/ScheduleTarget"
+          description: What the schedule starts. Absent on older agent schedules.
+        interaction:
+          type: string
+          description: Interaction ID or endpoint name of an agent schedule.
+        interaction_name:
+          type: string
+          description: Interaction name, for display.
+        process:
+          type: string
+          description: Process definition ID of a process schedule.
+        process_name:
+          type: string
+          description: Current name of the process. Absent when it was deleted, or is not
+            a stored process.
+        run_type:
+          $ref: "#/components/schemas/ProcessRunType"
+        cron_expression:
+          type: string
+        timezone:
+          type: string
+          description: Time zone of the cron expression. UTC when absent.
+        enabled:
+          type: boolean
+          description: False when the schedule is paused.
+        temporal_schedule_id:
+          type: string
+        owner:
+          type: string
+        run_as:
+          $ref: "#/components/schemas/ScheduleRunAs"
+        delegation_grant_id:
+          type: string
+        delegation_expires_at:
+          anyOf:
+            - type: string
+            - type: "null"
+        created_by:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        last_run_at:
+          format: date-time
+          type: string
+          description: Time of the latest run.
+        next_run_at:
+          format: date-time
+          type: string
+          description: Time of the next planned run.
+      required:
+        - id
+        - name
+        - cron_expression
+        - enabled
+        - created_by
+        - updated_at
+      description: Summary of a schedule, as listed.
+    ScheduleListItemArray:
+      type: array
+      items:
+        $ref: "#/components/schemas/ScheduleListItem"
+    ScheduleRunAs:
+      oneOf:
+        - $ref: "#/components/schemas/ScheduleRunAsCreator"
+        - $ref: "#/components/schemas/ScheduleRunAsUser"
+      discriminator:
+        propertyName: mode
+        mapping:
+          creator: "#/components/schemas/ScheduleRunAsCreator"
+          user: "#/components/schemas/ScheduleRunAsUser"
+      type: object
+      required:
+        - mode
+      description: "Who the runs of a schedule act as: its creator, or a named user."
+    ScheduleRunAsCreator:
+      type: object
+      properties:
+        mode:
+          type: string
+          const: creator
+      required:
+        - mode
+    ScheduleRunAsUser:
+      type: object
+      properties:
+        mode:
+          type: string
+          const: user
+        user_id:
+          type: string
+      required:
+        - mode
+        - user_id
+    ScheduleTarget:
+      type: string
+      enum:
+        - agent
+        - process
+      description: What a schedule starts.
     SchemaRef:
       type: object
       properties:
@@ -77738,6 +77848,125 @@ paths:
         description: Required Vertesia API version header. Use `20260803` for the
           current stable API shape.
         x-vertesia-global-header: true
+  /schedules:
+    get:
+      operationId: ListSchedules
+      tags:
+        - Schedules
+      summary: List schedules
+      description: "Lists the schedules of the project, latest updated first. Callers
+        without the `workflow:admin` permission only see the schedules that run
+        as them. Filters combine: a schedule must match all of them."
+      security:
+        - bearerAuth: []
+        - OAuth2: []
+      parameters:
+        - name: name
+          in: query
+          required: false
+          schema:
+            type: string
+            description: Only schedules whose name contains this text, ignoring case.
+          description: Only schedules whose name contains this text, ignoring case.
+        - name: runs
+          in: query
+          required: false
+          schema:
+            type: string
+            description: "Only schedules whose agent or process matches: its name or ID
+              contains this text, ignoring case."
+          description: "Only schedules whose agent or process matches: its name or ID
+            contains this text, ignoring case."
+        - name: target
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - agent
+              - process
+            description: Only schedules that start an agent, or only those that start a
+              process.
+          description: Only schedules that start an agent, or only those that start a
+            process.
+          style: form
+        - name: enabled
+          in: query
+          required: false
+          schema:
+            type: boolean
+            description: True for active schedules only, false for paused ones only.
+          description: True for active schedules only, false for paused ones only.
+        - name: interaction
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+            description: Only schedules that run one of these interactions, by the exact ID
+              or endpoint name.
+          description: Only schedules that run one of these interactions, by the exact ID
+            or endpoint name.
+          style: form
+          explode: true
+        - name: process
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+            description: Only schedules that run one of these process definitions, by exact
+              ID.
+          description: Only schedules that run one of these process definitions, by exact
+            ID.
+          style: form
+          explode: true
+      responses:
+        "200":
+          description: Matching schedules.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScheduleListItemArray"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions: []
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/schedules.ts
+        className: SchedulesResource
+        methodName: list
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
   /content-sources:
     get:
       operationId: ListContentSources
@@ -87050,6 +87279,9 @@ tags:
   - name: Processes
     description: Process endpoints manage versioned process definitions, revisions,
       publishing, rollback, and isolated process test suites and test runs.
+  - name: Schedules
+    description: Schedule endpoints list the recurring schedules that start agents
+      and processes.
   - name: Tasks
     description: Task endpoints manage durable human tasks used by process runs and
       agent asks.
@@ -87134,6 +87366,7 @@ x-tagGroups:
   - name: Workflow
     tags:
       - Processes
+      - Schedules
       - Tasks
       - Workflow Definitions
       - Workflow Rules

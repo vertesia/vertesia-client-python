@@ -60,6 +60,7 @@ __all__ = [
     "RemoteMCPConnectionsApi",
     "RenderingApi",
     "RolesApi",
+    "SchedulesApi",
     "SecretsApi",
     "SharePointOnboardingApi",
     "TasksApi",
@@ -1256,6 +1257,11 @@ __all__ = [
     "RunType",
     "S3ContentSource",
     "S3MultipartUploadSession",
+    "ScheduleListItem",
+    "ScheduleRunAs",
+    "ScheduleRunAsCreator",
+    "ScheduleRunAsUser",
+    "ScheduleTarget",
     "SchemaRef",
     "ScoreAggregationTypes",
     "SearchAgentRunsResponse",
@@ -1649,6 +1655,7 @@ from vertesia_client.openapi.api.quota_api import QuotaApi as QuotaApi
 from vertesia_client.openapi.api.remote_mcp_connections_api import RemoteMCPConnectionsApi as RemoteMCPConnectionsApi
 from vertesia_client.openapi.api.rendering_api import RenderingApi as RenderingApi
 from vertesia_client.openapi.api.roles_api import RolesApi as RolesApi
+from vertesia_client.openapi.api.schedules_api import SchedulesApi as SchedulesApi
 from vertesia_client.openapi.api.secrets_api import SecretsApi as SecretsApi
 from vertesia_client.openapi.api.share_point_onboarding_api import SharePointOnboardingApi as SharePointOnboardingApi
 from vertesia_client.openapi.api.tasks_api import TasksApi as TasksApi
@@ -2849,6 +2856,11 @@ from vertesia_client.openapi.models.run_source_types import RunSourceTypes as Ru
 from vertesia_client.openapi.models.run_type import RunType as RunType
 from vertesia_client.openapi.models.s3_content_source import S3ContentSource as S3ContentSource
 from vertesia_client.openapi.models.s3_multipart_upload_session import S3MultipartUploadSession as S3MultipartUploadSession
+from vertesia_client.openapi.models.schedule_list_item import ScheduleListItem as ScheduleListItem
+from vertesia_client.openapi.models.schedule_run_as import ScheduleRunAs as ScheduleRunAs
+from vertesia_client.openapi.models.schedule_run_as_creator import ScheduleRunAsCreator as ScheduleRunAsCreator
+from vertesia_client.openapi.models.schedule_run_as_user import ScheduleRunAsUser as ScheduleRunAsUser
+from vertesia_client.openapi.models.schedule_target import ScheduleTarget as ScheduleTarget
 from vertesia_client.openapi.models.schema_ref import SchemaRef as SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes as ScoreAggregationTypes
 from vertesia_client.openapi.models.search_agent_runs_response import SearchAgentRunsResponse as SearchAgentRunsResponse

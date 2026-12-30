@@ -1188,6 +1188,11 @@ from vertesia_client.openapi.models.run_source_types import RunSourceTypes
 from vertesia_client.openapi.models.run_type import RunType
 from vertesia_client.openapi.models.s3_content_source import S3ContentSource
 from vertesia_client.openapi.models.s3_multipart_upload_session import S3MultipartUploadSession
+from vertesia_client.openapi.models.schedule_list_item import ScheduleListItem
+from vertesia_client.openapi.models.schedule_run_as import ScheduleRunAs
+from vertesia_client.openapi.models.schedule_run_as_creator import ScheduleRunAsCreator
+from vertesia_client.openapi.models.schedule_run_as_user import ScheduleRunAsUser
+from vertesia_client.openapi.models.schedule_target import ScheduleTarget
 from vertesia_client.openapi.models.schema_ref import SchemaRef
 from vertesia_client.openapi.models.score_aggregation_types import ScoreAggregationTypes
 from vertesia_client.openapi.models.search_agent_runs_response import SearchAgentRunsResponse

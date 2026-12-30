@@ -43,6 +43,7 @@ from vertesia_client.openapi.api.quota_api import QuotaApi
 from vertesia_client.openapi.api.remote_mcp_connections_api import RemoteMCPConnectionsApi
 from vertesia_client.openapi.api.rendering_api import RenderingApi
 from vertesia_client.openapi.api.roles_api import RolesApi
+from vertesia_client.openapi.api.schedules_api import SchedulesApi
 from vertesia_client.openapi.api.secrets_api import SecretsApi
 from vertesia_client.openapi.api.share_point_onboarding_api import SharePointOnboardingApi
 from vertesia_client.openapi.api.tasks_api import TasksApi
