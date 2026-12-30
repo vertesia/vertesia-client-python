@@ -50042,6 +50042,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PromptTemplate"
+        "400":
+          description: The parent is not a prompt of the project.
         "500":
           description: Internal server error.
           content:
@@ -50231,6 +50233,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PromptTemplate"
+        "400":
+          description: The parent is not a prompt of the project.
         "409":
           description: The prompt was changed after the caller read it.
         "500":

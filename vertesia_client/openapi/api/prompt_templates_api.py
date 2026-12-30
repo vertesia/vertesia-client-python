@@ -402,6 +402,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -475,6 +476,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -548,6 +550,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -3131,6 +3134,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -3209,6 +3213,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
@@ -3287,6 +3292,7 @@ class PromptTemplatesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PromptTemplate",
+            '400': None,
             '409': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
