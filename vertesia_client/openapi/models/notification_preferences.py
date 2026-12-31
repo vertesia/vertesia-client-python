@@ -28,7 +28,7 @@ class NotificationPreferences(BaseModel):
     """
     The user’s notification preferences in the project. Unset channels are on.
     """ # noqa: E501
-    categories: Dict[str, NotificationChannelPreferences] = Field(description="Per-category inbox preferences for `actions`, `failures`, `results`, and `billing`.")
+    categories: Dict[str, NotificationChannelPreferences] = Field(description="Per-category inbox preferences for `actions`, `failures`, `results`, `billing`, and `comments`.")
     kinds: Dict[str, NotificationChannelPreferences] = Field(description="Per kind, an override of its category. Today only `agent.turn_finished` is offered.")
     budget_alerts_enabled: Optional[StrictBool] = Field(default=None, description="Master switch for inference budget alerts in the inbox and by email. Omit when updating to keep the saved choice.")
     __properties: ClassVar[List[str]] = ["categories", "kinds", "budget_alerts_enabled"]

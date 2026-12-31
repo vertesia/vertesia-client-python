@@ -33,6 +33,8 @@ class NotificationKind(str, Enum):
     TASK_DOT_ASSIGNED = 'task.assigned'
     INTAKE_DOT_FINISHED = 'intake.finished'
     INFERENCE_BUDGET_DOT_EXCEEDED = 'inference_budget.exceeded'
+    ANNOTATION_DOT_MENTIONED = 'annotation.mentioned'
+    ANNOTATION_DOT_REPLIED = 'annotation.replied'
 
     @classmethod
     def _missing_(cls, value: object) -> Self:

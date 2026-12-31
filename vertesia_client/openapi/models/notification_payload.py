@@ -32,7 +32,8 @@ class NotificationPayload(BaseModel):
     status: Optional[StrictStr] = Field(default=None, description="Outcome of the item, for example `completed` or `failed`.")
     agent_name: Optional[StrictStr] = None
     object_name: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["title", "body", "status", "agent_name", "object_name"]
+    actor_name: Optional[StrictStr] = Field(default=None, description="Name of the `actor` of the notification.")
+    __properties: ClassVar[List[str]] = ["title", "body", "status", "agent_name", "object_name", "actor_name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,7 +90,8 @@ class NotificationPayload(BaseModel):
             "body": obj.get("body"),
             "status": obj.get("status"),
             "agent_name": obj.get("agent_name"),
-            "object_name": obj.get("object_name")
+            "object_name": obj.get("object_name"),
+            "actor_name": obj.get("actor_name")
         })
         return _obj
 
