@@ -49757,11 +49757,14 @@ paths:
         selected interaction.
 
 
-        **Required permissions:** `interaction:read`
+        **Required permissions:** Any of `interaction:execute`,
+        `interaction:write`
       security:
         - bearerAuth: []
         - OAuth2:
-            - interaction:read
+            - interaction:execute
+        - OAuth2:
+            - interaction:write
       parameters:
         - name: interactionId
           in: path
@@ -49796,7 +49799,8 @@ paths:
                 status: 400
                 message: Request validation failed.
       x-vertesia-permissions:
-        - interaction:read
+        - interaction:execute
+        - interaction:write
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/interactions.ts
         className: InteractionResource
@@ -50171,11 +50175,16 @@ paths:
       tags:
         - Prompt Templates
       summary: Retrieve a prompt
-      description: Retrieves a prompt template by ID, including content, role, content
+      description: >-
+        Retrieves a prompt template by ID, including content, role, content
         type, status, and version metadata.
+
+
+        **Required permissions:** `interaction:read`
       security:
         - bearerAuth: []
-        - OAuth2: []
+        - OAuth2:
+            - interaction:read
       parameters:
         - name: ptId
           in: path
@@ -50209,7 +50218,8 @@ paths:
                 error: Bad Request
                 status: 400
                 message: Request validation failed.
-      x-vertesia-permissions: []
+      x-vertesia-permissions:
+        - interaction:read
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/prompts.ts
         className: PromptTemplateResource
@@ -50560,10 +50570,14 @@ paths:
       tags:
         - Prompt Templates
       summary: List prompt forks
-      description: Lists draft prompt templates forked from the selected prompt template.
+      description: |-
+        Lists draft prompt templates forked from the selected prompt template.
+
+        **Required permissions:** `interaction:read`
       security:
         - bearerAuth: []
-        - OAuth2: []
+        - OAuth2:
+            - interaction:read
       parameters:
         - name: ptId
           in: path
@@ -50597,7 +50611,8 @@ paths:
                 error: Bad Request
                 status: 400
                 message: Request validation failed.
-      x-vertesia-permissions: []
+      x-vertesia-permissions:
+        - interaction:read
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/prompts.ts
         className: PromptTemplateResource

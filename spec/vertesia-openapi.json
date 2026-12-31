@@ -64291,14 +64291,19 @@
           "Interactions"
         ],
         "summary": "Generate interaction test data",
-        "description": "Uses a system interaction to generate synthetic input data for the selected interaction.\n\n**Required permissions:** `interaction:read`",
+        "description": "Uses a system interaction to generate synthetic input data for the selected interaction.\n\n**Required permissions:** Any of `interaction:execute`, `interaction:write`",
         "security": [
           {
             "bearerAuth": []
           },
           {
             "OAuth2": [
-              "interaction:read"
+              "interaction:execute"
+            ]
+          },
+          {
+            "OAuth2": [
+              "interaction:write"
             ]
           }
         ],
@@ -64355,7 +64360,8 @@
           }
         },
         "x-vertesia-permissions": [
-          "interaction:read"
+          "interaction:execute",
+          "interaction:write"
         ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/interactions.ts",
@@ -64882,13 +64888,15 @@
           "Prompt Templates"
         ],
         "summary": "Retrieve a prompt",
-        "description": "Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.",
+        "description": "Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.\n\n**Required permissions:** `interaction:read`",
         "security": [
           {
             "bearerAuth": []
           },
           {
-            "OAuth2": []
+            "OAuth2": [
+              "interaction:read"
+            ]
           }
         ],
         "parameters": [
@@ -64943,7 +64951,9 @@
             }
           }
         },
-        "x-vertesia-permissions": [],
+        "x-vertesia-permissions": [
+          "interaction:read"
+        ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/prompts.ts",
           "className": "PromptTemplateResource",
@@ -65443,13 +65453,15 @@
           "Prompt Templates"
         ],
         "summary": "List prompt forks",
-        "description": "Lists draft prompt templates forked from the selected prompt template.",
+        "description": "Lists draft prompt templates forked from the selected prompt template.\n\n**Required permissions:** `interaction:read`",
         "security": [
           {
             "bearerAuth": []
           },
           {
-            "OAuth2": []
+            "OAuth2": [
+              "interaction:read"
+            ]
           }
         ],
         "parameters": [
@@ -65504,7 +65516,9 @@
             }
           }
         },
-        "x-vertesia-permissions": [],
+        "x-vertesia-permissions": [
+          "interaction:read"
+        ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/prompts.ts",
           "className": "PromptTemplateResource",

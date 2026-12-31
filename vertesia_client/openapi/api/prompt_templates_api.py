@@ -1259,7 +1259,7 @@ class PromptTemplatesApi:
     ) -> PromptTemplate:
         """Retrieve a prompt
 
-        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.
+        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1332,7 +1332,7 @@ class PromptTemplatesApi:
     ) -> ApiResponse[PromptTemplate]:
         """Retrieve a prompt
 
-        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.
+        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1405,7 +1405,7 @@ class PromptTemplatesApi:
     ) -> RESTResponseType:
         """Retrieve a prompt
 
-        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.
+        Retrieves a prompt template by ID, including content, role, content type, status, and version metadata.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1542,7 +1542,7 @@ class PromptTemplatesApi:
     ) -> List[PromptTemplateRef]:
         """List prompt forks
 
-        Lists draft prompt templates forked from the selected prompt template.
+        Lists draft prompt templates forked from the selected prompt template.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1615,7 +1615,7 @@ class PromptTemplatesApi:
     ) -> ApiResponse[List[PromptTemplateRef]]:
         """List prompt forks
 
-        Lists draft prompt templates forked from the selected prompt template.
+        Lists draft prompt templates forked from the selected prompt template.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str
@@ -1688,7 +1688,7 @@ class PromptTemplatesApi:
     ) -> RESTResponseType:
         """List prompt forks
 
-        Lists draft prompt templates forked from the selected prompt template.
+        Lists draft prompt templates forked from the selected prompt template.  **Required permissions:** `interaction:read`
 
         :param pt_id: (required)
         :type pt_id: str

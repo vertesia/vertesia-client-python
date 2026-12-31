@@ -3188,7 +3188,7 @@ class InteractionsApi:
     ) -> List[object]:
         """Generate interaction test data
 
-        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** `interaction:read`
+        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** Any of `interaction:execute`, `interaction:write`
 
         :param interaction_id: (required)
         :type interaction_id: str
@@ -3265,7 +3265,7 @@ class InteractionsApi:
     ) -> ApiResponse[List[object]]:
         """Generate interaction test data
 
-        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** `interaction:read`
+        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** Any of `interaction:execute`, `interaction:write`
 
         :param interaction_id: (required)
         :type interaction_id: str
@@ -3342,7 +3342,7 @@ class InteractionsApi:
     ) -> RESTResponseType:
         """Generate interaction test data
 
-        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** `interaction:read`
+        Uses a system interaction to generate synthetic input data for the selected interaction.  **Required permissions:** Any of `interaction:execute`, `interaction:write`
 
         :param interaction_id: (required)
         :type interaction_id: str
