@@ -659,7 +659,7 @@ class TasksApi:
     ) -> Task:
         """Create a task
 
-        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another.
+        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another, when the caller may read it or names its run. The caller also needs access to the run that the request names, when that run has a record.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -699,6 +699,7 @@ class TasksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Task",
             '201': "Task",
+            '422': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -733,7 +734,7 @@ class TasksApi:
     ) -> ApiResponse[Task]:
         """Create a task
 
-        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another.
+        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another, when the caller may read it or names its run. The caller also needs access to the run that the request names, when that run has a record.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -773,6 +774,7 @@ class TasksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Task",
             '201': "Task",
+            '422': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }
@@ -807,7 +809,7 @@ class TasksApi:
     ) -> RESTResponseType:
         """Create a task
 
-        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another.
+        Creates a durable human task for a process or agent run. Callers must have `workflow:run` or `task:manage`. A `source.request_key` makes the call idempotent: when a task with that key already exists in the project it is returned with status 200 instead of creating another, when the caller may read it or names its run. The caller also needs access to the run that the request names, when that run has a record.
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -847,6 +849,7 @@ class TasksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Task",
             '201': "Task",
+            '422': None,
             '500': "ErrorResponse",
             '4XX': "ErrorResponse",
         }

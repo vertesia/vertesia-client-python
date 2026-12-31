@@ -72557,7 +72557,9 @@ paths:
       description: "Creates a durable human task for a process or agent run. Callers
         must have `workflow:run` or `task:manage`. A `source.request_key` makes
         the call idempotent: when a task with that key already exists in the
-        project it is returned with status 200 instead of creating another."
+        project it is returned with status 200 instead of creating another, when
+        the caller may read it or names its run. The caller also needs access to
+        the run that the request names, when that run has a record."
       security:
         - bearerAuth: []
         - OAuth2: []
@@ -72575,6 +72577,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Task"
+        "422":
+          description: The `source.request_key` belongs to the task of another run, which
+            the caller cannot read.
         "500":
           description: Internal server error.
           content:
