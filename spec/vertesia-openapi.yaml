@@ -43612,10 +43612,14 @@ paths:
       tags:
         - Projects
       summary: Retrieve a project
-      description: Retrieves a project by ID.
+      description: |-
+        Retrieves a project by ID.
+
+        **Required permissions:** `account:member`
       security:
         - bearerAuth: []
-        - OAuth2: []
+        - OAuth2:
+            - account:member
       parameters:
         - name: projectId
           in: path
@@ -43649,7 +43653,8 @@ paths:
                 error: Bad Request
                 status: 400
                 message: Request validation failed.
-      x-vertesia-permissions: []
+      x-vertesia-permissions:
+        - account:member
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/projects/index.ts
         className: ProjectResource
@@ -46808,11 +46813,16 @@ paths:
       tags:
         - Environments
       summary: Retrieve an environment
-      description: Retrieves an execution environment by ID. API keys are masked and
-        never returned in raw form.
+      description: >-
+        Retrieves an execution environment by ID. API keys are masked and never
+        returned in raw form.
+
+
+        **Required permissions:** `account:member`
       security:
         - bearerAuth: []
-        - OAuth2: []
+        - OAuth2:
+            - account:member
       parameters:
         - name: envId
           in: path
@@ -46846,7 +46856,8 @@ paths:
                 error: Bad Request
                 status: 400
                 message: Request validation failed.
-      x-vertesia-permissions: []
+      x-vertesia-permissions:
+        - account:member
       x-vertesia-source:
         file: ../../apps/studio-server/src/api/environments.ts
         className: EnvironmentResource

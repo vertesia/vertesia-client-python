@@ -656,7 +656,7 @@ class ProjectsApi:
     ) -> Project:
         """Retrieve a project
 
-        Retrieves a project by ID.
+        Retrieves a project by ID.  **Required permissions:** `account:member`
 
         :param project_id: (required)
         :type project_id: str
@@ -729,7 +729,7 @@ class ProjectsApi:
     ) -> ApiResponse[Project]:
         """Retrieve a project
 
-        Retrieves a project by ID.
+        Retrieves a project by ID.  **Required permissions:** `account:member`
 
         :param project_id: (required)
         :type project_id: str
@@ -802,7 +802,7 @@ class ProjectsApi:
     ) -> RESTResponseType:
         """Retrieve a project
 
-        Retrieves a project by ID.
+        Retrieves a project by ID.  **Required permissions:** `account:member`
 
         :param project_id: (required)
         :type project_id: str

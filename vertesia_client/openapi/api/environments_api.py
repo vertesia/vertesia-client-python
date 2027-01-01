@@ -1571,7 +1571,7 @@ class EnvironmentsApi:
     ) -> ExecutionEnvironment:
         """Retrieve an environment
 
-        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.
+        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.  **Required permissions:** `account:member`
 
         :param env_id: (required)
         :type env_id: str
@@ -1644,7 +1644,7 @@ class EnvironmentsApi:
     ) -> ApiResponse[ExecutionEnvironment]:
         """Retrieve an environment
 
-        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.
+        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.  **Required permissions:** `account:member`
 
         :param env_id: (required)
         :type env_id: str
@@ -1717,7 +1717,7 @@ class EnvironmentsApi:
     ) -> RESTResponseType:
         """Retrieve an environment
 
-        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.
+        Retrieves an execution environment by ID. API keys are masked and never returned in raw form.  **Required permissions:** `account:member`
 
         :param env_id: (required)
         :type env_id: str

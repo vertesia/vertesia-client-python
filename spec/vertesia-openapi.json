@@ -55386,13 +55386,15 @@
           "Projects"
         ],
         "summary": "Retrieve a project",
-        "description": "Retrieves a project by ID.",
+        "description": "Retrieves a project by ID.\n\n**Required permissions:** `account:member`",
         "security": [
           {
             "bearerAuth": []
           },
           {
-            "OAuth2": []
+            "OAuth2": [
+              "account:member"
+            ]
           }
         ],
         "parameters": [
@@ -55447,7 +55449,9 @@
             }
           }
         },
-        "x-vertesia-permissions": [],
+        "x-vertesia-permissions": [
+          "account:member"
+        ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/projects/index.ts",
           "className": "ProjectResource",
@@ -60148,13 +60152,15 @@
           "Environments"
         ],
         "summary": "Retrieve an environment",
-        "description": "Retrieves an execution environment by ID. API keys are masked and never returned in raw form.",
+        "description": "Retrieves an execution environment by ID. API keys are masked and never returned in raw form.\n\n**Required permissions:** `account:member`",
         "security": [
           {
             "bearerAuth": []
           },
           {
-            "OAuth2": []
+            "OAuth2": [
+              "account:member"
+            ]
           }
         ],
         "parameters": [
@@ -60209,7 +60215,9 @@
             }
           }
         },
-        "x-vertesia-permissions": [],
+        "x-vertesia-permissions": [
+          "account:member"
+        ],
         "x-vertesia-source": {
           "file": "../../apps/studio-server/src/api/environments.ts",
           "className": "EnvironmentResource",
