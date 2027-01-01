@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class NotificationCategory(str, Enum):
     """
-    Preference group of a notification: `actions` need the user (questions, approvals, tasks), `failures` report failed runs or intakes, `results` report successful ones, `billing` reports budget alerts, and `comments` report comments on documents that mention the user or answer them.
+    Preference group of a notification: `actions` need the user (questions, approvals, tasks), `failures` report failed runs or intakes, `results` report successful ones, `billing` reports budget alerts, and `comments` report comments on documents that mention the user, answer them or are assigned to them.
     """
 
     """
