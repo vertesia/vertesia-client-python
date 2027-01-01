@@ -94113,14 +94113,15 @@
           "Commands"
         ],
         "summary": "Start indexing drift analysis",
-        "description": "Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.\n\n**Required permissions:** `content:admin`",
+        "description": "Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.\n\n**Required permissions:** `content:admin`, and `project:settings_write`",
         "security": [
           {
             "bearerAuth": []
           },
           {
             "OAuth2": [
-              "content:admin"
+              "content:admin",
+              "project:settings_write"
             ]
           }
         ],
@@ -94170,6 +94171,14 @@
         "x-vertesia-permissions": [
           "content:admin"
         ],
+        "x-vertesia-permission-groups": [
+          [
+            "content:admin"
+          ],
+          [
+            "project:settings_write"
+          ]
+        ],
         "x-vertesia-source": {
           "file": "../../apps/zeno-server/src/api/commands/elasticsearch.ts",
           "className": "ElasticsearchResource",
@@ -94199,14 +94208,15 @@
           "Commands"
         ],
         "summary": "Get indexing drift analysis status",
-        "description": "Returns the latest drift-analysis workflow state, including progress or final results for the current project.\n\n**Required permissions:** `content:admin`",
+        "description": "Returns the latest drift-analysis workflow state, including progress or final results for the current project.\n\n**Required permissions:** `content:admin`, and `project:settings_write`",
         "security": [
           {
             "bearerAuth": []
           },
           {
             "OAuth2": [
-              "content:admin"
+              "content:admin",
+              "project:settings_write"
             ]
           }
         ],
@@ -94255,6 +94265,14 @@
         },
         "x-vertesia-permissions": [
           "content:admin"
+        ],
+        "x-vertesia-permission-groups": [
+          [
+            "content:admin"
+          ],
+          [
+            "project:settings_write"
+          ]
         ],
         "x-vertesia-source": {
           "file": "../../apps/zeno-server/src/api/commands/elasticsearch.ts",

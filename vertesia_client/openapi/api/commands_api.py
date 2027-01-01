@@ -2028,7 +2028,7 @@ class CommandsApi:
     ) -> DriftAnalysisStatusResponse:
         """Get indexing drift analysis status
 
-        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`
+        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -2097,7 +2097,7 @@ class CommandsApi:
     ) -> ApiResponse[DriftAnalysisStatusResponse]:
         """Get indexing drift analysis status
 
-        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`
+        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -2166,7 +2166,7 @@ class CommandsApi:
     ) -> RESTResponseType:
         """Get indexing drift analysis status
 
-        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`
+        Returns the latest drift-analysis workflow state, including progress or final results for the current project.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -3758,7 +3758,7 @@ class CommandsApi:
     ) -> DriftAnalysisStatusResponse:
         """Start indexing drift analysis
 
-        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`
+        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -3827,7 +3827,7 @@ class CommandsApi:
     ) -> ApiResponse[DriftAnalysisStatusResponse]:
         """Start indexing drift analysis
 
-        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`
+        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str
@@ -3896,7 +3896,7 @@ class CommandsApi:
     ) -> RESTResponseType:
         """Start indexing drift analysis
 
-        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`
+        Starts a workflow that compares MongoDB content objects with Elasticsearch documents to detect missing or stale indexed content.  **Required permissions:** `content:admin`, and `project:settings_write`
 
         :param x_api_version: Required Vertesia API version header. Use `20260803` for the current stable API shape. (required)
         :type x_api_version: str

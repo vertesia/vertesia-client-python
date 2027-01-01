@@ -70886,11 +70886,12 @@ paths:
         Elasticsearch documents to detect missing or stale indexed content.
 
 
-        **Required permissions:** `content:admin`
+        **Required permissions:** `content:admin`, and `project:settings_write`
       security:
         - bearerAuth: []
         - OAuth2:
             - content:admin
+            - project:settings_write
       parameters: []
       responses:
         "200":
@@ -70921,6 +70922,9 @@ paths:
                 message: Request validation failed.
       x-vertesia-permissions:
         - content:admin
+      x-vertesia-permission-groups:
+        - - content:admin
+        - - project:settings_write
       x-vertesia-source:
         file: ../../apps/zeno-server/src/api/commands/elasticsearch.ts
         className: ElasticsearchResource
@@ -70948,11 +70952,12 @@ paths:
         final results for the current project.
 
 
-        **Required permissions:** `content:admin`
+        **Required permissions:** `content:admin`, and `project:settings_write`
       security:
         - bearerAuth: []
         - OAuth2:
             - content:admin
+            - project:settings_write
       parameters: []
       responses:
         "200":
@@ -70983,6 +70988,9 @@ paths:
                 message: Request validation failed.
       x-vertesia-permissions:
         - content:admin
+      x-vertesia-permission-groups:
+        - - content:admin
+        - - project:settings_write
       x-vertesia-source:
         file: ../../apps/zeno-server/src/api/commands/elasticsearch.ts
         className: ElasticsearchResource
