@@ -79,6 +79,12 @@ components:
             agent_run:read: ""
             task:read: ""
             task:manage: ""
+            records:propose: ""
+            records:manage: ""
+            records:classify: ""
+            records:dispose: ""
+            records:export: ""
+            hold:manage: ""
   schemas:
     A2AAgentCardSummary:
       type: object
@@ -6234,6 +6240,19 @@ components:
       required:
         - rpc_url
         - rpc_tenant
+      additionalProperties: false
+    ApproveRecordBatchPayload:
+      type: object
+      properties:
+        content_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        outside_files:
+          type: boolean
+          description: Destroys the `outside_files` of the batch too, unless another
+            document uses them. Otherwise the certificate lists them as kept.
+      required:
+        - content_hash
       additionalProperties: false
     ApproveSharePointLibraryPayload:
       anyOf:
@@ -13555,6 +13574,37 @@ components:
         - source
         - dest
       additionalProperties: false
+    CorrectRecordPayload:
+      type: object
+      properties:
+        version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        series_code:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+        series_version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: "The one the person saw: the latest one, or the one the record
+            already has."
+        start_date:
+          type: string
+          pattern: ^[12]\d{3}-\d{2}-\d{2}$
+          format: date
+        note:
+          type: string
+          maxLength: 1000
+          pattern: \S
+          description: "Why: a correction can shorten how long it is kept."
+      required:
+        - version
+        - series_code
+        - series_version
+        - note
+      additionalProperties: false
     CostAnalyticsQuery:
       type: object
       properties:
@@ -18331,6 +18381,53 @@ components:
       type: array
       items:
         $ref: "#/components/schemas/DataTableSummary"
+    DecideRecordProposalsPayload:
+      type: object
+      properties:
+        items:
+          minItems: 1
+          maxItems: 100
+          type: array
+          items:
+            type: object
+            properties:
+              proposal_id:
+                type: string
+                pattern: ^[a-fA-F0-9]{24}$
+              content_hash:
+                type: string
+                pattern: ^[a-f0-9]{64}$
+            required:
+              - proposal_id
+              - content_hash
+            additionalProperties: false
+        approve:
+          type: boolean
+          description: "False: the document is not a record."
+        correction:
+          type: object
+          properties:
+            series_code:
+              type: string
+              pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+            series_version:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+              description: The one the person saw. It must be the latest.
+            start_date:
+              type: string
+              pattern: ^[12]\d{3}-\d{2}-\d{2}$
+              format: date
+          required:
+            - series_code
+            - series_version
+          additionalProperties: false
+          description: Replaces what was proposed. Only when approving.
+      required:
+        - items
+        - approve
+      additionalProperties: false
     DelegationGrant:
       type: object
       properties:
@@ -18869,6 +18966,81 @@ components:
       enum:
         - markdown
         - grounded_extraction
+    DocumentRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        state:
+          type: string
+          enum:
+            - declaring
+            - active
+            - due
+            - approved
+            - destroying
+            - destroyed
+          description: "`declaring`: locked, but a file has no protected copy yet."
+        reasons:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum:
+                  - series
+                  - manual
+              series:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  version:
+                    type: integer
+                    minimum: -9007199254740991
+                    maximum: 9007199254740991
+                  title:
+                    type: string
+                  trigger:
+                    type: string
+                  period:
+                    type: string
+                required:
+                  - code
+                  - version
+                  - title
+                  - trigger
+                additionalProperties: false
+                description: The version of the series that applies to this record.
+              start_date:
+                type: string
+                pattern: ^[12]\d{3}-\d{2}-\d{2}$
+                format: date
+                description: The day the period of the series starts from.
+              note:
+                type: string
+              ends_at:
+                type: string
+                format: date-time
+                description: Absent while no end is known.
+            required:
+              - type
+            additionalProperties: false
+        due_at:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Raised by each change. Send it back to change the record.
+      required:
+        - id
+        - state
+        - reasons
+        - version
+      additionalProperties: false
     DriftAnalysisProgress:
       type: object
       properties:
@@ -18962,6 +19134,42 @@ components:
         - workflow_id
         - workflow_run_id
         - status
+      additionalProperties: false
+    DueRecordPage:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            type: object
+            properties:
+              document:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  type:
+                    type: string
+                required:
+                  - id
+                  - name
+                additionalProperties: false
+              series_code:
+                type: string
+              due_at:
+                type: string
+                format: date-time
+            required:
+              - document
+            additionalProperties: false
+          description: Only the documents that the caller may read, the earliest due first.
+        next:
+          type: string
+          description: Absent on the last page.
+      required:
+        - records
       additionalProperties: false
     DurableTaskStatus:
       type: string
@@ -25470,6 +25678,28 @@ components:
         - type
         - value
       additionalProperties: false
+    KeepRecordPayload:
+      type: object
+      properties:
+        version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        note:
+          type: string
+          maxLength: 1000
+          pattern: \S
+          description: Why the document is kept longer.
+        until:
+          type: string
+          pattern: ^[12]\d{3}-\d{2}-\d{2}$
+          format: date
+          description: The last day it is kept for this reason. It must be in the future.
+      required:
+        - version
+        - note
+        - until
+      additionalProperties: false
     KnownAuditAction:
       type: string
       enum:
@@ -26031,6 +26261,241 @@ components:
       enum:
         - docx
         - pdf
+    Matter:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        owner:
+          type: string
+          description: Principal ref of the person who opened it.
+        filter:
+          type: object
+          additionalProperties: true
+        filter_applied_at:
+          type: string
+          format: date-time
+          description: When the filter last ran over all documents. Absent until it did
+            once.
+        status:
+          type: string
+          enum:
+            - open
+            - released
+            - closed
+        opened_at:
+          type: string
+          format: date-time
+        released_at:
+          type: string
+          format: date-time
+        wait_ends_at:
+          type: string
+          format: date-time
+          description: Until then a released matter holds its documents.
+      required:
+        - id
+        - name
+        - owner
+        - status
+        - opened_at
+      additionalProperties: false
+    MatterDetails:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        owner:
+          type: string
+          description: Principal ref of the person who opened it.
+        filter:
+          type: object
+          additionalProperties: true
+        filter_applied_at:
+          type: string
+          format: date-time
+          description: When the filter last ran over all documents. Absent until it did
+            once.
+        status:
+          type: string
+          enum:
+            - open
+            - released
+            - closed
+        opened_at:
+          type: string
+          format: date-time
+        released_at:
+          type: string
+          format: date-time
+        wait_ends_at:
+          type: string
+          format: date-time
+          description: Until then a released matter holds its documents.
+        documents:
+          $ref: "#/components/schemas/MatterDocumentCounts"
+      required:
+        - id
+        - name
+        - owner
+        - status
+        - opened_at
+        - documents
+      additionalProperties: false
+    MatterDocument:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        added_by:
+          type: string
+          enum:
+            - filter
+            - person
+            - agent
+        added_at:
+          type: string
+          format: date-time
+        wait_ends_at:
+          type: string
+          format: date-time
+          description: Set when the document was taken out of the matter, which holds it
+            until then.
+      required:
+        - id
+        - name
+        - added_by
+        - added_at
+      additionalProperties: false
+    MatterDocumentCounts:
+      type: object
+      properties:
+        total:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        protected:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Every file has its protected copy.
+        incomplete:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Cannot be changed, but a file has no protected copy yet, or its
+            original was altered.
+        outside:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: The file is not in the storage of the project, so only the document
+            itself is protected.
+      required:
+        - total
+        - protected
+        - incomplete
+        - outside
+      additionalProperties: false
+      description: Documents that the matter holds, each counted in one group.
+    MatterDocumentIdsPayload:
+      type: object
+      properties:
+        document_ids:
+          minItems: 1
+          maxItems: 1000
+          type: array
+          items:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      required:
+        - document_ids
+      additionalProperties: false
+    MatterDocumentPage:
+      type: object
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/MatterDocument"
+          description: Only the documents that the caller may read.
+        next:
+          type: string
+          description: Absent on the last page.
+      required:
+        - documents
+      additionalProperties: false
+    MatterDocumentsChange:
+      type: object
+      properties:
+        done:
+          type: array
+          items:
+            type: string
+        failed:
+          type: array
+          items:
+            type: string
+          description: Not a document that the caller may read, or not in the matter.
+      required:
+        - done
+        - failed
+      additionalProperties: false
+    MatterExport:
+      type: object
+      properties:
+        id:
+          type: string
+        created_by:
+          type: string
+          description: Principal ref of the person who made it.
+        created_at:
+          type: string
+          format: date-time
+        revisions:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+        files:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Originals and texts. A file that revisions share counts once.
+        missing:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Revisions with an original or a text that has no protected copy.
+        withheld:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Revisions that the matter held and that the person who made the
+            export may not read.
+      required:
+        - id
+        - created_by
+        - created_at
+        - revisions
+        - files
+        - missing
+        - withheld
+      additionalProperties: false
+      description: The list of files that each download of the export has.
+    MatterExportList:
+      type: array
+      items:
+        $ref: "#/components/schemas/MatterExport"
+    MatterList:
+      type: array
+      items:
+        $ref: "#/components/schemas/Matter"
     McpApiKeyCredential:
       type: object
       properties:
@@ -29104,6 +29569,27 @@ components:
           const: openai-transcription
         language:
           type: string
+      additionalProperties: false
+    OpenMatterPayload:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        filter:
+          type: object
+          additionalProperties: true
+          description: MongoDB query on documents. The matter holds every match, those the
+            caller may not read included.
+        idempotency_key:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: Repeating a request of the project with the same key returns the
+            matter it opened. The same key with other input is refused with 422.
+      required:
+        - name
       additionalProperties: false
     OpenRouterTextOptions:
       type: object
@@ -32510,6 +32996,39 @@ components:
       type: object
       additionalProperties:
         $ref: "#/components/schemas/PropertyConditionValue"
+    ProposeRecordPayload:
+      type: object
+      properties:
+        document_id:
+          type: string
+          pattern: ^[a-fA-F0-9]{24}$
+        series_code:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+        start_date:
+          type: string
+          pattern: ^[12]\d{3}-\d{2}-\d{2}$
+          format: date
+          description: The day that starts the retention period. Leave it out when the
+            document does not say.
+        quotes:
+          maxItems: 20
+          type: array
+          items:
+            $ref: "#/components/schemas/RecordQuote"
+        model:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: The model that made the proposal.
+        prompt_version:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+        - document_id
+        - series_code
+      additionalProperties: false
     PublishProcessDefinitionPayload:
       type: object
       properties:
@@ -32866,6 +33385,312 @@ components:
         - high
         - xhigh
         - max
+    RecordBatch:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+            - review
+            - waiting
+            - running
+            - done
+            - cancelled
+          description: "`waiting`: approved. The destruction starts at `starts_at`.
+            `running`: it has started, and nobody can stop it. `done`: every
+            record left in the batch is destroyed."
+        records:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: A record that is held, kept longer or corrected leaves the batch,
+            also after the approval.
+        created_at:
+          type: string
+          format: date-time
+        approved_by:
+          type: string
+          description: Principal ref.
+        approved_at:
+          type: string
+          format: date-time
+        starts_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - status
+        - records
+        - created_at
+      additionalProperties: false
+    RecordBatchCertificate:
+      type: object
+      properties:
+        batch_id:
+          type: string
+        test:
+          type: boolean
+          description: "It proves nothing: the project uses the test mode."
+        status:
+          type: string
+          enum:
+            - running
+            - done
+        approved_by:
+          type: string
+          description: Principal ref.
+        approved_at:
+          type: string
+          format: date-time
+        remaining:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Records of the batch that are not destroyed yet, or not checked for
+            the last time.
+        checked:
+          type: array
+          items:
+            type: string
+          description: What was removed for each record, and checked twice.
+        not_checked:
+          type: string
+        records:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              document_id:
+                type: string
+              title:
+                type: string
+              revisions:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+              series:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  version:
+                    type: integer
+                    minimum: -9007199254740991
+                    maximum: 9007199254740991
+                required:
+                  - code
+                  - version
+                additionalProperties: false
+              due_at:
+                type: string
+                format: date-time
+              started_at:
+                type: string
+                format: date-time
+              destroyed_at:
+                type: string
+                format: date-time
+                description: When the last check found nothing.
+              files:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    sha256:
+                      type: string
+                  required:
+                    - name
+                  additionalProperties: false
+                description: The originals that were destroyed.
+              kept:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    reason:
+                      type: string
+                      enum:
+                        - used
+                        - not_included
+                        - outside_storage
+                      description: "`used`: by another document. `not_included`: in the approval.
+                        `outside_storage`: not in the storage of the project."
+                  required:
+                    - name
+                    - reason
+                  additionalProperties: false
+            required:
+              - id
+              - document_id
+              - revisions
+              - started_at
+              - destroyed_at
+              - files
+              - kept
+            additionalProperties: false
+      required:
+        - batch_id
+        - test
+        - status
+        - approved_by
+        - approved_at
+        - remaining
+        - checked
+        - not_checked
+        - records
+      additionalProperties: false
+    RecordBatchDetails:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+            - review
+            - waiting
+            - running
+            - done
+            - cancelled
+          description: "`waiting`: approved. The destruction starts at `starts_at`.
+            `running`: it has started, and nobody can stop it. `done`: every
+            record left in the batch is destroyed."
+        records:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: A record that is held, kept longer or corrected leaves the batch,
+            also after the approval.
+        created_at:
+          type: string
+          format: date-time
+        approved_by:
+          type: string
+          description: Principal ref.
+        approved_at:
+          type: string
+          format: date-time
+        starts_at:
+          type: string
+          format: date-time
+        series:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+              count:
+                type: integer
+                minimum: -9007199254740991
+                maximum: 9007199254740991
+            required:
+              - code
+              - count
+            additionalProperties: false
+          description: Of the records whose document the caller may read.
+        excluded:
+          type: object
+          properties:
+            unreadable:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+              description: The caller may not read the document.
+            own:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+              description: The caller proposed or changed the record.
+            files:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+              description: A file has no protected copy, or changed since.
+          required:
+            - unreadable
+            - own
+            - files
+          additionalProperties: false
+          description: The records that the caller cannot approve. They go to another batch.
+        outside_files:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Files of the records that are in the storage of the project, but
+            not in the folder of their document. The approval tells whether they
+            are destroyed too.
+        content_hash:
+          type: string
+          description: Identifies the records as they are now, and those that the caller
+            can approve. Send it to approve.
+      required:
+        - id
+        - status
+        - records
+        - created_at
+        - series
+        - excluded
+        - outside_files
+        - content_hash
+      additionalProperties: false
+    RecordBatchList:
+      type: array
+      items:
+        $ref: "#/components/schemas/RecordBatch"
+    RecordBatchPage:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              document:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  type:
+                    type: string
+                required:
+                  - id
+                  - name
+                additionalProperties: false
+              series_code:
+                type: string
+              due_at:
+                type: string
+                format: date-time
+              obstacle:
+                type: string
+                enum:
+                  - own
+                  - files
+                description: Why the caller cannot approve it. See `excluded`.
+            required:
+              - id
+              - document
+            additionalProperties: false
+          description: Only those whose document the caller may read.
+        next:
+          type: string
+          description: Absent on the last page.
+      required:
+        - records
+      additionalProperties: false
     RecordComparisonVerdictPayload:
       type: object
       properties:
@@ -32922,10 +33747,341 @@ components:
         - outcome
       description: Idempotently record the blind pairwise verdict and Pareto metrics
         for one shadowed run.
+    RecordDecisionResult:
+      type: object
+      properties:
+        done:
+          type: array
+          items:
+            type: string
+          description: Ids of the proposals that were answered.
+        failed:
+          type: array
+          items:
+            type: object
+            properties:
+              proposal_id:
+                type: string
+              reason:
+                type: string
+                enum:
+                  - not_found
+                  - changed
+                  - own_proposal
+                  - in_intake
+                  - outside_storage
+            required:
+              - proposal_id
+              - reason
+            additionalProperties: false
+      required:
+        - done
+        - failed
+      additionalProperties: false
+    RecordProposal:
+      type: object
+      properties:
+        id:
+          type: string
+        document:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            type:
+              type: string
+          required:
+            - id
+            - name
+          additionalProperties: false
+        series_code:
+          type: string
+        series_version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: The latest version, which an approval applies.
+        start_date:
+          type: string
+          pattern: ^[12]\d{3}-\d{2}-\d{2}$
+          format: date
+        due_at:
+          type: string
+          format: date-time
+          description: When the record would be due, if it is approved.
+        quotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecordQuote"
+        author_type:
+          type: string
+          enum:
+            - rule
+            - model
+            - person
+        model:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        content_hash:
+          type: string
+          description: The content and the series under review, to send back with the
+            decision.
+      required:
+        - id
+        - document
+        - series_code
+        - series_version
+        - quotes
+        - author_type
+        - created_at
+        - content_hash
+      additionalProperties: false
+    RecordProposalGroupList:
+      type: array
+      items:
+        type: object
+        properties:
+          series_code:
+            type: string
+          type:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+            required:
+              - id
+            additionalProperties: false
+          count:
+            type: integer
+            minimum: -9007199254740991
+            maximum: 9007199254740991
+        required:
+          - series_code
+          - count
+        additionalProperties: false
+      description: How many proposals wait, by series and document type.
+    RecordProposalPage:
+      type: object
+      properties:
+        proposals:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecordProposal"
+          description: Only for the documents that the caller may read.
+        next:
+          type: string
+          description: Absent on the last page.
+      required:
+        - proposals
+      additionalProperties: false
+    RecordQuote:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        page:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+      required:
+        - text
+      additionalProperties: false
+      description: A passage of the document.
+    RecordSeries:
+      type: object
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: Which documents belong to it. The model that proposes series reads
+            it.
+        authority:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: The law or policy it comes from.
+        trigger:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: What starts the retention period, such as the end of the contract.
+        period:
+          type: string
+          pattern: ^P([1-9]\d{0,2}Y|[1-9]\d{0,3}[MD])$
+          description: Years, months or days, such as `P7Y`. Only with the action `destroy`.
+        action:
+          type: string
+          enum:
+            - destroy
+            - keep
+          description: What happens at the end of the period. A record of a series to
+            `keep` is never due.
+        rule:
+          $ref: "#/components/schemas/RecordSeriesRule"
+        version:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Records keep the version they were approved for.
+        effective_at:
+          type: string
+          format: date-time
+      required:
+        - code
+        - title
+        - trigger
+        - action
+        - version
+        - effective_at
+      additionalProperties: false
+      description: An entry of the retention schedule, in its latest version.
+    RecordSeriesList:
+      type: array
+      items:
+        $ref: "#/components/schemas/RecordSeries"
+    RecordSeriesRule:
+      type: object
+      properties:
+        filter:
+          type: object
+          additionalProperties: true
+          description: MongoDB query on documents, such as their type and properties.
+        date_field:
+          type: string
+          pattern: ^(created_at|properties(\.[A-Za-z0-9_-]+)+)$
+          description: The field with the start date, such as `properties.end_date`.
+      required:
+        - filter
+        - date_field
+      additionalProperties: false
+      description: Proposes the series for the documents that match. A person still
+        approves each record.
     Record_SearchTypes_number:
       type: object
       additionalProperties:
         type: number
+    RecordsRestoreReport:
+      type: object
+      properties:
+        lost_protection:
+          type: object
+          properties:
+            count:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+            document_ids:
+              type: array
+              items:
+                type: string
+                pattern: ^[a-fA-F0-9]{24}$
+              description: The first 1,000.
+          required:
+            - count
+            - document_ids
+          additionalProperties: false
+          description: "Documents with a protected copy that the ledger does not know:
+            they lost a hold or a record."
+        returned:
+          type: object
+          properties:
+            count:
+              type: integer
+              minimum: -9007199254740991
+              maximum: 9007199254740991
+            document_ids:
+              type: array
+              items:
+                type: string
+                pattern: ^[a-fA-F0-9]{24}$
+              description: The first 1,000.
+          required:
+            - count
+            - document_ids
+          additionalProperties: false
+          description: Documents that were destroyed, and that the backup brought back.
+      required:
+        - lost_protection
+        - returned
+      additionalProperties: false
+    RecordsRunResponse:
+      type: object
+      properties:
+        completed:
+          type: boolean
+          description: False when there was too much to do in one request, or something
+            failed. Ask again to go on.
+      required:
+        - completed
+      additionalProperties: false
+    RecordsSettings:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum:
+            - off
+            - test
+            - governed
+        available_mode:
+          type: string
+          enum:
+            - test
+            - governed
+          description: The mode that can be turned on here, while records management is
+            off. Absent when none can.
+        release_wait_days:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Days that a released matter keeps holding its documents.
+        destroy_wait_days:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Days between the approval of a batch and its destruction.
+        check_again_days:
+          type: integer
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          description: Days between the start of a destruction and the last look at what
+            it removed. Only then is it certified.
+        ai_proposals:
+          type: boolean
+          description: Whether a model proposes a series for the documents that no rule
+            matches.
+        last_run_at:
+          type: string
+          format: date-time
+          description: When the regular job last did all its work in this project.
+        restored_at:
+          type: string
+          format: date-time
+          description: When the database was found to be restored from a backup. No hold
+            ends and nothing is destroyed until a person has reviewed it.
+      required:
+        - mode
+        - release_wait_days
+        - destroy_wait_days
+        - check_again_days
+        - ai_proposals
+      additionalProperties: false
     RegisterPendingAskRequest:
       type: object
       properties:
@@ -34331,6 +35487,51 @@ components:
         - path
         - part_size
         - upload_id
+      additionalProperties: false
+    SaveRecordSeriesPayload:
+      type: object
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: Which documents belong to it. The model that proposes series reads
+            it.
+        authority:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: The law or policy it comes from.
+        trigger:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: What starts the retention period, such as the end of the contract.
+        period:
+          type: string
+          pattern: ^P([1-9]\d{0,2}Y|[1-9]\d{0,3}[MD])$
+          description: Years, months or days, such as `P7Y`. Only with the action `destroy`.
+        action:
+          type: string
+          enum:
+            - destroy
+            - keep
+          description: What happens at the end of the period. A record of a series to
+            `keep` is never due.
+        rule:
+          $ref: "#/components/schemas/RecordSeriesRule"
+      required:
+        - code
+        - title
+        - trigger
+        - action
       additionalProperties: false
     ScheduleListItem:
       type: object
@@ -39398,6 +40599,39 @@ components:
         updated_at:
           type: string
           format: date-time
+      additionalProperties: false
+    UpdateRecordsSettingsPayload:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum:
+            - test
+            - governed
+          description: Turns records management on. `test` is for development data, and
+            purging the project turns it off. `governed` is for production data,
+            in an environment that is open to it. It cannot be turned off.
+        release_wait_days:
+          type: integer
+          minimum: 0
+          maximum: 3650
+          description: Applies to later releases. A wait that has started keeps its end.
+        destroy_wait_days:
+          type: integer
+          minimum: 0
+          maximum: 3650
+          description: Applies to later approvals. A wait that has started keeps its end.
+        check_again_days:
+          type: integer
+          minimum: 0
+          maximum: 3650
+          description: "An upload URL issued before a destruction works for up to 7 days:
+            use less for tests only."
+        ai_proposals:
+          type: boolean
+          description: Lets the regular job ask a model which series fits each document
+            without a proposal. It uses the default model of the project. A
+            person still approves each record.
       additionalProperties: false
     UpdateSchemaPayload:
       type: object
@@ -86730,6 +87964,2245 @@ paths:
         file: ../../apps/zeno-server/src/api/rendering.ts
         className: RenderingResource
         methodName: getRenderingJobStatus
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/settings:
+    get:
+      operationId: GetRecordsSettings
+      tags:
+        - Records
+      summary: Read the records management settings of the project
+      description: "**Required permissions:** Any of `records:manage`,
+        `records:classify`, `records:dispose`, `hold:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+        - OAuth2:
+            - records:classify
+        - OAuth2:
+            - records:dispose
+        - OAuth2:
+            - hold:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsSettings"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+        - records:classify
+        - records:dispose
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: getSettings
+    put:
+      operationId: UpdateRecordsSettings
+      tags:
+        - Records
+      summary: Turn records management on, or change its settings
+      description: "**Required permissions:** `records:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsSettings"
+        "409":
+          description: The mode is not available in this project, or records management is
+            not turned on.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: updateSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateRecordsSettingsPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/run:
+    post:
+      operationId: RunRecordsJob
+      tags:
+        - Records
+      summary: Run the regular job of the project now
+      description: >-
+        Holds new matches, ends the holds whose wait is over, copies files, and
+        destroys what was approved. It also runs every hour.
+
+
+        **Required permissions:** Any of `records:manage`, `hold:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+        - OAuth2:
+            - hold:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsRunResponse"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: run
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/restore:
+    get:
+      operationId: GetRecordsRestoreReport
+      tags:
+        - Records
+      summary: Compare the ledger with the storage of the project, after a restore of
+        the database
+      description: >-
+        Storage is not restored with the database, so it shows what the ledger
+        forgot: documents that lost a hold or their record, and documents that
+        were destroyed and are back.
+
+
+        **Required permissions:** `records:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsRestoreReport"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: getRestoreReport
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/restore/reviewed:
+    post:
+      operationId: EndRecordsRestoreReview
+      tags:
+        - Records
+      summary: Let holds end and destructions run again after a restore of the database
+      description: "**Required permissions:** `records:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordsSettings"
+        "409":
+          description: No restore waits for a review.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: endRestoreReview
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters:
+    get:
+      operationId: ListMatters
+      tags:
+        - Records
+      summary: List the legal matters of the project, the latest first
+      description: "**Required permissions:** `hold:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - hold:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: listMatters
+    post:
+      operationId: OpenMatter
+      tags:
+        - Records
+      summary: Open a legal matter
+      description: >-
+        Holds the documents that the filter matches. With many of them, the
+        regular job finishes the work.
+
+
+        **Required permissions:** `hold:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - hold:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Matter"
+        "422":
+          description: The idempotency key was used with other input.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: openMatter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OpenMatterPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters/{matter_id}:
+    get:
+      operationId: GetMatter
+      tags:
+        - Records
+      summary: Read a legal matter, with how many documents it holds
+      description: "**Required permissions:** `hold:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - hold:manage
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterDetails"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: getMatter
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters/{matter_id}/documents:
+    get:
+      operationId: ListMatterDocuments
+      tags:
+        - Records
+      summary: List the documents of a legal matter that the caller may read
+      description: "**Required permissions:** `content:read`, and `hold:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - hold:manage
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+        - name: after
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+            description: The `next` of the page before.
+          description: The `next` of the page before.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+        - name: name
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+            description: Text that the name contains.
+          description: Text that the name contains.
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterDocumentPage"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: listDocuments
+    post:
+      operationId: AddMatterDocuments
+      tags:
+        - Records
+      summary: Hold documents for a legal matter
+      description: >-
+        At once: from the answer on, no revision of a document can be changed or
+        deleted.
+
+
+        **Required permissions:** `content:read`, and `hold:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - hold:manage
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterDocumentsChange"
+        "409":
+          description: The matter is released.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: addDocuments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatterDocumentIdsPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/documents/{document_id}/matters:
+    get:
+      operationId: ListDocumentMatters
+      tags:
+        - Records
+      summary: List the legal matters that hold a document
+      description: "**Required permissions:** `content:read`, and `hold:manage`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - hold:manage
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: listDocumentMatters
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/documents/{document_id}/record:
+    get:
+      operationId: GetDocumentRecord
+      tags:
+        - Records
+      summary: Read why a document is kept, and until when
+      description: "**Required permissions:** `content:read`, and any of
+        `records:manage`, `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:manage
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentRecord"
+        "404":
+          description: The caller may not read the document, or it is not a record.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:manage
+          - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: getDocumentRecord
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/documents/{document_id}/record/keep:
+    post:
+      operationId: KeepRecord
+      tags:
+        - Records
+      summary: Keep a record longer, for a reason
+      description: "**Required permissions:** `content:read`, and `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentRecord"
+        "400":
+          description: No such day, or a day that has passed.
+        "404":
+          description: The caller may not read the document, or it is not a record.
+        "409":
+          description: The record changed since it was read, or is being destroyed.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: keepRecord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KeepRecordPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/documents/{document_id}/record/correct:
+    post:
+      operationId: CorrectRecord
+      tags:
+        - Records
+      summary: Replace the series of a record, and the date that its period starts from
+      description: "**Required permissions:** `content:read`, and `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters:
+        - name: document_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentRecord"
+        "400":
+          description: There is no such day.
+        "404":
+          description: The caller may not read the document, or it is not a record.
+        "409":
+          description: The record or the series changed since it was read, or the record
+            is being destroyed.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: correctRecord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CorrectRecordPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/due:
+    get:
+      operationId: ListDueRecords
+      tags:
+        - Records
+      summary: List the records by due date, for the documents that the caller may read
+      description: "**Required permissions:** `content:read`, and any of
+        `records:manage`, `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:manage
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters:
+        - name: when
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - now
+              - later
+              - never
+            description: "`never`: the series is kept permanently, or the date that starts
+              its period is not known."
+          description: "`never`: the series is kept permanently, or the date that starts
+            its period is not known."
+        - name: after
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{24}(:-?\d{1,16})?$
+            description: The `next` of the page before.
+          description: The `next` of the page before.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DueRecordPage"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:manage
+          - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: listDueRecords
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters/{matter_id}/documents/remove:
+    post:
+      operationId: RemoveMatterDocuments
+      tags:
+        - Records
+      summary: Take documents out of a legal matter
+      description: >-
+        They stay held until the release wait ends. The filter of the matter
+        does not add them again.
+
+
+        **Required permissions:** `content:read`, and `hold:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - hold:manage
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterDocumentsChange"
+        "409":
+          description: The matter is released.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: removeDocuments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MatterDocumentIdsPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters/{matter_id}/release:
+    post:
+      operationId: ReleaseMatter
+      tags:
+        - Records
+      summary: Release a legal matter
+      description: |-
+        Its documents stay held until `wait_ends_at`.
+
+        **Required permissions:** `hold:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - hold:manage
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Matter"
+        "409":
+          description: The matter is already released, or its filter is still being applied.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - hold:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: release
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/matters/{matter_id}/exports:
+    post:
+      operationId: CreateMatterExport
+      tags:
+        - Records
+      summary: Export what a legal matter holds
+      description: >-
+        Lists the revisions that the matter holds now and that the caller may
+        read, with their protected copies. Each download builds the same package
+        from that list.
+
+
+        **Required permissions:** `content:read`, and `records:export`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:export
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterExport"
+        "409":
+          description: The matter holds nothing the caller may read, too much, or files
+            not protected yet.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:export
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: createMatterExport
+    get:
+      operationId: ListMatterExports
+      tags:
+        - Records
+      summary: List the latest exports of a legal matter
+      description: "**Required permissions:** `records:export`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:export
+      parameters:
+        - name: matter_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatterExportList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:export
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: listMatterExports
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/exports/{export_id}/download:
+    get:
+      operationId: DownloadMatterExport
+      tags:
+        - Records
+      summary: Download an export of a legal matter
+      description: >-
+        A zip file with a BagIt package (RFC 8493): the files, their SHA-256
+        hashes, a table of the documents and the history of the matter.
+
+
+        **Required permissions:** `content:read`, and `records:export`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:export
+      parameters:
+        - name: export_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: The zip file.
+          content:
+            application/octet-stream:
+              schema:
+                $ref: "#/components/schemas/BinaryFileResponse"
+        "403":
+          description: The caller may not read every document of the export.
+        "409":
+          description: The matter no longer holds every document of the export.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:export
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/records.ts
+        className: RecordsResource
+        methodName: downloadExport
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/series:
+    get:
+      operationId: ListRecordSeries
+      tags:
+        - Records
+      summary: List the retention schedule, each series in its latest version
+      description: "**Required permissions:** Any of `records:manage`,
+        `records:classify`, `records:propose`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+        - OAuth2:
+            - records:classify
+        - OAuth2:
+            - records:propose
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordSeriesList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+        - records:classify
+        - records:propose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-series.ts
+        className: RecordSeriesResource
+        methodName: list
+    post:
+      operationId: SaveRecordSeries
+      tags:
+        - Records
+      summary: Create a series, or a new version of it
+      description: >-
+        A new version applies to later records only. The same input again
+        changes nothing.
+
+
+        **Required permissions:** `records:manage`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:manage
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordSeries"
+        "400":
+          description: The filter is not valid, or the period does not fit the action.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:manage
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-series.ts
+        className: RecordSeriesResource
+        methodName: save
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveRecordSeriesPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/proposals:
+    post:
+      operationId: ProposeRecord
+      tags:
+        - Records
+      summary: Suggest a series for a document
+      description: >-
+        Takes the place of the proposal that the document has, if nobody has
+        answered it.
+
+
+        **Required permissions:** `content:read`, and `records:propose`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:propose
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordProposal"
+        "400":
+          description: There is no such series, or no such day.
+        "409":
+          description: The document is already a record.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:propose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-proposals.ts
+        className: RecordProposalsResource
+        methodName: propose
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProposeRecordPayload"
+    get:
+      operationId: ListRecordProposals
+      tags:
+        - Records
+      summary: List the proposals to review, for the documents that the caller may read
+      description: "**Required permissions:** `content:read`, and `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters:
+        - name: series_code
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[A-Za-z0-9][A-Za-z0-9._-]{0,49}$
+        - name: type_id
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+            description: "Only documents of this type, as in the groups. `none`: those
+              without a type."
+          description: "Only documents of this type, as in the groups. `none`: those
+            without a type."
+        - name: after
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+            description: The `next` of the page before.
+          description: The `next` of the page before.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordProposalPage"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-proposals.ts
+        className: RecordProposalsResource
+        methodName: list
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/proposals/groups:
+    get:
+      operationId: ListRecordProposalGroups
+      tags:
+        - Records
+      summary: Count the proposals to review, by series and document type
+      description: "**Required permissions:** `content:read`, and `records:classify`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordProposalGroupList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-proposals.ts
+        className: RecordProposalsResource
+        methodName: groups
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/proposals/decide:
+    post:
+      operationId: DecideRecordProposals
+      tags:
+        - Records
+      summary: Approve or reject proposals
+      description: >-
+        An approved document becomes a record: from the answer on, no revision
+        can be changed or deleted. A document that changed since it was reviewed
+        stays to review.
+
+
+        **Required permissions:** `content:read`, and `records:classify`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:classify
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordDecisionResult"
+        "400":
+          description: A correction without approval, or no such day.
+        "409":
+          description: The series of the correction changed, or does not exist.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:classify
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-proposals.ts
+        className: RecordProposalsResource
+        methodName: decide
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecideRecordProposalsPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches:
+    get:
+      operationId: ListRecordBatches
+      tags:
+        - Records
+      summary: "List the batches of due records: to review, waiting, being destroyed,
+        and the last ones destroyed"
+      description: "**Required permissions:** `content:read`, and `records:dispose`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:dispose
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchList"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:dispose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: list
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches/{batch_id}:
+    get:
+      operationId: GetRecordBatch
+      tags:
+        - Records
+      summary: Read what a batch has, and what the caller cannot approve in it
+      description: "**Required permissions:** `content:read`, and `records:dispose`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:dispose
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchDetails"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:dispose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: read
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches/{batch_id}/records:
+    get:
+      operationId: ListRecordBatchRecords
+      tags:
+        - Records
+      summary: List the records of a batch whose documents the caller may read
+      description: "**Required permissions:** `content:read`, and `records:dispose`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:dispose
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+        - name: after
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+            description: The `next` of the page before.
+          description: The `next` of the page before.
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchPage"
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:dispose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: records
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches/{batch_id}/approve:
+    post:
+      operationId: ApproveRecordBatch
+      tags:
+        - Records
+      summary: Approve the destruction of a batch
+      description: >-
+        It starts after the wait of the settings. The records that the caller
+        may not read, or proposed or changed, and those whose files are not all
+        protected, go to another batch.
+
+
+        **Required permissions:** `content:read`, and `records:dispose`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - content:read
+            - records:dispose
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchDetails"
+        "409":
+          description: The batch changed since it was read, or the caller cannot approve
+            any of its records.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - content:read
+      x-vertesia-permission-groups:
+        - - content:read
+        - - records:dispose
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: approve
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApproveRecordBatchPayload"
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches/{batch_id}/stop:
+    post:
+      operationId: StopRecordBatch
+      tags:
+        - Records
+      summary: Take back the approval of a batch, before its destruction starts
+      description: "**Required permissions:** `records:dispose`, and `content:read`"
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:dispose
+            - content:read
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchDetails"
+        "409":
+          description: The batch does not wait to be destroyed.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:dispose
+      x-vertesia-permission-groups:
+        - - records:dispose
+        - - content:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: stop
+    parameters:
+      - name: x-api-version
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+          example: "20260803"
+        description: Required Vertesia API version header. Use `20260803` for the
+          current stable API shape.
+        x-vertesia-global-header: true
+  /records/batches/{batch_id}/certificate:
+    get:
+      operationId: GetRecordBatchCertificate
+      tags:
+        - Records
+      summary: "Read the certificate of a batch: what was destroyed, and what was kept"
+      description: >-
+        It only lists the records whose last check found nothing. It names every
+        one of them: their documents are gone, so nothing tells who could read
+        them.
+
+
+        **Required permissions:** `records:dispose`, and `content:read`
+      security:
+        - bearerAuth: []
+        - OAuth2:
+            - records:dispose
+            - content:read
+      parameters:
+        - name: batch_id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-fA-F0-9]{24}$
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecordBatchCertificate"
+        "409":
+          description: The destruction of the batch has not started.
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Internal Server Error
+                status: 500
+                message: Internal server error.
+        4XX:
+          description: Client error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error: Bad Request
+                status: 400
+                message: Request validation failed.
+      x-vertesia-permissions:
+        - records:dispose
+      x-vertesia-permission-groups:
+        - - records:dispose
+        - - content:read
+      x-vertesia-source:
+        file: ../../apps/zeno-server/src/api/record-batches.ts
+        className: RecordBatchesResource
+        methodName: certificate
     parameters:
       - name: x-api-version
         in: header

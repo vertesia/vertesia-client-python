@@ -57,6 +57,7 @@ __all__ = [
     "ProjectsApi",
     "PromptTemplatesApi",
     "QuotaApi",
+    "RecordsApi",
     "RemoteMCPConnectionsApi",
     "RenderingApi",
     "RolesApi",
@@ -276,6 +277,7 @@ __all__ = [
     "ApprovalDecisionOutcome",
     "ApprovalRequestedEvent",
     "ApproveA2AConnectionPayload",
+    "ApproveRecordBatchPayload",
     "ApproveSharePointLibraryPayload",
     "ApproveSharePointLibraryPayloadAnyOf",
     "ApproveSharePointLibraryPayloadAnyOf1",
@@ -509,6 +511,7 @@ __all__ = [
     "ConversationVisibility",
     "CopyFilePayload",
     "CopyFileResponse",
+    "CorrectRecordPayload",
     "CostAnalyticsQuery",
     "CostAnalyticsResponse",
     "CostAnalyticsResponsePricingCoverage",
@@ -638,6 +641,9 @@ __all__ = [
     "DataTableForAI",
     "DataTableSemanticType",
     "DataTableSummary",
+    "DecideRecordProposalsPayload",
+    "DecideRecordProposalsPayloadCorrection",
+    "DecideRecordProposalsPayloadItemsInner",
     "DelegationGrant",
     "DeleteAppVanityNameResponse",
     "DeleteAppVersionResponse",
@@ -663,9 +669,15 @@ __all__ = [
     "DocProcessorOutputFormat",
     "DocumentPrepOptions",
     "DocumentProcessingPhase",
+    "DocumentRecord",
+    "DocumentRecordReasonsInner",
+    "DocumentRecordReasonsInnerSeries",
     "DriftAnalysisProgress",
     "DriftAnalysisResult",
     "DriftAnalysisStatusResponse",
+    "DueRecordPage",
+    "DueRecordPageRecordsInner",
+    "DueRecordPageRecordsInnerDocument",
     "DurableTaskStatus",
     "DurationValue",
     "DynamicScalingTypes",
@@ -916,6 +928,7 @@ __all__ = [
     "JSONSchema",
     "JSONSchemaAdditionalProperties",
     "JsonResult",
+    "KeepRecordPayload",
     "KnownAuditAction",
     "LinkupConfiguration",
     "LinkupConfigurationInput",
@@ -940,6 +953,14 @@ __all__ = [
     "MarkAllNotificationsReadPayload",
     "MarkNotificationsReadPayload",
     "MarkdownRenditionFormat",
+    "Matter",
+    "MatterDetails",
+    "MatterDocument",
+    "MatterDocumentCounts",
+    "MatterDocumentIdsPayload",
+    "MatterDocumentPage",
+    "MatterDocumentsChange",
+    "MatterExport",
     "McpApiKeyCredential",
     "McpApiKeyStatus",
     "McpConnectionParameter",
@@ -1056,6 +1077,7 @@ __all__ = [
     "OpenAiTextOptions",
     "OpenAiThinkingOptions",
     "OpenAiTranscriptionOptions",
+    "OpenMatterPayload",
     "OpenRouterTextOptions",
     "OrgModelCalibrationRecord",
     "OrgModelDifficultyBandStats",
@@ -1186,6 +1208,7 @@ __all__ = [
     "PromptTemplateInteractionsResponse",
     "PromptTemplateRef",
     "PromptTemplateUpdatePayload",
+    "ProposeRecordPayload",
     "PublishProcessDefinitionPayload",
     "QueryPayload",
     "QueryResult",
@@ -1205,7 +1228,32 @@ __all__ = [
     "RateLimitRequestPayload",
     "RateLimitRequestResponse",
     "ReasoningEffort",
+    "RecordBatch",
+    "RecordBatchCertificate",
+    "RecordBatchCertificateRecordsInner",
+    "RecordBatchCertificateRecordsInnerFilesInner",
+    "RecordBatchCertificateRecordsInnerKeptInner",
+    "RecordBatchCertificateRecordsInnerSeries",
+    "RecordBatchDetails",
+    "RecordBatchDetailsExcluded",
+    "RecordBatchDetailsSeriesInner",
+    "RecordBatchPage",
+    "RecordBatchPageRecordsInner",
     "RecordComparisonVerdictPayload",
+    "RecordDecisionResult",
+    "RecordDecisionResultFailedInner",
+    "RecordProposal",
+    "RecordProposalGroupListInner",
+    "RecordProposalGroupListInnerType",
+    "RecordProposalPage",
+    "RecordQuote",
+    "RecordSeries",
+    "RecordSeriesRule",
+    "RecordsRestoreReport",
+    "RecordsRestoreReportLostProtection",
+    "RecordsRestoreReportReturned",
+    "RecordsRunResponse",
+    "RecordsSettings",
     "RegisterPendingAskRequest",
     "RegisterPendingAskResponse",
     "ReindexAgentRunsPayload",
@@ -1257,6 +1305,7 @@ __all__ = [
     "RunType",
     "S3ContentSource",
     "S3MultipartUploadSession",
+    "SaveRecordSeriesPayload",
     "ScheduleListItem",
     "ScheduleRunAs",
     "ScheduleRunAsCreator",
@@ -1464,6 +1513,7 @@ __all__ = [
     "UpdateProcessTestSuitePayload",
     "UpdateProjectConfigurationPayload",
     "UpdateProjectPayload",
+    "UpdateRecordsSettingsPayload",
     "UpdateSchemaPayload",
     "UpdateSecretRequest",
     "UpdateTaskPayload",
@@ -1652,6 +1702,7 @@ from vertesia_client.openapi.api.processes_api import ProcessesApi as ProcessesA
 from vertesia_client.openapi.api.projects_api import ProjectsApi as ProjectsApi
 from vertesia_client.openapi.api.prompt_templates_api import PromptTemplatesApi as PromptTemplatesApi
 from vertesia_client.openapi.api.quota_api import QuotaApi as QuotaApi
+from vertesia_client.openapi.api.records_api import RecordsApi as RecordsApi
 from vertesia_client.openapi.api.remote_mcp_connections_api import RemoteMCPConnectionsApi as RemoteMCPConnectionsApi
 from vertesia_client.openapi.api.rendering_api import RenderingApi as RenderingApi
 from vertesia_client.openapi.api.roles_api import RolesApi as RolesApi
@@ -1875,6 +1926,7 @@ from vertesia_client.openapi.models.approval_decided_event_reviewer import Appro
 from vertesia_client.openapi.models.approval_decision_outcome import ApprovalDecisionOutcome as ApprovalDecisionOutcome
 from vertesia_client.openapi.models.approval_requested_event import ApprovalRequestedEvent as ApprovalRequestedEvent
 from vertesia_client.openapi.models.approve_a2_a_connection_payload import ApproveA2AConnectionPayload as ApproveA2AConnectionPayload
+from vertesia_client.openapi.models.approve_record_batch_payload import ApproveRecordBatchPayload as ApproveRecordBatchPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload import ApproveSharePointLibraryPayload as ApproveSharePointLibraryPayload
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of import ApproveSharePointLibraryPayloadAnyOf as ApproveSharePointLibraryPayloadAnyOf
 from vertesia_client.openapi.models.approve_share_point_library_payload_any_of1 import ApproveSharePointLibraryPayloadAnyOf1 as ApproveSharePointLibraryPayloadAnyOf1
@@ -2108,6 +2160,7 @@ from vertesia_client.openapi.models.conversation_strip_options import Conversati
 from vertesia_client.openapi.models.conversation_visibility import ConversationVisibility as ConversationVisibility
 from vertesia_client.openapi.models.copy_file_payload import CopyFilePayload as CopyFilePayload
 from vertesia_client.openapi.models.copy_file_response import CopyFileResponse as CopyFileResponse
+from vertesia_client.openapi.models.correct_record_payload import CorrectRecordPayload as CorrectRecordPayload
 from vertesia_client.openapi.models.cost_analytics_query import CostAnalyticsQuery as CostAnalyticsQuery
 from vertesia_client.openapi.models.cost_analytics_response import CostAnalyticsResponse as CostAnalyticsResponse
 from vertesia_client.openapi.models.cost_analytics_response_pricing_coverage import CostAnalyticsResponsePricingCoverage as CostAnalyticsResponsePricingCoverage
@@ -2237,6 +2290,9 @@ from vertesia_client.openapi.models.data_table import DataTable as DataTable
 from vertesia_client.openapi.models.data_table_for_ai import DataTableForAI as DataTableForAI
 from vertesia_client.openapi.models.data_table_semantic_type import DataTableSemanticType as DataTableSemanticType
 from vertesia_client.openapi.models.data_table_summary import DataTableSummary as DataTableSummary
+from vertesia_client.openapi.models.decide_record_proposals_payload import DecideRecordProposalsPayload as DecideRecordProposalsPayload
+from vertesia_client.openapi.models.decide_record_proposals_payload_correction import DecideRecordProposalsPayloadCorrection as DecideRecordProposalsPayloadCorrection
+from vertesia_client.openapi.models.decide_record_proposals_payload_items_inner import DecideRecordProposalsPayloadItemsInner as DecideRecordProposalsPayloadItemsInner
 from vertesia_client.openapi.models.delegation_grant import DelegationGrant as DelegationGrant
 from vertesia_client.openapi.models.delete_app_vanity_name_response import DeleteAppVanityNameResponse as DeleteAppVanityNameResponse
 from vertesia_client.openapi.models.delete_app_version_response import DeleteAppVersionResponse as DeleteAppVersionResponse
@@ -2262,9 +2318,15 @@ from vertesia_client.openapi.models.doc_analyzer_progress_status import DocAnaly
 from vertesia_client.openapi.models.doc_processor_output_format import DocProcessorOutputFormat as DocProcessorOutputFormat
 from vertesia_client.openapi.models.document_prep_options import DocumentPrepOptions as DocumentPrepOptions
 from vertesia_client.openapi.models.document_processing_phase import DocumentProcessingPhase as DocumentProcessingPhase
+from vertesia_client.openapi.models.document_record import DocumentRecord as DocumentRecord
+from vertesia_client.openapi.models.document_record_reasons_inner import DocumentRecordReasonsInner as DocumentRecordReasonsInner
+from vertesia_client.openapi.models.document_record_reasons_inner_series import DocumentRecordReasonsInnerSeries as DocumentRecordReasonsInnerSeries
 from vertesia_client.openapi.models.drift_analysis_progress import DriftAnalysisProgress as DriftAnalysisProgress
 from vertesia_client.openapi.models.drift_analysis_result import DriftAnalysisResult as DriftAnalysisResult
 from vertesia_client.openapi.models.drift_analysis_status_response import DriftAnalysisStatusResponse as DriftAnalysisStatusResponse
+from vertesia_client.openapi.models.due_record_page import DueRecordPage as DueRecordPage
+from vertesia_client.openapi.models.due_record_page_records_inner import DueRecordPageRecordsInner as DueRecordPageRecordsInner
+from vertesia_client.openapi.models.due_record_page_records_inner_document import DueRecordPageRecordsInnerDocument as DueRecordPageRecordsInnerDocument
 from vertesia_client.openapi.models.durable_task_status import DurableTaskStatus as DurableTaskStatus
 from vertesia_client.openapi.models.duration_value import DurationValue as DurationValue
 from vertesia_client.openapi.models.dynamic_scaling_types import DynamicScalingTypes as DynamicScalingTypes
@@ -2515,6 +2577,7 @@ from vertesia_client.openapi.models.issue_token_unavailable_response import Issu
 from vertesia_client.openapi.models.json_schema import JSONSchema as JSONSchema
 from vertesia_client.openapi.models.json_schema_additional_properties import JSONSchemaAdditionalProperties as JSONSchemaAdditionalProperties
 from vertesia_client.openapi.models.json_result import JsonResult as JsonResult
+from vertesia_client.openapi.models.keep_record_payload import KeepRecordPayload as KeepRecordPayload
 from vertesia_client.openapi.models.known_audit_action import KnownAuditAction as KnownAuditAction
 from vertesia_client.openapi.models.linkup_configuration import LinkupConfiguration as LinkupConfiguration
 from vertesia_client.openapi.models.linkup_configuration_input import LinkupConfigurationInput as LinkupConfigurationInput
@@ -2539,6 +2602,14 @@ from vertesia_client.openapi.models.managed_share_point_library import ManagedSh
 from vertesia_client.openapi.models.mark_all_notifications_read_payload import MarkAllNotificationsReadPayload as MarkAllNotificationsReadPayload
 from vertesia_client.openapi.models.mark_notifications_read_payload import MarkNotificationsReadPayload as MarkNotificationsReadPayload
 from vertesia_client.openapi.models.markdown_rendition_format import MarkdownRenditionFormat as MarkdownRenditionFormat
+from vertesia_client.openapi.models.matter import Matter as Matter
+from vertesia_client.openapi.models.matter_details import MatterDetails as MatterDetails
+from vertesia_client.openapi.models.matter_document import MatterDocument as MatterDocument
+from vertesia_client.openapi.models.matter_document_counts import MatterDocumentCounts as MatterDocumentCounts
+from vertesia_client.openapi.models.matter_document_ids_payload import MatterDocumentIdsPayload as MatterDocumentIdsPayload
+from vertesia_client.openapi.models.matter_document_page import MatterDocumentPage as MatterDocumentPage
+from vertesia_client.openapi.models.matter_documents_change import MatterDocumentsChange as MatterDocumentsChange
+from vertesia_client.openapi.models.matter_export import MatterExport as MatterExport
 from vertesia_client.openapi.models.mcp_api_key_credential import McpApiKeyCredential as McpApiKeyCredential
 from vertesia_client.openapi.models.mcp_api_key_status import McpApiKeyStatus as McpApiKeyStatus
 from vertesia_client.openapi.models.mcp_connection_parameter import McpConnectionParameter as McpConnectionParameter
@@ -2655,6 +2726,7 @@ from vertesia_client.openapi.models.open_ai_speech_options import OpenAiSpeechOp
 from vertesia_client.openapi.models.open_ai_text_options import OpenAiTextOptions as OpenAiTextOptions
 from vertesia_client.openapi.models.open_ai_thinking_options import OpenAiThinkingOptions as OpenAiThinkingOptions
 from vertesia_client.openapi.models.open_ai_transcription_options import OpenAiTranscriptionOptions as OpenAiTranscriptionOptions
+from vertesia_client.openapi.models.open_matter_payload import OpenMatterPayload as OpenMatterPayload
 from vertesia_client.openapi.models.open_router_text_options import OpenRouterTextOptions as OpenRouterTextOptions
 from vertesia_client.openapi.models.org_model_calibration_record import OrgModelCalibrationRecord as OrgModelCalibrationRecord
 from vertesia_client.openapi.models.org_model_difficulty_band_stats import OrgModelDifficultyBandStats as OrgModelDifficultyBandStats
@@ -2785,6 +2857,7 @@ from vertesia_client.openapi.models.prompt_template_interaction_version import P
 from vertesia_client.openapi.models.prompt_template_interactions_response import PromptTemplateInteractionsResponse as PromptTemplateInteractionsResponse
 from vertesia_client.openapi.models.prompt_template_ref import PromptTemplateRef as PromptTemplateRef
 from vertesia_client.openapi.models.prompt_template_update_payload import PromptTemplateUpdatePayload as PromptTemplateUpdatePayload
+from vertesia_client.openapi.models.propose_record_payload import ProposeRecordPayload as ProposeRecordPayload
 from vertesia_client.openapi.models.publish_process_definition_payload import PublishProcessDefinitionPayload as PublishProcessDefinitionPayload
 from vertesia_client.openapi.models.query_payload import QueryPayload as QueryPayload
 from vertesia_client.openapi.models.query_result import QueryResult as QueryResult
@@ -2804,7 +2877,32 @@ from vertesia_client.openapi.models.quota_tier_response import QuotaTierResponse
 from vertesia_client.openapi.models.rate_limit_request_payload import RateLimitRequestPayload as RateLimitRequestPayload
 from vertesia_client.openapi.models.rate_limit_request_response import RateLimitRequestResponse as RateLimitRequestResponse
 from vertesia_client.openapi.models.reasoning_effort import ReasoningEffort as ReasoningEffort
+from vertesia_client.openapi.models.record_batch import RecordBatch as RecordBatch
+from vertesia_client.openapi.models.record_batch_certificate import RecordBatchCertificate as RecordBatchCertificate
+from vertesia_client.openapi.models.record_batch_certificate_records_inner import RecordBatchCertificateRecordsInner as RecordBatchCertificateRecordsInner
+from vertesia_client.openapi.models.record_batch_certificate_records_inner_files_inner import RecordBatchCertificateRecordsInnerFilesInner as RecordBatchCertificateRecordsInnerFilesInner
+from vertesia_client.openapi.models.record_batch_certificate_records_inner_kept_inner import RecordBatchCertificateRecordsInnerKeptInner as RecordBatchCertificateRecordsInnerKeptInner
+from vertesia_client.openapi.models.record_batch_certificate_records_inner_series import RecordBatchCertificateRecordsInnerSeries as RecordBatchCertificateRecordsInnerSeries
+from vertesia_client.openapi.models.record_batch_details import RecordBatchDetails as RecordBatchDetails
+from vertesia_client.openapi.models.record_batch_details_excluded import RecordBatchDetailsExcluded as RecordBatchDetailsExcluded
+from vertesia_client.openapi.models.record_batch_details_series_inner import RecordBatchDetailsSeriesInner as RecordBatchDetailsSeriesInner
+from vertesia_client.openapi.models.record_batch_page import RecordBatchPage as RecordBatchPage
+from vertesia_client.openapi.models.record_batch_page_records_inner import RecordBatchPageRecordsInner as RecordBatchPageRecordsInner
 from vertesia_client.openapi.models.record_comparison_verdict_payload import RecordComparisonVerdictPayload as RecordComparisonVerdictPayload
+from vertesia_client.openapi.models.record_decision_result import RecordDecisionResult as RecordDecisionResult
+from vertesia_client.openapi.models.record_decision_result_failed_inner import RecordDecisionResultFailedInner as RecordDecisionResultFailedInner
+from vertesia_client.openapi.models.record_proposal import RecordProposal as RecordProposal
+from vertesia_client.openapi.models.record_proposal_group_list_inner import RecordProposalGroupListInner as RecordProposalGroupListInner
+from vertesia_client.openapi.models.record_proposal_group_list_inner_type import RecordProposalGroupListInnerType as RecordProposalGroupListInnerType
+from vertesia_client.openapi.models.record_proposal_page import RecordProposalPage as RecordProposalPage
+from vertesia_client.openapi.models.record_quote import RecordQuote as RecordQuote
+from vertesia_client.openapi.models.record_series import RecordSeries as RecordSeries
+from vertesia_client.openapi.models.record_series_rule import RecordSeriesRule as RecordSeriesRule
+from vertesia_client.openapi.models.records_restore_report import RecordsRestoreReport as RecordsRestoreReport
+from vertesia_client.openapi.models.records_restore_report_lost_protection import RecordsRestoreReportLostProtection as RecordsRestoreReportLostProtection
+from vertesia_client.openapi.models.records_restore_report_returned import RecordsRestoreReportReturned as RecordsRestoreReportReturned
+from vertesia_client.openapi.models.records_run_response import RecordsRunResponse as RecordsRunResponse
+from vertesia_client.openapi.models.records_settings import RecordsSettings as RecordsSettings
 from vertesia_client.openapi.models.register_pending_ask_request import RegisterPendingAskRequest as RegisterPendingAskRequest
 from vertesia_client.openapi.models.register_pending_ask_response import RegisterPendingAskResponse as RegisterPendingAskResponse
 from vertesia_client.openapi.models.reindex_agent_runs_payload import ReindexAgentRunsPayload as ReindexAgentRunsPayload
@@ -2856,6 +2954,7 @@ from vertesia_client.openapi.models.run_source_types import RunSourceTypes as Ru
 from vertesia_client.openapi.models.run_type import RunType as RunType
 from vertesia_client.openapi.models.s3_content_source import S3ContentSource as S3ContentSource
 from vertesia_client.openapi.models.s3_multipart_upload_session import S3MultipartUploadSession as S3MultipartUploadSession
+from vertesia_client.openapi.models.save_record_series_payload import SaveRecordSeriesPayload as SaveRecordSeriesPayload
 from vertesia_client.openapi.models.schedule_list_item import ScheduleListItem as ScheduleListItem
 from vertesia_client.openapi.models.schedule_run_as import ScheduleRunAs as ScheduleRunAs
 from vertesia_client.openapi.models.schedule_run_as_creator import ScheduleRunAsCreator as ScheduleRunAsCreator
@@ -3063,6 +3162,7 @@ from vertesia_client.openapi.models.update_process_definition_payload import Upd
 from vertesia_client.openapi.models.update_process_test_suite_payload import UpdateProcessTestSuitePayload as UpdateProcessTestSuitePayload
 from vertesia_client.openapi.models.update_project_configuration_payload import UpdateProjectConfigurationPayload as UpdateProjectConfigurationPayload
 from vertesia_client.openapi.models.update_project_payload import UpdateProjectPayload as UpdateProjectPayload
+from vertesia_client.openapi.models.update_records_settings_payload import UpdateRecordsSettingsPayload as UpdateRecordsSettingsPayload
 from vertesia_client.openapi.models.update_schema_payload import UpdateSchemaPayload as UpdateSchemaPayload
 from vertesia_client.openapi.models.update_secret_request import UpdateSecretRequest as UpdateSecretRequest
 from vertesia_client.openapi.models.update_task_payload import UpdateTaskPayload as UpdateTaskPayload

@@ -40,6 +40,7 @@ from vertesia_client.openapi.api.processes_api import ProcessesApi
 from vertesia_client.openapi.api.projects_api import ProjectsApi
 from vertesia_client.openapi.api.prompt_templates_api import PromptTemplatesApi
 from vertesia_client.openapi.api.quota_api import QuotaApi
+from vertesia_client.openapi.api.records_api import RecordsApi
 from vertesia_client.openapi.api.remote_mcp_connections_api import RemoteMCPConnectionsApi
 from vertesia_client.openapi.api.rendering_api import RenderingApi
 from vertesia_client.openapi.api.roles_api import RolesApi
