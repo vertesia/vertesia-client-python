@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Vertesia API",
-    "version": "1.8.0-dev",
+    "version": "1.8.0-dev.20270102.023657Z",
     "x-api-version": "20260803",
     "description": "The Vertesia API provides project-scoped access to interaction execution and content workflows. Use it to run interactions, inspect execution history, stream run progress, replay previous executions, and search content objects and collections. Authenticate requests with a bearer token, or use the official `@vertesia/client` package for typed access from Node.js applications.",
     "contact": {
@@ -7598,7 +7598,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -25460,7 +25460,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -27528,7 +27528,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -31892,7 +31892,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -41945,7 +41945,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -41970,7 +41970,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"
@@ -43906,7 +43906,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "description": "Decrypted credential returned only to authenticated agent principals for runtime use. Human and service-account callers receive null; presence and hint fields report configuration status."
+                "description": "Always null: a stored credential is never returned. The presence and hint fields report whether one is configured."
               },
               {
                 "type": "null"

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Vertesia API
-  version: 1.8.0-dev
+  version: 1.8.0-dev.20270102.023657Z
   x-api-version: "20260803"
   description: The Vertesia API provides project-scoped access to interaction
     execution and content workflows. Use it to run interactions, inspect
@@ -6304,10 +6304,8 @@ components:
         webhook_secret:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
         events:
           type: array
@@ -20512,10 +20510,8 @@ components:
         api_key:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
       required:
         - integration
@@ -22132,10 +22128,8 @@ components:
         api_key:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
         url:
           type: string
@@ -25512,10 +25506,8 @@ components:
         api_key:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
       required:
         - integration
@@ -33336,10 +33328,8 @@ components:
         api_key:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
         email_domain:
           type: string
@@ -33356,10 +33346,8 @@ components:
         webhook_secret:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
         allowed_sender_domains:
           type: array
@@ -34867,10 +34855,8 @@ components:
         api_key:
           anyOf:
             - type: string
-              description: Decrypted credential returned only to authenticated agent
-                principals for runtime use. Human and service-account callers
-                receive null; presence and hint fields report configuration
-                status.
+              description: "Always null: a stored credential is never returned. The presence
+                and hint fields report whether one is configured."
             - type: "null"
         url:
           type: string
