@@ -19425,6 +19425,138 @@
         ],
         "additionalProperties": false
       },
+      "CreateServiceAccountConnectionPayload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "jwks_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "allowed_audiences": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allowed_algorithms": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RS256",
+                "ES256"
+              ]
+            }
+          },
+          "subject_token_type": {
+            "type": "string",
+            "enum": [
+              "urn:ietf:params:oauth:token-type:jwt",
+              "urn:ietf:params:oauth:token-type:id_token",
+              "urn:ietf:params:oauth:token-type:access_token"
+            ]
+          },
+          "required_claims": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Exact string matches against verified top-level IdP claims, such as tenant or azp."
+          },
+          "max_token_ttl_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 300
+          },
+          "max_subject_token_age_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 86400,
+            "description": "Maximum age since the signed iat claim. Defaults to 3600 seconds; 60 seconds of clock tolerance applies."
+          },
+          "issuer": {
+            "type": "string",
+            "format": "uri"
+          },
+          "external_id_claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S",
+            "description": "The top-level claim of the outside token that identifies the service, such as `oid` for Microsoft Entra ID or `sub`."
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "description": "The exact value of that claim. No wildcard: one connection signs in one service."
+          }
+        },
+        "required": [
+          "name",
+          "enabled",
+          "allowed_audiences",
+          "allowed_algorithms",
+          "subject_token_type",
+          "max_token_ttl_seconds",
+          "issuer",
+          "external_id_claim",
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      "CreateServiceAccountPayload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S",
+            "description": "Shown in the audit trail and in Studio. It can change without changing the identity."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "all_projects": {
+            "type": "boolean",
+            "description": "Reach all current and future projects of the organization. Defaults to false. When true, project_ids must be empty."
+          },
+          "project_ids": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            },
+            "description": "The projects it reaches: 1 to 100, unless all_projects is true."
+          },
+          "access": {
+            "$ref": "#/components/schemas/ServiceAccountAccess"
+          }
+        },
+        "required": [
+          "name",
+          "project_ids",
+          "access"
+        ],
+        "additionalProperties": false
+      },
       "CreateSharePointContentSourcePayload": {
         "type": "object",
         "properties": {
@@ -45502,6 +45634,226 @@
       "ServerSentEventsResponse": {
         "type": "string"
       },
+      "ServiceAccount": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S",
+            "description": "Shown in the audit trail and in Studio. It can change without changing the identity."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "all_projects": {
+            "type": "boolean"
+          },
+          "project_ids": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            },
+            "description": "The projects it reaches: 1 to 100, unless all_projects is true."
+          },
+          "access": {
+            "$ref": "#/components/schemas/ServiceAccountAccess"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ],
+            "description": "A disabled service account gets no token. The tokens it has end within 5 minutes."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$",
+            "description": "Permanent and never reused. What it does is recorded as `service_account:<id>`."
+          },
+          "account_id": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "all_projects",
+          "project_ids",
+          "access",
+          "status",
+          "id",
+          "account_id",
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "description": "The identity of a service that calls the API as itself, with no user signed in."
+      },
+      "ServiceAccountAccess": {
+        "type": "string",
+        "enum": [
+          "run_operator"
+        ],
+        "description": "What a service account may do in its projects. `run_operator` reads and stops agent runs, private ones included, and nothing else."
+      },
+      "ServiceAccountArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ServiceAccount"
+        }
+      },
+      "ServiceAccountConnection": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "jwks_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "allowed_audiences": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allowed_algorithms": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RS256",
+                "ES256"
+              ]
+            }
+          },
+          "subject_token_type": {
+            "type": "string",
+            "enum": [
+              "urn:ietf:params:oauth:token-type:jwt",
+              "urn:ietf:params:oauth:token-type:id_token",
+              "urn:ietf:params:oauth:token-type:access_token"
+            ]
+          },
+          "required_claims": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Exact string matches against verified top-level IdP claims, such as tenant or azp."
+          },
+          "max_token_ttl_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 300
+          },
+          "max_subject_token_age_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 86400
+          },
+          "issuer": {
+            "type": "string",
+            "format": "uri"
+          },
+          "external_id_claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S",
+            "description": "The top-level claim of the outside token that identifies the service, such as `oid` for Microsoft Entra ID or `sub`."
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "description": "The exact value of that claim. No wildcard: one connection signs in one service."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$",
+            "description": "Sent as `federation_connection_id` in the token exchange."
+          },
+          "service_account_id": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "enabled",
+          "allowed_audiences",
+          "allowed_algorithms",
+          "subject_token_type",
+          "max_token_ttl_seconds",
+          "max_subject_token_age_seconds",
+          "issuer",
+          "external_id_claim",
+          "subject",
+          "id",
+          "service_account_id",
+          "created_by",
+          "updated_by",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "description": "A way for a service account to sign in with the token of its own identity provider, without a secret."
+      },
+      "ServiceAccountConnectionArray": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ServiceAccountConnection"
+        }
+      },
       "ServiceAccountTokenRequest": {
         "type": "object",
         "properties": {
@@ -51324,6 +51676,128 @@
           }
         },
         "additionalProperties": false
+      },
+      "UpdateServiceAccountConnectionPayload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "jwks_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "allowed_audiences": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allowed_algorithms": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RS256",
+                "ES256"
+              ]
+            }
+          },
+          "subject_token_type": {
+            "type": "string",
+            "enum": [
+              "urn:ietf:params:oauth:token-type:jwt",
+              "urn:ietf:params:oauth:token-type:id_token",
+              "urn:ietf:params:oauth:token-type:access_token"
+            ]
+          },
+          "required_claims": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Exact string matches against verified top-level IdP claims, such as tenant or azp."
+          },
+          "max_token_ttl_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 300
+          },
+          "max_subject_token_age_seconds": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 86400,
+            "description": "Maximum age since the signed iat claim. Defaults to 3600 seconds; 60 seconds of clock tolerance applies."
+          }
+        },
+        "required": [
+          "name",
+          "enabled",
+          "allowed_audiences",
+          "allowed_algorithms",
+          "subject_token_type",
+          "max_token_ttl_seconds"
+        ],
+        "additionalProperties": false,
+        "description": "Replaces the settings of a connection. Its issuer, claim and subject cannot change: create another connection."
+      },
+      "UpdateServiceAccountPayload": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S",
+            "description": "Shown in the audit trail and in Studio. It can change without changing the identity."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "all_projects": {
+            "type": "boolean",
+            "description": "Reach all current and future projects of the organization. Defaults to false. When true, project_ids must be empty."
+          },
+          "project_ids": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            },
+            "description": "The projects it reaches: 1 to 100, unless all_projects is true."
+          },
+          "access": {
+            "$ref": "#/components/schemas/ServiceAccountAccess"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ],
+            "description": "A disabled service account gets no token. The tokens it has end within 5 minutes."
+          }
+        },
+        "required": [
+          "name",
+          "project_ids",
+          "access",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "Replaces the settings of a service account."
       },
       "UpdateTaskPayload": {
         "type": "object",
@@ -83317,6 +83791,817 @@
           "file": "../../apps/studio-server/src/api/oidc-federation.ts",
           "className": "OidcFederationResource",
           "methodName": "remove"
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/service-accounts": {
+      "get": {
+        "operationId": "ListServiceAccounts",
+        "summary": "List service accounts",
+        "description": "**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountArray"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "list"
+        }
+      },
+      "post": {
+        "operationId": "CreateServiceAccount",
+        "summary": "Create a service account",
+        "description": "Creates the identity of a service that calls the API as itself. Add a connection so that it can sign in. Requires an organization administrator who is signed in to Studio: an API key cannot create one.\n\n**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccount"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A project is missing or belongs to another organization."
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "create"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceAccountPayload"
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/service-accounts/{id}": {
+      "get": {
+        "operationId": "GetServiceAccount",
+        "summary": "Get a service account",
+        "description": "**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccount"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "retrieve"
+        }
+      },
+      "put": {
+        "operationId": "UpdateServiceAccount",
+        "summary": "Replace the settings of a service account",
+        "description": "Set `status` to `disabled` to stop it: it gets no new token, and the ones it has end within 5 minutes.\n\n**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccount"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A project is missing or belongs to another organization."
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "update"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceAccountPayload"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteServiceAccount",
+        "summary": "Delete a service account and its connections",
+        "description": "**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "remove"
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/service-accounts/{id}/connections": {
+      "get": {
+        "operationId": "ListServiceAccountConnections",
+        "summary": "List the connections of a service account",
+        "description": "**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountConnectionArray"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "listConnections"
+        }
+      },
+      "post": {
+        "operationId": "CreateServiceAccountConnection",
+        "summary": "Create a connection of a service account",
+        "description": "Lets a service sign in with the token of its own identity provider: `issuer`, `external_id_claim` and `subject` name exactly one service. GitHub Actions, GitLab.com and Google issuers also require an immutable signed tenant or application claim in `required_claims`, such as `repository_id`, `namespace_id` or `azp`.\n\n**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountConnection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The issuer or a URL is not accepted."
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "createConnection"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceAccountConnectionPayload"
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "x-api-version",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "example": "20260803"
+          },
+          "description": "Required Vertesia API version header. Use `20260803` for the current stable API shape.",
+          "x-vertesia-global-header": true
+        }
+      ]
+    },
+    "/service-accounts/{id}/connections/{connection_id}": {
+      "put": {
+        "operationId": "UpdateServiceAccountConnection",
+        "summary": "Replace the settings of a connection of a service account",
+        "description": "Its issuer, claim and subject cannot change: create another connection instead.\n\n**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountConnection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The issuer or a URL is not accepted."
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "updateConnection"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceAccountConnectionPayload"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DeleteServiceAccountConnection",
+        "summary": "Delete a connection of a service account",
+        "description": "**Required permissions:** `account:admin`",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "OAuth2": [
+              "account:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Success"
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Internal Server Error",
+                  "status": 500,
+                  "message": "Internal server error."
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Bad Request",
+                  "status": 400,
+                  "message": "Request validation failed."
+                }
+              }
+            }
+          }
+        },
+        "x-vertesia-permissions": [
+          "account:admin"
+        ],
+        "x-vertesia-source": {
+          "file": "../../apps/studio-server/src/api/service-accounts.ts",
+          "className": "ServiceAccountsResource",
+          "methodName": "removeConnection"
         }
       },
       "parameters": [

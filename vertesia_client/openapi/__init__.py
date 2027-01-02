@@ -562,6 +562,8 @@ __all__ = [
     "CreateRunPayload",
     "CreateS3ContentSourcePayload",
     "CreateSecretRequest",
+    "CreateServiceAccountConnectionPayload",
+    "CreateServiceAccountPayload",
     "CreateSharePointContentSourcePayload",
     "CreateSnapshotPayload",
     "CreateTablePayload",
@@ -1336,6 +1338,9 @@ __all__ = [
     "SensitivityLevelDefinition",
     "SerperConfiguration",
     "SerperConfigurationInput",
+    "ServiceAccount",
+    "ServiceAccountAccess",
+    "ServiceAccountConnection",
     "ServiceAccountTokenRequest",
     "SetAppVanityNamePayload",
     "SetFileMetadataPayload",
@@ -1516,6 +1521,8 @@ __all__ = [
     "UpdateRecordsSettingsPayload",
     "UpdateSchemaPayload",
     "UpdateSecretRequest",
+    "UpdateServiceAccountConnectionPayload",
+    "UpdateServiceAccountPayload",
     "UpdateTaskPayload",
     "UpdateToolSecret",
     "UpdateUserGroupPayload",
@@ -2211,6 +2218,8 @@ from vertesia_client.openapi.models.create_process_test_suite_payload import Cre
 from vertesia_client.openapi.models.create_run_payload import CreateRunPayload as CreateRunPayload
 from vertesia_client.openapi.models.create_s3_content_source_payload import CreateS3ContentSourcePayload as CreateS3ContentSourcePayload
 from vertesia_client.openapi.models.create_secret_request import CreateSecretRequest as CreateSecretRequest
+from vertesia_client.openapi.models.create_service_account_connection_payload import CreateServiceAccountConnectionPayload as CreateServiceAccountConnectionPayload
+from vertesia_client.openapi.models.create_service_account_payload import CreateServiceAccountPayload as CreateServiceAccountPayload
 from vertesia_client.openapi.models.create_share_point_content_source_payload import CreateSharePointContentSourcePayload as CreateSharePointContentSourcePayload
 from vertesia_client.openapi.models.create_snapshot_payload import CreateSnapshotPayload as CreateSnapshotPayload
 from vertesia_client.openapi.models.create_table_payload import CreateTablePayload as CreateTablePayload
@@ -2985,6 +2994,9 @@ from vertesia_client.openapi.models.send_email_response import SendEmailResponse
 from vertesia_client.openapi.models.sensitivity_level_definition import SensitivityLevelDefinition as SensitivityLevelDefinition
 from vertesia_client.openapi.models.serper_configuration import SerperConfiguration as SerperConfiguration
 from vertesia_client.openapi.models.serper_configuration_input import SerperConfigurationInput as SerperConfigurationInput
+from vertesia_client.openapi.models.service_account import ServiceAccount as ServiceAccount
+from vertesia_client.openapi.models.service_account_access import ServiceAccountAccess as ServiceAccountAccess
+from vertesia_client.openapi.models.service_account_connection import ServiceAccountConnection as ServiceAccountConnection
 from vertesia_client.openapi.models.service_account_token_request import ServiceAccountTokenRequest as ServiceAccountTokenRequest
 from vertesia_client.openapi.models.set_app_vanity_name_payload import SetAppVanityNamePayload as SetAppVanityNamePayload
 from vertesia_client.openapi.models.set_file_metadata_payload import SetFileMetadataPayload as SetFileMetadataPayload
@@ -3165,6 +3177,8 @@ from vertesia_client.openapi.models.update_project_payload import UpdateProjectP
 from vertesia_client.openapi.models.update_records_settings_payload import UpdateRecordsSettingsPayload as UpdateRecordsSettingsPayload
 from vertesia_client.openapi.models.update_schema_payload import UpdateSchemaPayload as UpdateSchemaPayload
 from vertesia_client.openapi.models.update_secret_request import UpdateSecretRequest as UpdateSecretRequest
+from vertesia_client.openapi.models.update_service_account_connection_payload import UpdateServiceAccountConnectionPayload as UpdateServiceAccountConnectionPayload
+from vertesia_client.openapi.models.update_service_account_payload import UpdateServiceAccountPayload as UpdateServiceAccountPayload
 from vertesia_client.openapi.models.update_task_payload import UpdateTaskPayload as UpdateTaskPayload
 from vertesia_client.openapi.models.update_tool_secret import UpdateToolSecret as UpdateToolSecret
 from vertesia_client.openapi.models.update_user_group_payload import UpdateUserGroupPayload as UpdateUserGroupPayload
